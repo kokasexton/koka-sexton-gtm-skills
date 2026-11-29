@@ -211,12 +211,39 @@ export function inspectInstall(target) {
   return { target, managed: true, pack, skills: names.length, stale, edited, missing };
 }
 
+/**
+ * What an update would run for an inspected install. A named pack or the full
+ * library can be re-applied; a custom set cannot (we do not know what was meant).
+ */
+export function updatePlan(ins) {
+  const needs = ins.managed && (ins.stale.length > 0 || ins.missing.length > 0);
+  const fixable = needs && ins.pack !== "custom";
+  const pack = ins.pack && !["full", "custom"].includes(ins.pack) ? ins.pack : null;
+  const command = fixable ? `node scripts/install.mjs --target ${ins.target}${pack ? ` --pack ${pack}` : ""}` : null;
+  return { needs, fixable, pack, command };
+}
+
+/** Plain-text report for `--check`. Read-only. */
+export function formatCheck(ins) {
+  if (!ins.managed) return `${ins.target}: no managed install here (no .koka-manifest.json).`;
+  const plan = updatePlan(ins);
+  const label = ins.pack === "full" ? "the full library" : ins.pack === "custom" ? "a custom set" : `the ${ins.pack} pack`;
+  const out = [`${ins.target}: ${label}, ${ins.skills} skill(s).`];
+  if (ins.stale.length) out.push(`  behind this checkout: ${ins.stale.join(", ")}`);
+  if (ins.missing.length) out.push(`  missing: ${ins.missing.join(", ")}`);
+  if (ins.edited.length) out.push(`  edited locally (an update leaves these alone): ${ins.edited.join(", ")}`);
+  if (!plan.needs) out.push("  up to date.");
+  else if (plan.fixable) out.push(`  update: ${plan.command}`);
+  else out.push("  custom set: re-run install.mjs with the skills or pack you want.");
+  return out.join("\n");
+}
+
 const VALUE_FLAGS = ["--target", "--pack"];
-const BOOL_FLAGS = ["--project", "--force", "--dry-run", "--help", "--guided", "--update"];
+const BOOL_FLAGS = ["--project", "--force", "--dry-run", "--help", "--guided", "--update", "--check"];
 
 /** Parse argv; throws on unknown flags or a value flag with no value. */
 export function parseArgs(args) {
-  const out = { force: false, dryRun: false, project: false, help: false, guided: false, update: false, target: null, pack: null };
+  const out = { force: false, dryRun: false, project: false, help: false, guided: false, update: false, check: false, target: null, pack: null };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (VALUE_FLAGS.includes(a)) {
@@ -245,10 +272,16 @@ async function main(argv) {
     process.exit(1);
   }
   if (o.help) {
-    console.log("usage: node scripts/install.mjs [--project | --target <dir>] [--pack sdr|founder|investor] [--force] [--dry-run]\n       node scripts/install.mjs --guided        (asks your role and MCP client, then checks the result)\n\nRe-running updates skills you have not edited (--update says so explicitly). --force replaces edited ones (old copy saved under .koka-backup/).");
+    console.log("usage: node scripts/install.mjs [--project | --target <dir>] [--pack sdr|founder|investor] [--force] [--dry-run]\n       node scripts/install.mjs --check [--target <dir>]   (read-only: which pack, what is behind; exit 1 if an update is needed)\n       node scripts/install.mjs --guided        (asks your role and MCP client, then checks the result)\n\nRe-running updates skills you have not edited (--update says so explicitly). --force replaces edited ones (old copy saved under .koka-backup/).");
     return;
   }
   const target = resolve(o.target || (o.project ? join(process.cwd(), ".claude", "skills") : join(homedir(), ".claude", "skills")));
+  if (o.check) {
+    // Read-only: report, write nothing. Exit 1 when an update is needed.
+    const ins = inspectInstall(target);
+    console.log(formatCheck(ins));
+    process.exit(updatePlan(ins).needs ? 1 : 0);
+  }
   try {
     install({ target, force: o.force, dryRun: o.dryRun, pack: o.pack });
   } catch (e) {

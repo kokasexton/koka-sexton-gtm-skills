@@ -18,7 +18,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROOT, skillNames } from "../lib/system.mjs";
-import { inspectInstall } from "./install.mjs";
+import { inspectInstall, install, updatePlan } from "./install.mjs";
 import { CLIENTS, SERVER_KEY, SERVER_PATH, clientConfigPath, isMain } from "../lib/onboarding.mjs";
 
 /** Start the MCP server, ask for its tools, return their names (or an error). */
@@ -54,7 +54,7 @@ const read = (f) => {
 
 export function doctor({ target = null, home = homedir(), cwd = process.cwd(), platform = process.platform, env = process.env, probe = true } = {}) {
   const checks = [];
-  const add = (id, status, message, fix = null) => checks.push({ id, status, message, ...(fix ? { fix } : {}) });
+  const add = (id, status, message, fix = null, extra = {}) => checks.push({ id, status, message, ...(fix ? { fix } : {}), ...extra });
 
   const major = Number(process.versions.node.split(".")[0]);
   if (major >= 18) add("node", "pass", `Node ${process.versions.node}`);
@@ -88,8 +88,8 @@ export function doctor({ target = null, home = homedir(), cwd = process.cwd(), p
         const label = ins.pack === "full" ? "the full library" : ins.pack === "custom" ? "a custom set" : `the ${ins.pack} pack`;
         const packFlag = ins.pack && !["full", "custom"].includes(ins.pack) ? ` --pack ${ins.pack}` : "";
         const upd = `Run: node scripts/install.mjs --target ${d}${packFlag}   (updates untouched skills)`;
-        if (ins.missing.length) add("install-pack", "fail", `${d} holds ${label}, but ${ins.missing.join(", ")} ${ins.missing.length > 1 ? "are" : "is"} gone`, upd);
-        else if (ins.stale.length) add("install-pack", "warn", `${d} holds ${label}; ${ins.stale.length} skill(s) are behind this checkout: ${ins.stale.join(", ")}`, upd);
+        if (ins.missing.length) add("install-pack", "fail", `${d} holds ${label}, but ${ins.missing.join(", ")} ${ins.missing.length > 1 ? "are" : "is"} gone`, upd, { target: d });
+        else if (ins.stale.length) add("install-pack", "warn", `${d} holds ${label}; ${ins.stale.length} skill(s) are behind this checkout: ${ins.stale.join(", ")}`, upd, { target: d });
         else add("install-pack", "pass", `${d} holds ${label}, up to date${ins.edited.length ? ` (${ins.edited.length} edited locally, left alone: ${ins.edited.join(", ")})` : ""}`);
       }
     }
@@ -136,14 +136,54 @@ export function format(result) {
   return lines.join("\n");
 }
 
-function main(argv) {
+/**
+ * Apply the update doctor prints, for each found install that is behind.
+ * `confirm(plan)` must return true, or nothing is written (no --yes = ask).
+ * Edited skills are left alone, same as install.mjs. Returns what happened.
+ */
+export function fixInstalls(result, { confirm, log = console.log } = {}) {
+  const done = [];
+  for (const c of result.checks.filter((x) => x.id === "install-pack" && x.status !== "pass" && x.target)) {
+    const ins = inspectInstall(c.target);
+    const plan = updatePlan(ins);
+    if (!plan.fixable) { done.push({ target: c.target, applied: false, reason: "nothing to apply" }); continue; }
+    if (!confirm || !confirm({ target: c.target, ...plan })) { done.push({ target: c.target, applied: false, reason: "not confirmed" }); continue; }
+    install({ target: c.target, pack: plan.pack, log });
+    done.push({ target: c.target, applied: true, after: inspectInstall(c.target) });
+  }
+  return done;
+}
+
+async function main(argv) {
   const args = argv.slice(2);
   const target = args.includes("--target") ? args[args.indexOf("--target") + 1] : null;
   if (args.includes("--help")) {
-    console.log("usage: node scripts/doctor.mjs [--target <skills dir>] [--json]");
+    console.log("usage: node scripts/doctor.mjs [--target <skills dir>] [--json] [--fix [--yes]]\n  --fix  apply the printed update to any install that is behind (asks first; --yes skips the question)");
     return;
   }
-  const result = doctor({ target });
+  let result = doctor({ target });
+  if (args.includes("--fix") && !args.includes("--json")) {
+    console.log(format(result));
+    const behind = result.checks.filter((x) => x.id === "install-pack" && x.status !== "pass");
+    if (behind.length) {
+      let confirm = () => args.includes("--yes");
+      if (!args.includes("--yes")) {
+        if (!process.stdin.isTTY) console.log("\n--fix needs a terminal to ask, or --yes. Nothing changed.");
+        else {
+          const { createInterface } = await import("node:readline/promises");
+          const rl = createInterface({ input: process.stdin, output: process.stdout });
+          const answers = new Map();
+          for (const b of behind) answers.set(b.target, /^y/i.test(await rl.question(`\nApply: ${b.fix.replace(/^Run: /, "").replace(/\s+\(.*$/, "")} ? [y/N] `)));
+          rl.close();
+          confirm = (p) => answers.get(p.target) === true;
+        }
+      }
+      for (const r of fixInstalls(result, { confirm })) console.log(r.applied ? `updated ${r.target}` : `${r.target}: ${r.reason}`);
+      result = doctor({ target });
+      console.log("\nAfter:\n" + format(result));
+    }
+    process.exit(result.ok ? 0 : 1);
+  }
   console.log(args.includes("--json") ? JSON.stringify(result, null, 2) : format(result));
   process.exit(result.ok ? 0 : 1);
 }

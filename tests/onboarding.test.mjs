@@ -98,6 +98,31 @@ export async function run() {
       if (c.pack !== "sdr" || !c.stale.includes(sn)) fails.push("inspect: an untouched-but-outdated skill should be stale");
       const d = doctor({ target: t3, home: quiet.home, cwd: quiet.cwd, probe: false });
       if (!d.checks.some((x) => x.id === "install-pack" && x.status === "warn" && /sdr pack/.test(x.message) && x.fix)) fails.push("doctor: a stale pack should warn with a fix");
+      // --check is read-only and says what to run; --fix applies only when confirmed.
+      {
+        const { formatCheck, updatePlan } = await import("../scripts/install.mjs");
+        const { fixInstalls } = await import("../scripts/doctor.mjs");
+        const planC = updatePlan(inspectInstall(t3));
+        if (!planC.needs || !planC.fixable || planC.pack !== "sdr" || !planC.command.includes("--pack sdr")) fails.push("check: a stale sdr install should plan an sdr update: " + JSON.stringify(planC));
+        const before = readFileSync(join(t3, ".koka-manifest.json"), "utf8");
+        const txt = formatCheck(inspectInstall(t3));
+        if (!/sdr pack/.test(txt) || !/behind this checkout/.test(txt) || !txt.includes(planC.command)) fails.push("check: report should name the pack, the stale skill and the command");
+        if (readFileSync(join(t3, ".koka-manifest.json"), "utf8") !== before) fails.push("check: must not write");
+        const res = doctor({ target: t3, home: quiet.home, cwd: quiet.cwd, probe: false });
+        const none = fixInstalls(res, { confirm: () => false, log: () => {} });
+        if (none[0]?.applied || inspectInstall(t3).stale.length === 0) fails.push("fix: without confirmation nothing may change");
+        const yes = fixInstalls(res, { confirm: () => true, log: () => {} });
+        const after = inspectInstall(t3);
+        if (!yes[0]?.applied || after.stale.length || after.missing.length) fails.push("fix: confirmed update should leave the install current: " + JSON.stringify(after));
+        if (updatePlan(after).needs) fails.push("check: a current install needs no update");
+        if (!/up to date/.test(formatCheck(after))) fails.push("check: current install should say up to date");
+        // a local edit survives the fix
+        const ed = Object.keys(JSON.parse(readFileSync(join(t3, ".koka-manifest.json"), "utf8")).skills).filter((n) => n !== "koka").pop();
+        writeFileSync(join(t3, ed, "SKILL.md"), readFileSync(join(t3, ed, "SKILL.md"), "utf8") + "\nmine\n");
+        fixInstalls(doctor({ target: t3, home: quiet.home, cwd: quiet.cwd, probe: false }), { confirm: () => true, log: () => {} });
+        if (!readFileSync(join(t3, ed, "SKILL.md"), "utf8").includes("mine")) fails.push("fix: must not overwrite a locally edited skill");
+        if (!parseArgs(["--check"]).check) fails.push("check: --check should parse");
+      }
       if (!doctor({ target: t2, home: quiet.home, cwd: quiet.cwd, probe: false }).checks.some((x) => x.id === "install-pack" && x.status === "fail")) fails.push("doctor: a missing skill should fail");
     }
 

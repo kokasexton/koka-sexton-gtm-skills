@@ -3,6 +3,10 @@
 Human-readable log of what changed and why. Newest first — one entry per daily-loop run.
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
+## 2026-11-29 (check and fix an install from the command line)
+
+`node scripts/install.mjs --check` is a read-only report: which pack a skills folder holds, which skills are behind this checkout, which you edited, which are gone, and the exact update command (exit 1 when an update is needed, so scripts can gate on it). `node scripts/doctor.mjs --fix` runs that update for you, but only after a yes at the prompt (or `--yes`); without a terminal it changes nothing. Locally edited skills are never overwritten, and a custom set is reported but not auto-updated since we cannot know what was meant. Tests cover the report, no-write on check, refusal without confirmation, a confirmed update leaving the install current, and an edited skill surviving. No statistics. Model: openrouter/anthropic/claude-sonnet-5.5 (single voice; plumbing and tests, no new claims).
+
 ## 2026-11-28 (doctor knows which pack you have, and if it is stale)
 
 `scripts/doctor.mjs` now reads the install manifest and says which pack a skills folder holds (founder, sdr, investor, the full library, or a custom set), which skills are behind this checkout, which you edited locally (an update leaves those alone), and which are missing, with the exact update command. New read-only MCP tool `check_install` gives an agent the same answer for any folder, so it can tell a user "your sdr pack is two skills behind" and offer the fix. It never writes. Tests build real installs and cover current, locally edited, outdated and deleted cases, plus the MCP tool; README and `llms.txt` list the tool. No statistics. Model: openrouter/anthropic/claude-sonnet-5.5 (single voice; plumbing and tests, no new claims).

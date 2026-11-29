@@ -46,7 +46,8 @@ The repo is test-gated. A change doesn't ship unless:
 - [x] (2026-11-26, packs.json, tests/packs.test.mjs, tests/mcp.test.mjs) Pack-level `first_prompts` surfaced via `get_pack`, pinned to skills in the pack
 - [x] (2026-11-27, scripts/install.mjs, docs/*-pack.md, tests/packs.test.mjs) `first_prompts` surfaced in each pack walkthrough and the installed `koka` router note
 - [x] (2026-11-28, scripts/install.mjs `inspectInstall`, scripts/doctor.mjs, MCP `check_install`, tests/onboarding.test.mjs) Doctor reports which pack an install holds and whether it is behind the repo
-- [ ] Next: `install.mjs --check` CLI flag and a `doctor --fix` that applies the printed update command after confirmation
+- [x] (2026-11-29, scripts/install.mjs `--check`/`updatePlan`, scripts/doctor.mjs `--fix`, tests/onboarding.test.mjs) Read-only `--check` and confirmed `doctor --fix`
+- [ ] Next: `update_install` MCP tool is deliberately NOT planned (writes); instead a per-role pack benchmark: score a sample export through each pack's first prompts
 - [x] Worked examples for every skill that ships a tool (`examples/`), pinned by `tests/tools.test.mjs`
 - [x] (2026-11-07, pinned by tests/messaging-examples.test.mjs) Worked examples for ATL/BTL messaging
 - [x] (2026-11-08, tests/call-examples.test.mjs) Worked examples for cold-call-scripts
