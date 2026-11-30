@@ -19,7 +19,8 @@
     "catalog": "node scripts/build-catalog.mjs",
     "install-skills": "node scripts/install.mjs",
     "setup": "node scripts/setup.mjs",
-    "doctor": "node scripts/doctor.mjs"
+    "doctor": "node scripts/doctor.mjs",
+    "bench:packs": "node scripts/pack-benchmark.mjs"
   },
   "license": "MIT",
   "engines": {

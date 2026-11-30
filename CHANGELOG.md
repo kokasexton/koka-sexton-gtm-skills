@@ -3,6 +3,10 @@
 Human-readable log of what changed and why. Newest first — one entry per daily-loop run.
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
+## 2026-11-30 (a benchmark for the role packs)
+
+New `npm run bench:packs` (`scripts/pack-benchmark.mjs`) checks every pack's starter prompts the way an agent would meet them: it runs each sentence through the same skill search the MCP server uses and confirms the intended skill, or its orchestrator, lands in the top five. Today 12 of 12 do, and a test now fails if a pack edit or a skill rewrite breaks that. To make this honest, the search moved out of the server into `lib/search.mjs` so the server and the benchmark share one ranker (behaviour unchanged; the MCP tests still pass). No statistics. Model: openrouter/anthropic/claude-sonnet-5.5 (single voice; refactor plus tests, no new claims).
+
 ## 2026-11-29 (check and fix an install from the command line)
 
 `node scripts/install.mjs --check` is a read-only report: which pack a skills folder holds, which skills are behind this checkout, which you edited, which are gone, and the exact update command (exit 1 when an update is needed, so scripts can gate on it). `node scripts/doctor.mjs --fix` runs that update for you, but only after a yes at the prompt (or `--yes`); without a terminal it changes nothing. Locally edited skills are never overwritten, and a custom set is reported but not auto-updated since we cannot know what was meant. Tests cover the report, no-write on check, refusal without confirmation, a confirmed update leaving the install current, and an edited skill surviving. No statistics. Model: openrouter/anthropic/claude-sonnet-5.5 (single voice; plumbing and tests, no new claims).
