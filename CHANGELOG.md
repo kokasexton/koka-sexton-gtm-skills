@@ -3,6 +3,10 @@
 Human-readable log of what changed and why. Newest first — one entry per daily-loop run.
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
+
+## 2026-12-01 — Routing holds up when people reword the ask
+The pack benchmark only tested the exact first prompts, so it could pass while real phrasing missed. Added 36 hand-written rewordings across the SDR, founder and investor packs (`tests/fixtures/pack-paraphrases.json`, run with `npm run bench:packs -- --paraphrases` or `node scripts/pack-benchmark.mjs --paraphrases`). Baseline: 26 of 36 reached the right skill in the top 5. The shared search (used by the MCP `search_skills` tool too) now has a small synonym map for plain-language words, weights `when_to_use`, and caps body-text counts so broad skills stop crowding out specific ones: 31 of 36, and the original 12 still pass. A test pins 85% as a floor. Five misses remain, logged in the backlog. Model: anthropic/claude-sonnet-5.5.
+
 ## 2026-11-30 (a benchmark for the role packs)
 
 New `npm run bench:packs` (`scripts/pack-benchmark.mjs`) checks every pack's starter prompts the way an agent would meet them: it runs each sentence through the same skill search the MCP server uses and confirms the intended skill, or its orchestrator, lands in the top five. Today 12 of 12 do, and a test now fails if a pack edit or a skill rewrite breaks that. To make this honest, the search moved out of the server into `lib/search.mjs` so the server and the benchmark share one ranker (behaviour unchanged; the MCP tests still pass). No statistics. Model: openrouter/anthropic/claude-sonnet-5.5 (single voice; refactor plus tests, no new claims).

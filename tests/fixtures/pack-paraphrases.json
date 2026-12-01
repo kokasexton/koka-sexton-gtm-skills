@@ -1,0 +1,21 @@
+{
+  "_note": "Hand-written rewordings of each pack first prompt, keyed by pack then by the skill the prompt must reach. Same rule as first_prompts: the skill or its orchestrator must be in the top N of the shared search.",
+  "sdr": {
+    "warm-list": ["Which people in my engagement export should I reach out to first?", "Sort the people who engaged with my posts by who is warmest.", "Who from my likes and comments list do I message today?"],
+    "first-touch": ["Draft an opening message to a prospect based on their recent post.", "Write my first message to someone who just posted about hiring.", "Open a conversation with this lead using something they published this week."],
+    "follow-up": ["Write a follow-up for someone who read my email but did not respond.", "They opened my message and went quiet, what do I send next?", "Draft a nudge for a prospect who never replied."],
+    "personalization-qa": ["Does this opening line sound genuinely personal or like a template?", "Review my personalized opener for anything that reads as mail merge.", "Check whether this personalization is real."]
+  },
+  "founder": {
+    "profile-read": ["Audit my LinkedIn profile and tell me the first thing to change.", "What is wrong with my LinkedIn profile?", "Look at my profile and rank the fixes."],
+    "content-calendar": ["Map out a month of LinkedIn content from my pillars.", "Build me a posting calendar for the next four weeks.", "Schedule my next month of posts across my content pillars."],
+    "content-evaluation": ["Grade this post draft and say whether I should publish it.", "Should I post this draft? Score it first.", "Rate my draft before I ship it."],
+    "post-hooks": ["Write me five opening lines for this post idea.", "I need hook options for this idea.", "Suggest five first lines for my LinkedIn post."]
+  },
+  "investor": {
+    "thesis-fit": ["Convert my investment thesis into a scoring rubric for founders.", "Make a rubric from my thesis so I can score founders.", "Turn what I invest in into criteria I can grade founders against."],
+    "signal-model": ["Order these founders by who is heating up.", "Which founders on my list are warming up most?", "Rank founders by engagement momentum."],
+    "founder-shortlist": ["Make a shortlist from this list and explain why each founder is on it.", "Pick the best founders from this list and give the reason for each.", "Shortlist these founders with a reason per name."],
+    "multi-signal": ["Which of these companies are showing hiring or funding signals?", "Find companies in this list with funding or hiring activity.", "Flag the companies that recently raised or are hiring."]
+  }
+}

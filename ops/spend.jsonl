@@ -28,3 +28,4 @@
 {"date": "2026-11-28", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "doctor pack/staleness check", "summary": "inspectInstall; doctor install-pack check; MCP check_install tool; tests; backlog updated"}
 {"date": "2026-11-29", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "install --check and doctor --fix", "summary": "read-only check, confirmed fix, tests, backlog updated"}
 {"date": "2026-11-30", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "per-role pack benchmark", "summary": "shared lib/search.mjs; scripts/pack-benchmark.mjs; test; backlog updated"}
+{"date": "2026-12-01", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "paraphrase routing benchmark", "summary": "36 paraphrases; search synonyms + when_to_use weighting; 26/36 -> 31/36; floor test; backlog updated"}
