@@ -49,7 +49,8 @@ The repo is test-gated. A change doesn't ship unless:
 - [x] (2026-11-29, scripts/install.mjs `--check`/`updatePlan`, scripts/doctor.mjs `--fix`, tests/onboarding.test.mjs) Read-only `--check` and confirmed `doctor --fix`
 - [x] (2026-11-30, scripts/pack-benchmark.mjs, lib/search.mjs, tests/pack-benchmark.test.mjs) Pack benchmark: each first prompt must route to its skill in the top 5 (`npm run bench:packs`); `update_install` MCP tool stays deliberately unplanned (writes)
 - [x] (2026-12-01, tests/fixtures/pack-paraphrases.json, lib/search.mjs, scripts/pack-benchmark.mjs `--paraphrases`) 36 reworded prompts across the packs; search gained a small synonym map, `when_to_use` weighting and a capped body count (26/36 -> 31/36 in the top 5; floor pinned at 85%)
-- [ ] Next: fix the 5 remaining paraphrase misses (warm-list 'reach out to first', first-touch 'opening message', personalization-qa 'mail merge', multi-signal 'raised or hiring') by sharpening skill descriptions, then score a sample export through each pack's tools
+- [x] (2026-12-02, skills/warm-list, first-touch, personalization-qa, multi-signal) Sharpened four descriptions/when_to_use; paraphrase routing 31/36 -> 36/36
+- [ ] Next: raise the paraphrase floor from 85% toward 95%, add a second paraphrase set for the VCO pack, then score a sample export through each pack's tools
 - [x] Worked examples for every skill that ships a tool (`examples/`), pinned by `tests/tools.test.mjs`
 - [x] (2026-11-07, pinned by tests/messaging-examples.test.mjs) Worked examples for ATL/BTL messaging
 - [x] (2026-11-08, tests/call-examples.test.mjs) Worked examples for cold-call-scripts

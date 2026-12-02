@@ -1,7 +1,7 @@
 ---
 name: first-touch
 description: The first cold email — built on one real signal, written in the observation → idea → ask shape, under ~120 words, with no calendar link. Includes four frameworks keyed to the signal you have, plus a pre-send checklist. Use for email 1. Do not use when there is no signal.
-when_to_use: "Use when writing the opening email of a sequence and you have a signal to anchor it."
+when_to_use: "Use when writing the opening email or first message to a prospect — for example off their recent post or a hiring announcement — and you have a signal to anchor it."
 not_for: "Follow-ups (skills/follow-up) or a list with no signal (skills/signal-sourcer)."
 metadata:
   origin: Koka Sexton

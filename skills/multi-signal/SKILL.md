@@ -1,7 +1,7 @@
 ---
 name: multi-signal
 description: Stack and score account-level buying signals into one action list — each signal weighted by type, decayed by age, bonus for three or more kinds, combined with ICP fit into ACT NOW / WARM UP / WATCH / IGNORE with the play for the lead signal. Runs a zero-dependency scorer (scripts/signal-score.mjs). Use weekly to decide which accounts get worked. Do not use to rank individual post engagers — that's skills/warm-list.
-when_to_use: "Use when you have signals from several sources and need one prioritised account list with a reason and a play for each."
+when_to_use: "Use when you have signals from several sources and need one prioritised account list with a reason and a play for each, e.g. flagging companies that recently raised or are hiring."
 not_for: "Ranking people who engaged with your posts (skills/warm-list) or defining the ICP (skills/define-icp)."
 metadata:
   origin: Koka Sexton

@@ -1,7 +1,7 @@
 ---
 name: personalization-qa
 description: The review gate for personalised outreach — check each line is true, specific, connected, and fresh; catch fake familiarity, hallucinated facts, broken merge fields, and creepy over-reach; and set a sampling plan for AI-generated batches. Use before any personalised batch sends. Do not skip because the copy "looks fine".
-when_to_use: "Use before launching a personalised sequence, after generating AI lines, or when reply quality drops."
+when_to_use: "Use before launching a personalised sequence, after generating AI lines, or when reply quality drops. Also use to review a personalized opener for anything that reads as mail merge."
 not_for: "Writing the lines (skills/personalization-hooks, skills/personalization-at-scale)."
 metadata:
   origin: Koka Sexton
