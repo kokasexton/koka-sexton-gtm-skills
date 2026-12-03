@@ -4,6 +4,9 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-03 — The VCO pack gets its own routing test, and the floor goes up to 95%
+Added 12 hand-written rewordings for the VCO skills (thesis-fit, signal-model, founder-shortlist, committee-map) to the paraphrase set, which now covers all four packs at 48 prompts. All 48 reach the right skill in the top 5. The test floor moved from 85% to 95% and the minimum prompt count from 30 to 45, so routing can't quietly slip. Model: Claude Sonnet 5.5.
+
 ## 2026-12-02 — Every reworded prompt now finds its skill
 Five reworded requests (reach out to first, opening message, mail merge, raised or hiring) still missed their skill. I added those phrasings to the descriptions of warm-list, first-touch, personalization-qa and multi-signal. Paraphrase routing went from 31/36 to 36/36 in the top 5. Model: Claude Sonnet 5.5.
 
