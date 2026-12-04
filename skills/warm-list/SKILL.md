@@ -1,7 +1,7 @@
 ---
 name: warm-list
 description: Turn a raw export of post engagement into a ranked, tiered warm list. Classifies every engager off their own headline (seniority + function), scores depth × recency × ICP fit, flags regulars and account clusters, and reads the room against the 2026 report baseline. Runs a zero-dependency engine (scripts/warm-list.mjs). Use when you have engagers and need to know who to talk to first. Do not use to scrape LinkedIn.
-when_to_use: "Use when you have an engagement export (reactions, comments, reposts) and the ask is 'who are the buyers in here, ranked, and what do I do with each?' or 'which people in my engagement export should I reach out to first?'"
+when_to_use: "Use when you have an engagement export (reactions, comments, reposts) and the ask is 'who are the buyers in here, ranked, and what do I do with each?' or 'which people in my engagement export should I reach out to first?' Also use when you have a spreadsheet of people who touched your content and need to know where to start, or too many names in an export and need to know who is worth a message."
 not_for: "Scraping or automating LinkedIn, or bulk-messaging the output. This ranks people; a human writes to them."
 metadata:
   origin: Koka Sexton

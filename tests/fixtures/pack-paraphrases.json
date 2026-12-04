@@ -4,88 +4,120 @@
     "warm-list": [
       "Which people in my engagement export should I reach out to first?",
       "Sort the people who engaged with my posts by who is warmest.",
-      "Who from my likes and comments list do I message today?"
+      "Who from my likes and comments list do I message today?",
+      "I have a spreadsheet of people who touched my content, where do I start?",
+      "Too many names in my export, who is actually worth a message?"
     ],
     "first-touch": [
       "Draft an opening message to a prospect based on their recent post.",
       "Write my first message to someone who just posted about hiring.",
-      "Open a conversation with this lead using something they published this week."
+      "Open a conversation with this lead using something they published this week.",
+      "I want to say hi to a stranger without sounding like a bot.",
+      "Something this person shared caught my eye, how do I open with it?"
     ],
     "follow-up": [
       "Write a follow-up for someone who read my email but did not respond.",
       "They opened my message and went quiet, what do I send next?",
-      "Draft a nudge for a prospect who never replied."
+      "Draft a nudge for a prospect who never replied.",
+      "No answer after my first note, what now?",
+      "Ghosted after my pitch, how do I bring it back up?"
     ],
     "personalization-qa": [
       "Does this opening line sound genuinely personal or like a template?",
       "Review my personalized opener for anything that reads as mail merge.",
-      "Check whether this personalization is real."
+      "Check whether this personalization is real.",
+      "Is my intro line obviously copy-pasted?",
+      "Would the recipient guess I used a script here?"
     ]
   },
   "founder": {
     "profile-read": [
       "Audit my LinkedIn profile and tell me the first thing to change.",
       "What is wrong with my LinkedIn profile?",
-      "Look at my profile and rank the fixes."
+      "Look at my profile and rank the fixes.",
+      "My LinkedIn page feels off, where do I begin fixing it?",
+      "Review my headline and about section."
     ],
     "content-calendar": [
       "Map out a month of LinkedIn content from my pillars.",
       "Build me a posting calendar for the next four weeks.",
-      "Schedule my next month of posts across my content pillars."
+      "Schedule my next month of posts across my content pillars.",
+      "I need a plan for what to post for the next four weeks.",
+      "Plan my posting schedule so I stop going blank."
     ],
     "content-evaluation": [
       "Grade this post draft and say whether I should publish it.",
       "Should I post this draft? Score it first.",
-      "Rate my draft before I ship it."
+      "Rate my draft before I ship it.",
+      "Is this draft any good before I publish it?",
+      "Grade my post against what the algorithm rewards."
     ],
     "post-hooks": [
       "Write me five opening lines for this post idea.",
       "I need hook options for this idea.",
-      "Suggest five first lines for my LinkedIn post."
+      "Suggest five first lines for my LinkedIn post.",
+      "My first line gets ignored, give me stronger openings.",
+      "Write a better opening sentence for this post."
     ]
   },
   "investor": {
     "thesis-fit": [
       "Convert my investment thesis into a scoring rubric for founders.",
       "Make a rubric from my thesis so I can score founders.",
-      "Turn what I invest in into criteria I can grade founders against."
+      "Turn what I invest in into criteria I can grade founders against.",
+      "Does this startup match what we invest in?",
+      "Check if a company sits inside our focus area."
     ],
     "signal-model": [
       "Order these founders by who is heating up.",
       "Which founders on my list are warming up most?",
-      "Rank founders by engagement momentum."
+      "Rank founders by engagement momentum.",
+      "What should I be watching to tell which founders are heating up?",
+      "Which behaviors on LinkedIn show a founder is raising?"
     ],
     "founder-shortlist": [
       "Make a shortlist from this list and explain why each founder is on it.",
       "Pick the best founders from this list and give the reason for each.",
-      "Shortlist these founders with a reason per name."
+      "Shortlist these founders with a reason per name.",
+      "Boil my scored founders down to the few worth contacting.",
+      "Who do we reach out to this week from the ranked list?"
     ],
     "multi-signal": [
       "Which of these companies are showing hiring or funding signals?",
       "Find companies in this list with funding or hiring activity.",
-      "Flag the companies that recently raised or are hiring."
+      "Flag the companies that recently raised or are hiring.",
+      "Combine several weak clues about a founder into one view.",
+      "One signal is not enough, how do I stack them?"
     ]
   },
   "vco": {
     "thesis-fit": [
       "Turn my investment thesis into a rubric I can score founders against.",
       "I invest in seed-stage vertical software; how do I define who fits?",
-      "Write the investor's version of an ICP from my thesis."
+      "Write the investor's version of an ICP from my thesis.",
+      "Is this portfolio candidate in our lane?",
+      "Test whether this company fits the fund thesis."
     ],
     "signal-model": [
       "Tier everyone in my engagement CSV as cold, warming, hot or urgent.",
       "Score who is warming up based on follows, reactions and comments.",
-      "Which people have compound signals across my team's content?"
+      "Which people have compound signals across my team's content?",
+      "Which founder activity should I treat as a buying cue?",
+      "How do I decide which behaviors count as signals?"
     ],
     "founder-shortlist": [
       "Give me five to ten founders a partner should call this week.",
       "Turn the tiered list into a shortlist someone can act on.",
-      "Which founders from the scored list deserve a first conversation?"
+      "Which founders from the scored list deserve a first conversation?",
+      "Cut the scored founders down to who a partner should ring.",
+      "Pick the founders to prioritize for outreach this week."
     ],
     "committee-map": [
       "Who are all the people I need to win inside this target account?",
       "Map the buying committee at one company.",
-      "Which roles at this account are champions, blockers and approvers?"
+      "Which roles at this account are champions, blockers and approvers?",
+      "Who else is in the deal at this company besides my contact?",
+      "List the stakeholders I need to line up at this account."
     ]
   }
 }

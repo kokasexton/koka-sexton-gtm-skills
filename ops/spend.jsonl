@@ -31,3 +31,4 @@
 {"date": "2026-12-01", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "paraphrase routing benchmark", "summary": "36 paraphrases; search synonyms + when_to_use weighting; 26/36 -> 31/36; floor test; backlog updated"}
 {"date": "2026-12-02", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "fix 5 paraphrase misses", "summary": "Sharpened when_to_use on warm-list, first-touch, personalization-qa, multi-signal; 31/36 -> 36/36; backlog updated"}
 {"date": "2026-12-03", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "VCO paraphrase set + 95% floor", "summary": "12 VCO paraphrases; 48/48 routed; floor 85%->95%; backlog updated"}
+{"date": "2026-12-04", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "harder paraphrases", "summary": "32 vaguer paraphrases; 7 misses fixed via when_to_use; 79/80; min count 75"}

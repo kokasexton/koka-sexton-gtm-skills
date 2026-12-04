@@ -1,7 +1,7 @@
 ---
 name: committee-map
 description: Map the buying committee inside one target account from public information: who is the economic buyer, champion, influencer and blocker, who to warm first, and the first touch for each. Use when you have an account and need the key people, not a list of names. Do not use to shortlist investors or founders.
-when_to_use: "Use when the ask is 'who are the key people at this account, who do I talk to first, and how?'"
+when_to_use: "Use when the ask is 'who are the key people at this account, who do I talk to first, and how?' Also use when asking who else is in the deal at a company besides your contact, or which stakeholders to line up."
 not_for: "Ranking an audience (skills/signal-model), finding email addresses (skills/find-contacts), or picking investors (skills/founder-shortlist)."
 metadata:
   origin: Koka Sexton

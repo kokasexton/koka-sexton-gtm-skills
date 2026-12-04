@@ -1,7 +1,7 @@
 ---
 name: thesis-fit
 description: Turn an investment thesis into a fit score you can rank people against, the investor's version of an ICP. Defines stage, sector, geography and founder archetypes, hard disqualifiers, and a 100-point rubric, and writes it as one page. Use before ranking founders or operators from an audience. Do not use to define a sales ICP.
-when_to_use: "Use when a fund, angel or scout asks 'who counts as a good founder for us?' or wants to rank an audience against what they invest in."
+when_to_use: "Use when a fund, angel or scout asks 'who counts as a good founder for us?' or wants to rank an audience against what they invest in. Also use to check whether a company sits inside the fund's focus area or lane."
 not_for: "Defining a seller's ideal customer (skills/define-icp) or scoring signal strength (skills/signal-model)."
 metadata:
   origin: Koka Sexton

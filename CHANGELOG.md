@@ -4,6 +4,9 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-04 — Harder, vaguer prompts: 80 reworded asks, 79 route correctly
+Added 32 looser, more casual rewordings (for example "Ghosted after my pitch, how do I bring it back up?") so each pack skill now has five. The first run missed 7 of the 32. I added plain-language trigger phrases to the when_to_use lines of warm-list, first-touch, personalization-qa, thesis-fit, signal-model and committee-map, which brought it to 79/80. The one remaining miss (a "would the recipient guess I used a script" prompt for personalization-qa lands at rank 6) is left visible rather than tuned away. The test now requires at least 75 paraphrases. Model: anthropic/claude-sonnet-5.5.
+
 ## 2026-12-03 — The VCO pack gets its own routing test, and the floor goes up to 95%
 Added 12 hand-written rewordings for the VCO skills (thesis-fit, signal-model, founder-shortlist, committee-map) to the paraphrase set, which now covers all four packs at 48 prompts. All 48 reach the right skill in the top 5. The test floor moved from 85% to 95% and the minimum prompt count from 30 to 45, so routing can't quietly slip. Model: Claude Sonnet 5.5.
 

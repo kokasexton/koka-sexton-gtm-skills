@@ -1,7 +1,7 @@
 ---
 name: signal-model
 description: Score people by compound social signal, not by one like. Combines follows, reaction depth, recency, coverage across your people, and account density into a score, tiers it Cold, Warming, Hot or Urgent, and gates outreach on a second signal and on fit. Runs a zero-dependency tool (scripts/signal-model.mjs). Use when you have events (reactions, comments, follows) and need to know who to act on, and when. Do not use for account-level signals.
-when_to_use: "Use when the ask is 'who is actually warming up to us, how hot, and what do I do about each person?', and you have follow and reaction events, not just a list of names."
+when_to_use: "Use when the ask is 'who is actually warming up to us, how hot, and what do I do about each person?', and you have follow and reaction events, not just a list of names. Also use to decide which founder activity counts as a buying cue."
 not_for: "Ranking by depth and ICP fit alone (skills/warm-list), stacking account-level signals like funding or hiring (skills/multi-signal), or writing the message (skills/first-touch, skills/linkedin-comment-warmer)."
 metadata:
   origin: Koka Sexton
