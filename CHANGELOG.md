@@ -4,6 +4,9 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-05 — Last routing miss fixed: 80/80 paraphrases route
+The one prompt that missed ("Would the recipient guess I used a script here?", rank 6) now reaches personalization-qa after I added the template/automation wording to its when_to_use. All 80 reworded prompts land in the top 5. Model: anthropic/claude-sonnet-5.5.
+
 ## 2026-12-04 — Harder, vaguer prompts: 80 reworded asks, 79 route correctly
 Added 32 looser, more casual rewordings (for example "Ghosted after my pitch, how do I bring it back up?") so each pack skill now has five. The first run missed 7 of the 32. I added plain-language trigger phrases to the when_to_use lines of warm-list, first-touch, personalization-qa, thesis-fit, signal-model and committee-map, which brought it to 79/80. The one remaining miss (a "would the recipient guess I used a script" prompt for personalization-qa lands at rank 6) is left visible rather than tuned away. The test now requires at least 75 paraphrases. Model: anthropic/claude-sonnet-5.5.
 

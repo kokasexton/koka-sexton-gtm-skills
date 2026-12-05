@@ -52,7 +52,8 @@ The repo is test-gated. A change doesn't ship unless:
 - [x] (2026-12-02, skills/warm-list, first-touch, personalization-qa, multi-signal) Sharpened four descriptions/when_to_use; paraphrase routing 31/36 -> 36/36
 - [x] (2026-12-03, tests/fixtures/pack-paraphrases.json, tests/pack-benchmark.test.mjs) VCO paraphrase set added (48/48 routed); floor raised to 95%
 - [x] (2026-12-04, tests/fixtures/pack-paraphrases.json, six skills' when_to_use) 5 paraphrases per skill, vaguer wording; 79/80 routed
-- [ ] Next: fix the last miss (personalization-qa, rank 6); score a sample export through each pack's tools
+- [x] (2026-12-05, skills/personalization-qa) Last miss fixed; 80/80 routed
+- [ ] Next: score a sample export through each pack's tools
 - [x] Worked examples for every skill that ships a tool (`examples/`), pinned by `tests/tools.test.mjs`
 - [x] (2026-11-07, pinned by tests/messaging-examples.test.mjs) Worked examples for ATL/BTL messaging
 - [x] (2026-11-08, tests/call-examples.test.mjs) Worked examples for cold-call-scripts
