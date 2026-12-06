@@ -33,3 +33,4 @@
 {"date": "2026-12-03", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "VCO paraphrase set + 95% floor", "summary": "12 VCO paraphrases; 48/48 routed; floor 85%->95%; backlog updated"}
 {"date": "2026-12-04", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "harder paraphrases", "summary": "32 vaguer paraphrases; 7 misses fixed via when_to_use; 79/80; min count 75"}
 {"date": "2026-12-05", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "fix last paraphrase miss", "summary": "personalization-qa when_to_use extended; 80/80 routed"}
+{"date": "2026-12-06", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "VCO walkthrough test", "summary": "tests/vco-walkthrough.test.mjs pins vco-pack.md quotes to signal-model output; backlog updated"}

@@ -36,6 +36,7 @@ import { run as founderWalkthrough } from "./founder-walkthrough.test.mjs";
 import { run as onboarding } from "./onboarding.test.mjs";
 import { run as packBenchmark } from "./pack-benchmark.test.mjs";
 import { run as investorWalkthrough } from "./investor-walkthrough.test.mjs";
+import { run as vcoWalkthrough } from "./vco-walkthrough.test.mjs";
 
 const suites = [
   ["frontmatter", frontmatter],
@@ -66,6 +67,7 @@ const suites = [
   ["sdr-walkthrough", sdrWalkthrough],
   ["founder-walkthrough", founderWalkthrough],
   ["investor-walkthrough", investorWalkthrough],
+  ["vco-walkthrough", vcoWalkthrough],
   ["onboarding", onboarding],
   ["packs", packsTest],
   ["pack-benchmark", packBenchmark],

@@ -4,6 +4,9 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-06 — The VCO walkthrough can no longer drift from the engine
+The VCO pack guide quotes ten rows of signal-model output across its investor and seller paths, but only the investor and SDR guides had tests pinning their quotes. Added `tests/vco-walkthrough.test.mjs`: it runs the engine on both example files and fails if a summary line or any quoted row (name, company, tier, score, fit) no longer matches. I checked it catches a changed score. Model: anthropic/claude-sonnet-5.5.
+
 ## 2026-12-05 — Last routing miss fixed: 80/80 paraphrases route
 The one prompt that missed ("Would the recipient guess I used a script here?", rank 6) now reaches personalization-qa after I added the template/automation wording to its when_to_use. All 80 reworded prompts land in the top 5. Model: anthropic/claude-sonnet-5.5.
 

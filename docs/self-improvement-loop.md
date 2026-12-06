@@ -53,7 +53,8 @@ The repo is test-gated. A change doesn't ship unless:
 - [x] (2026-12-03, tests/fixtures/pack-paraphrases.json, tests/pack-benchmark.test.mjs) VCO paraphrase set added (48/48 routed); floor raised to 95%
 - [x] (2026-12-04, tests/fixtures/pack-paraphrases.json, six skills' when_to_use) 5 paraphrases per skill, vaguer wording; 79/80 routed
 - [x] (2026-12-05, skills/personalization-qa) Last miss fixed; 80/80 routed
-- [ ] Next: score a sample export through each pack's tools
+- [x] (2026-12-06, tests/vco-walkthrough.test.mjs) VCO pack walkthrough pinned to signal-model output (summary lines + 10 quoted rows, both paths)
+- [ ] Next: pin multi-signal and sdr-tools example output the same way; then score a sample export through each pack's tools
 - [x] Worked examples for every skill that ships a tool (`examples/`), pinned by `tests/tools.test.mjs`
 - [x] (2026-11-07, pinned by tests/messaging-examples.test.mjs) Worked examples for ATL/BTL messaging
 - [x] (2026-11-08, tests/call-examples.test.mjs) Worked examples for cold-call-scripts
@@ -74,7 +75,7 @@ The repo is test-gated. A change doesn't ship unless:
 - [x] Make `lint-post.mjs` read thresholds from `skills/linkedin-algorithm/data/benchmarks.json`
 - [x] Benchmark tables: see above
 - [x] (2026-11-19, tests/packs.test.mjs) Per-role packs (SDR, founder, investor) via `install.mjs --pack`
-- [ ] Next: expose packs through the MCP server and the Claude Code plugin; add a pack-specific "start here" note per role
+- [x] (done 2026-11-21, MCP `list_packs`/`get_pack`) Expose packs through the MCP server; per-role start-here notes shipped as pack walkthroughs
 - [x] Install paths: MCP server, Claude Code plugin + marketplace, `scripts/install.mjs`
 - [x] (2026-11-05, pinned by tests/threshold-source.test.mjs) `lint_post` / `linkedin_benchmark` share one threshold source (benchmarks.json)
 - [x] (2026-11-06) `lint-email` thresholds + slop list in `skills/cold-email/data/thresholds.json`, pinned by tests/email-threshold.test.mjs; `warm-list` already reads `taxonomy.json`
