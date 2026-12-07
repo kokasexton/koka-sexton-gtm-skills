@@ -28,6 +28,11 @@ export function run() {
   const ms = node(["skills/multi-signal/scripts/signal-score.mjs", "skills/multi-signal/examples/signals.csv"]);
   need("multi-signal", ms, "ACT NOW **1** · WARM UP **2** · WATCH **2** · IGNORE **1**");
   quoted("ACT NOW 1, WARM UP 2, WATCH 2, IGNORE 1");
+  // Every ranked row quoted in the doc's block must match the engine's action, account, fit and timing.
+  const engineRows = ms.split("\n").filter((l) => /^\| (ACT NOW|WARM UP|WATCH|IGNORE) \|/.test(l)).map((l) => l.split("|").slice(1, 5).map((c) => c.replace("⧉", "").trim()));
+  const docRows = doc.split("\n").map((l) => l.match(/^(ACT NOW|WARM UP|WATCH|IGNORE)\s+(.+?)\s+fit (\d+)\s+timing (\d+)\s*$/)).filter(Boolean).map((m) => m.slice(1, 5));
+  if (docRows.length !== engineRows.length) fails.push(`multi-signal: doc quotes ${docRows.length} ranked rows, engine prints ${engineRows.length}`);
+  engineRows.forEach((r, i) => { if (JSON.stringify(r) !== JSON.stringify(docRows[i])) fails.push(`multi-signal: row ${i + 1} is ${r.join("/")} in the engine but ${(docRows[i] || []).join("/")} in the doc`); });
 
   for (const s of ["thesis-fit", "signal-model", "multi-signal", "funding-signals", "hiring-signals", "job-changes", "founder-shortlist", "committee-map", "linkedin-signal-stack", "linkedin-comment-warmer", "linkedin-safety", "dm-scripts"]) if (!packSkills("investor").includes(s)) fails.push(`investor pack no longer includes ${s}, which the walkthrough names`);
   return fails;

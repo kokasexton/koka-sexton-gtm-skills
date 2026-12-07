@@ -54,7 +54,8 @@ The repo is test-gated. A change doesn't ship unless:
 - [x] (2026-12-04, tests/fixtures/pack-paraphrases.json, six skills' when_to_use) 5 paraphrases per skill, vaguer wording; 79/80 routed
 - [x] (2026-12-05, skills/personalization-qa) Last miss fixed; 80/80 routed
 - [x] (2026-12-06, tests/vco-walkthrough.test.mjs) VCO pack walkthrough pinned to signal-model output (summary lines + 10 quoted rows, both paths)
-- [ ] Next: pin multi-signal and sdr-tools example output the same way; then score a sample export through each pack's tools
+- [x] (2026-12-07, docs/investor-pack.md, tests/investor-walkthrough.test.mjs) multi-signal ranked output quoted in the investor guide and pinned row by row; sdr-tools' only tool (pipeline-math) was already pinned by tests/sdr-walkthrough.test.mjs
+- [ ] Next: score a sample export through each pack's tools (founder pack first); pin the founder guide's remaining quoted output
 - [x] Worked examples for every skill that ships a tool (`examples/`), pinned by `tests/tools.test.mjs`
 - [x] (2026-11-07, pinned by tests/messaging-examples.test.mjs) Worked examples for ATL/BTL messaging
 - [x] (2026-11-08, tests/call-examples.test.mjs) Worked examples for cold-call-scripts

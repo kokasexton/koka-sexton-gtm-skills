@@ -36,7 +36,18 @@ A person engaging is one kind of signal. A round, a hiring push or a leader movi
 node skills/multi-signal/scripts/signal-score.mjs skills/multi-signal/examples/signals.csv
 ```
 
-On the example file the output is ACT NOW 1, WARM UP 2, WATCH 2, IGNORE 1. The example accounts are written from a seller's point of view, so for an investor read the funding and hiring rows as company-building signals, then use the three skills for the play: reach the leader the money is for, write to the problem a hire is meant to solve, and use the job-change window.
+On the example file the output is ACT NOW 1, WARM UP 2, WATCH 2, IGNORE 1, ranked like this (action, account, fit, timing; the full output also lists the signals and the play):
+
+```
+ACT NOW  Northwind Analytics  fit 85  timing 85
+WARM UP  Bluepeak             fit 72  timing 42
+WARM UP  Larkspur             fit 68  timing 23
+WATCH    Fernway              fit 45  timing 13
+WATCH    Quillstack           fit 80  timing 5
+IGNORE   Kestrel Labs         fit 30  timing 13
+```
+
+Quillstack has a strong fit of 80 but its funding signal is 90 days old, so it sits at WATCH: old signals decay. Kestrel Labs is IGNORE on fit 30 and one signal. The example accounts are written from a seller's point of view, so for an investor read the funding and hiring rows as company-building signals, then use the three skills for the play: reach the leader the money is for, write to the problem a hire is meant to solve, and use the job-change window.
 
 ## 5. Turn the ranking into a shortlist (`founder-shortlist`)
 

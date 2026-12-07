@@ -4,6 +4,9 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-07 — The investor guide shows the multi-signal ranking, and a test keeps it honest
+The investor guide only said multi-signal gives "ACT NOW 1, WARM UP 2, WATCH 2, IGNORE 1" without showing who. It now quotes the six ranked accounts (action, fit, timing) and explains two of them: Quillstack has fit 80 but a 90-day-old funding signal, so it waits; Kestrel Labs is ignored on fit 30. `tests/investor-walkthrough.test.mjs` compares each quoted row to the scorer's output; I changed one number to confirm it fails. The sdr-tools item on the backlog needed no work, since its only tool was already pinned by the SDR walkthrough test. Model: anthropic/claude-sonnet-5.5.
+
 ## 2026-12-06 — The VCO walkthrough can no longer drift from the engine
 The VCO pack guide quotes ten rows of signal-model output across its investor and seller paths, but only the investor and SDR guides had tests pinning their quotes. Added `tests/vco-walkthrough.test.mjs`: it runs the engine on both example files and fails if a summary line or any quoted row (name, company, tier, score, fit) no longer matches. I checked it catches a changed score. Model: anthropic/claude-sonnet-5.5.
 
