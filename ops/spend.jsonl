@@ -35,3 +35,4 @@
 {"date": "2026-12-05", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "fix last paraphrase miss", "summary": "personalization-qa when_to_use extended; 80/80 routed"}
 {"date": "2026-12-06", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "VCO walkthrough test", "summary": "tests/vco-walkthrough.test.mjs pins vco-pack.md quotes to signal-model output; backlog updated"}
 {"date": "2026-12-07", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "pin multi-signal output in investor guide", "summary": "investor-pack.md quotes six ranked rows; investor-walkthrough test pins each row; backlog updated"}
+{"date": "2026-12-08", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "pin founder guide lint findings and batch rows", "summary": "founder-pack.md quotes 4 lint fails + 3 batch rows; founder-walkthrough test pins each; backlog updated"}

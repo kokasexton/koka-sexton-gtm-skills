@@ -4,6 +4,9 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-08 — The founder guide shows its findings, and a test keeps them honest
+The founder guide said the example draft "gets BLOCK with 4 fails" but only named them in a clause, and the batch table was prose. It now lists each fail with its source (hashtags, link in body, engagement bait, slop) and quotes the three batch rows. `tests/founder-walkthrough.test.mjs` pins each finding and each row to the engine output. Model: anthropic/claude-sonnet-5.5.
+
 ## 2026-12-07 — The investor guide shows the multi-signal ranking, and a test keeps it honest
 The investor guide only said multi-signal gives "ACT NOW 1, WARM UP 2, WATCH 2, IGNORE 1" without showing who. It now quotes the six ranked accounts (action, fit, timing) and explains two of them: Quillstack has fit 80 but a 90-day-old funding signal, so it waits; Kestrel Labs is ignored on fit 30. `tests/investor-walkthrough.test.mjs` compares each quoted row to the scorer's output; I changed one number to confirm it fails. The sdr-tools item on the backlog needed no work, since its only tool was already pinned by the SDR walkthrough test. Model: anthropic/claude-sonnet-5.5.
 

@@ -46,6 +46,13 @@ node skills/content-evaluation/scripts/lint-post.mjs skills/content-evaluation/e
 
 The example `before.md` gets **BLOCK** with 4 fails and 3 warnings: 7 hashtags, a link in the body, engagement bait, and slop phrases. The rewrite in `after.md` gets **SHIP** with 0 fails: 1,511 characters, one hashtag, no links. The fix was the lesson, not more words.
 
+The four fails on `before.md`, each with its source:
+
+- `hashtags`: 7 hashtags. 6+ drops median engagement to 33 (−63%). Use 1–2. (LinkedIn Algorithm Report 2026)
+- `link-in-body`: a link in the post body gets buried. Put it in the first comment or a document. (LinkedIn Algorithm Report 2026)
+- `engagement-bait`: formulaic CTAs like "Comment "YES" below" are penalised. (LinkedIn Algorithm Report 2026)
+- `slop`: "in today's fast-paced", "game-changer", "unlock the power". (KOKA.md voice rules)
+
 Write the hook and shape with `post-hooks`, `post-storytelling` and `post-formats`. Pick the time with `post-scheduling`. Plan the first reply and the comment follow-up with `post-engagement` and `post-cta`. Turn one strong post into several with `repurposing`.
 
 ## 5. Check the whole batch (`month-of-posts`)
@@ -56,7 +63,13 @@ Run every draft in a folder through the same gate and get one readiness table.
 node skills/month-of-posts/scripts/batch-lint.mjs skills/month-of-posts/examples/posts
 ```
 
-On the three example drafts: 2 approved, 1 ready to post, 1 blocked by the gate, 1 waiting on your input. The blocked draft is approved but not ready, because of its hashtags and a link in the body. A post is ready only when you approved it, the gate does not block it, and no placeholder is left. Nothing is posted for you.
+On the three example drafts: 2 approved, 1 ready to post, 1 blocked by the gate, 1 waiting on your input. The blocked draft is approved but not ready, because of its hashtags and a link in the body. | File | Date | Verdict | Status | Ready | Why not |
+|---|---|---|---|---|---|
+| 01-monday-three-numbers.md | 2026-12-07 | SHIP | approved | yes | - |
+| 02-tuesday-data-room.md | 2026-12-08 | SHIP WITH EDITS | draft | no | not approved yet; 1 unfilled placeholder |
+| 03-wednesday-blog.md | 2026-12-09 | BLOCK | approved | no | blocked: hashtags, link-in-body |
+
+A post is ready only when you approved it, the gate does not block it, and no placeholder is left. Nothing is posted for you.
 
 ## 6. Show up in public safely
 

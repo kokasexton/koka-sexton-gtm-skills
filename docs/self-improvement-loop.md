@@ -55,7 +55,8 @@ The repo is test-gated. A change doesn't ship unless:
 - [x] (2026-12-05, skills/personalization-qa) Last miss fixed; 80/80 routed
 - [x] (2026-12-06, tests/vco-walkthrough.test.mjs) VCO pack walkthrough pinned to signal-model output (summary lines + 10 quoted rows, both paths)
 - [x] (2026-12-07, docs/investor-pack.md, tests/investor-walkthrough.test.mjs) multi-signal ranked output quoted in the investor guide and pinned row by row; sdr-tools' only tool (pipeline-math) was already pinned by tests/sdr-walkthrough.test.mjs
-- [ ] Next: score a sample export through each pack's tools (founder pack first); pin the founder guide's remaining quoted output
+- [x] (2026-12-08, docs/founder-pack.md, tests/founder-walkthrough.test.mjs) Founder guide quotes the four lint fails and the three batch rows; pinned finding by finding and row by row
+- [ ] Next: score a sample export through each pack's tools (SDR pack: pin remaining quoted rows)
 - [x] Worked examples for every skill that ships a tool (`examples/`), pinned by `tests/tools.test.mjs`
 - [x] (2026-11-07, pinned by tests/messaging-examples.test.mjs) Worked examples for ATL/BTL messaging
 - [x] (2026-11-08, tests/call-examples.test.mjs) Worked examples for cold-call-scripts
