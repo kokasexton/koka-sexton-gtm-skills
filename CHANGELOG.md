@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-09
+
+The SDR guide names five people from the example warm list and two headline edge cases. Only the totals were checked before. The test now checks each person's tier and evidence row (Dana, Raj, Mia, Grace, Tom). It also checks that the assistant-to-a-CEO headline stays unclassified and the fractional CMO keeps the fractional flag. If the engine changes, the guide has to change with it. Model: claude-sonnet-5.5 (one model, small mechanical change; well under the $2 budget).
+
 ## 2026-12-08 — The founder guide shows its findings, and a test keeps them honest
 The founder guide said the example draft "gets BLOCK with 4 fails" but only named them in a clause, and the batch table was prose. It now lists each fail with its source (hashtags, link in body, engagement bait, slop) and quotes the three batch rows. `tests/founder-walkthrough.test.mjs` pins each finding and each row to the engine output. Model: anthropic/claude-sonnet-5.5.
 

@@ -21,6 +21,21 @@ export function run() {
   need("warm-list", wl, "**10** unique engagers", "**60%** Director+", "P0 **3** · P1 **4** · P2 **0** · P3 **3**", "Northwind Analytics", "Dana Okafor", "last 106d ago");
   quoted("10 unique engagers", "60% Director+", "P0 x3, P1 x4, P2 x0, P3 x3", "106 days");
 
+  // Every person the walkthrough names, pinned row by row.
+  const row = (name) => wl.split("\n").find((l) => l.startsWith("| P") && l.includes(`| ${name} |`)) || "";
+  const rowHas = (name, ...pieces) => { const r = row(name); if (!r) fails.push(`warm-list: no ranked row for ${name}`); for (const p of pieces) if (!r.includes(p)) fails.push(`warm-list row ${name} lacks "${p}"`); };
+  rowHas("Dana Okafor", "| P0 |", "2 comments (2 substantive)", "REGULAR", "ACCOUNT CLUSTER (Northwind Analytics)");
+  rowHas("Raj Patel", "| P1 |", "ACCOUNT CLUSTER", "multi-thread");
+  rowHas("Mia Chen", "| P1 |", "ACCOUNT CLUSTER", "multi-thread");
+  rowHas("Grace Kim", "| P1 |", "c-suite", "last 106d ago", "one more genuine reply");
+  rowHas("Tom Becker", "| P0 |", "FRACTIONAL");
+  quoted("Dana Okafor (2 substantive comments, regular, inside the cluster)", "Raj Patel and Mia Chen are P1", "Grace Kim is a c-suite comment from 106 days ago", "flagged FRACTIONAL", "unclassified");
+  const cls = (h) => JSON.parse(node(["skills/warm-list/scripts/warm-list.mjs", "--classify", h]));
+  const ea = cls("Executive Assistant to the CEO at Bluepeak");
+  if (ea.seniority !== "unclassified") fails.push(`classify: assistant to a CEO is "${ea.seniority}", walkthrough says unclassified`);
+  const fc = cls("I help founders scale to $10M ARR | Fractional CMO | Ex-VP Sales");
+  if (!fc.flags.includes("fractional")) fails.push("classify: fractional CMO lost its fractional flag");
+
   const rates = node(["skills/outbound-metrics/scripts/pipeline-math.mjs", "rates", "skills/outbound-metrics/examples/counts.json"]);
   need("rates", rates, "**0.4%**", "about **250** sends");
   const plan = node(["skills/outbound-metrics/scripts/pipeline-math.mjs", "plan", "skills/outbound-metrics/examples/plan.json"]);
