@@ -1,7 +1,7 @@
 ---
 name: linkedin-content
 description: Write, publish, and work LinkedIn posts the way the 2026 data says wins — hooks that earn the first cohort, bodies that teach, formats that keep people on-platform, 3–5 posts a week, and a comment section run like a CRM. Every number traces to the LinkedIn Algorithm Report. Use for anything about a LinkedIn post or posting strategy. Do not use for paid LinkedIn — that's skills/linkedin-ads.
-when_to_use: "Use for writing a LinkedIn post, choosing its format, planning cadence and timing, working the comments, or repurposing content."
+when_to_use: "Use for writing a LinkedIn post, choosing its format, planning cadence and timing, working the comments, or repurposing content. Typical asks: 'write a post about a topic', 'draft my LinkedIn post', 'what should I post'."
 not_for: "LinkedIn Ads (skills/linkedin-ads), DMs and connection outreach (skills/linkedin), or the full multi-channel content system (skills/content-engineer)."
 metadata:
   origin: Koka Sexton

@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-10 — Every phrase in the skills guide now has to find its skill
+
+The skills guide tells readers what to say to start each skill, 24-odd "Try saying" phrases. Nobody checked that the library's own search finds the right skill from them. A new test, `tests/skills-guide-routing.test.mjs`, runs each phrase through the search and requires the skill in that row (or its orchestrator) in the top 5. It also checks every skill the guide links to exists. Two phrases failed: "Who should I be selling to?" (define-icp) and "Write a post about [topic]" (linkedin-content). I added those plain asks to the two skills' `when_to_use`. Model: claude-sonnet-5.5 (one model, small mechanical change; well under the $2 budget).
+
 ## 2026-12-09
 
 The SDR guide names five people from the example warm list and two headline edge cases. Only the totals were checked before. The test now checks each person's tier and evidence row (Dana, Raj, Mia, Grace, Tom). It also checks that the assistant-to-a-CEO headline stays unclassified and the fractional CMO keeps the fractional flag. If the engine changes, the guide has to change with it. Model: claude-sonnet-5.5 (one model, small mechanical change; well under the $2 budget).

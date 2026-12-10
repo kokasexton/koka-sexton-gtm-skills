@@ -1,7 +1,7 @@
 ---
 name: define-icp
 description: Define the ideal customer profile in three layers — firmographic fit (who they are), situational fit (what's true right now), and behavioural fit (what they do) — with a 100-point scoring model built from your best customers, not your wishlist. Use when starting outbound, ABM, or ads, or when "everyone" is the ICP. Do not use to describe personas' feelings.
-when_to_use: "Use when the ICP is undefined, too broad, or based on opinion — before sourcing, scoring, or targeting."
+when_to_use: "Use when the ICP is undefined, too broad, or based on opinion — before sourcing, scoring, or targeting. Typical asks: 'who should I be selling to?', 'who is my ideal customer?', 'define my target customer'."
 not_for: "Persona messaging (skills/cold-email) or ranking engagers (skills/warm-list)."
 metadata:
   origin: Koka Sexton

@@ -35,6 +35,7 @@ import { run as sdrWalkthrough } from "./sdr-walkthrough.test.mjs";
 import { run as founderWalkthrough } from "./founder-walkthrough.test.mjs";
 import { run as onboarding } from "./onboarding.test.mjs";
 import { run as packBenchmark } from "./pack-benchmark.test.mjs";
+import { run as skillsGuideRouting } from "./skills-guide-routing.test.mjs";
 import { run as investorWalkthrough } from "./investor-walkthrough.test.mjs";
 import { run as vcoWalkthrough } from "./vco-walkthrough.test.mjs";
 
@@ -71,6 +72,7 @@ const suites = [
   ["onboarding", onboarding],
   ["packs", packsTest],
   ["pack-benchmark", packBenchmark],
+  ["skills-guide-routing", skillsGuideRouting],
   ["portable-refs", portableRefs],
   ["counts", countsTest],
 ];

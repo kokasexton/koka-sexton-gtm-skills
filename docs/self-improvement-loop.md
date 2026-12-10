@@ -57,7 +57,8 @@ The repo is test-gated. A change doesn't ship unless:
 - [x] (2026-12-07, docs/investor-pack.md, tests/investor-walkthrough.test.mjs) multi-signal ranked output quoted in the investor guide and pinned row by row; sdr-tools' only tool (pipeline-math) was already pinned by tests/sdr-walkthrough.test.mjs
 - [x] (2026-12-08, docs/founder-pack.md, tests/founder-walkthrough.test.mjs) Founder guide quotes the four lint fails and the three batch rows; pinned finding by finding and row by row
 - [x] (2026-12-09, tests/sdr-walkthrough.test.mjs) SDR guide's named rows and headline edge cases pinned
-- [ ] Next: pin the quoted VCO/investor edge cases in `docs/skills-guide.md`, or add a fourth pack (e.g. content-marketer) with walkthrough
+- [x] (2026-12-10, tests/skills-guide-routing.test.mjs, define-icp, linkedin-content) Every skills-guide "Try saying" phrase routes to its skill in the top 5
+- [ ] Next: add a fourth pack (e.g. content-marketer) with walkthrough
 - [x] Worked examples for every skill that ships a tool (`examples/`), pinned by `tests/tools.test.mjs`
 - [x] (2026-11-07, pinned by tests/messaging-examples.test.mjs) Worked examples for ATL/BTL messaging
 - [x] (2026-11-08, tests/call-examples.test.mjs) Worked examples for cold-call-scripts
