@@ -32,9 +32,24 @@ Turn reactions and comments into buyer intelligence: what share of engagers matc
 - **Engagement clusters by company** — that's account-level intent, visible publicly.
 - **Most engagers appear once.** The repeating few are the warmest audience in B2B.
 
+## Quality check
+
+Run every report through these before it goes to the user. Any "no" means redo it.
+
+1. **Evidence?** Does every named profile show how they engaged, how often and how recently?
+2. **Own headline?** Was each person classified off their own headline, not who they say they help? "Ex-VP", "assistant to the CEO" and "I help CEOs" are not buyers; a fractional exec is flagged, not hidden.
+3. **Baseline?** Is the match rate set against the 1-in-3 Director+ baseline from `skills/linkedin-algorithm`, not shown as a bare percentage?
+4. **Depth over count?** Do comments outrank reactions, and is "Great post!" kept below a substantive comment?
+5. **Clusters?** Are 3+ engagers from one company called out as an account?
+6. **True?** Is every figure from the user's own export? If there are too few engagers to say anything, say so rather than extrapolate.
+
 ## Output
 
 A ranked engager list with per-person evidence — not just a match percentage.
+
+## Worked example
+
+`examples/report.md` is a fictional report built from the `warm-list` example export. Its figures are pinned to the engine by `tests/engager-analytics-examples.test.mjs`.
 
 ## Routing
 - Run it on an export (classify, score, tier) → `warm-list`

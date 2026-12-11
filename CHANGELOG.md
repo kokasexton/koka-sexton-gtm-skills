@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-11 — The engager analytics skill gets a quality check and a worked example
+
+`linkedin-engager-analytics` was one of the thinnest skills: no check, no example. It now has a six-question quality check (evidence per person, classify off their own headline, set the match rate against the 33% Director+ baseline, depth over count, call out account clusters, no extrapolating from too few engagers) and a fictional worked report built from the `warm-list` example export. `tests/engager-analytics-examples.test.mjs` runs the engine and requires every figure and the three top profiles in the example to match. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).
+
 ## 2026-12-10 — Every phrase in the skills guide now has to find its skill
 
 The skills guide tells readers what to say to start each skill, 24-odd "Try saying" phrases. Nobody checked that the library's own search finds the right skill from them. A new test, `tests/skills-guide-routing.test.mjs`, runs each phrase through the search and requires the skill in that row (or its orchestrator) in the top 5. It also checks every skill the guide links to exists. Two phrases failed: "Who should I be selling to?" (define-icp) and "Write a post about [topic]" (linkedin-content). I added those plain asks to the two skills' `when_to_use`. Model: claude-sonnet-5.5 (one model, small mechanical change; well under the $2 budget).

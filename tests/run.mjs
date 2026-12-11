@@ -27,6 +27,7 @@ import { run as optimizationExamples } from "./optimization-examples.test.mjs";
 import { run as outboundSyncExamples } from "./outbound-sync-examples.test.mjs";
 import { run as socialSellingRoutine } from "./social-selling-routine.test.mjs";
 import { run as commentExamples } from "./comment-examples.test.mjs";
+import { run as engagerAnalyticsExamples } from "./engager-analytics-examples.test.mjs";
 import { run as benchmarkTables } from "./benchmark-tables.test.mjs";
 import { run as packsTest } from "./packs.test.mjs";
 import { run as portableRefs } from "./portable-refs.test.mjs";
@@ -64,6 +65,7 @@ const suites = [
   ["outbound-sync-examples", outboundSyncExamples],
   ["social-selling-routine", socialSellingRoutine],
   ["comment-examples", commentExamples],
+  ["engager-analytics-examples", engagerAnalyticsExamples],
   ["benchmark-tables", benchmarkTables],
   ["sdr-walkthrough", sdrWalkthrough],
   ["founder-walkthrough", founderWalkthrough],
