@@ -1,0 +1,17 @@
+We cut onboarding from 14 steps to 6. Activation went up. Support tickets went down.
+
+The change was not a redesign. It was a deletion list.
+
+We watched 40 new accounts go through setup and wrote down every step where someone stopped, backed up, or opened a help article. Eight steps asked for information we did not need until week two. Those moved out of setup and into the product, shown only when the person reached the feature that needed them.
+
+Two more steps existed because of a bug we fixed a year ago. Nobody had gone back to remove the workaround.
+
+Here is what surprised the team. The steps people complained about were not the ones that cost us activations. The steps that cost us were the quiet ones: a field that looked optional but was not, a screen that asked people to invite teammates before they had seen any value. People did not complain about those. They left. If you only read the support inbox, you will delete the wrong things.
+
+The picture below is the before and after. Left side: the 14 steps, with the 8 deferred ones greyed out. Right side: the 6 that remain.
+
+The part I would repeat on any product: do not ask "what should we add to onboarding?" Ask "what is the last thing a person would miss if we removed it?" Start with the steps where the honest answer is nothing.
+
+If you own an onboarding flow, count your steps today. Then mark which ones the product could ask for later. The number you get is your deletion list.
+
+What is the first step you would cut from yours?

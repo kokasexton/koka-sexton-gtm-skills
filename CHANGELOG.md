@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-12 — The post formats skill gets a quality check and a before/after example
+
+`post-formats` was one of the thinnest skills. It now has a five-question quality check and a fictional onboarding post packed two ways: with the link, three hashtags and 126 characters in the body (the linter blocks it), and as a long text post with an image, no links, no hashtags and a closing question (the linter passes it clean), with the link moved to the first comment. `tests/post-formats-examples.test.mjs` runs the real linter on both and fails if either verdict changes. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).
+
 ## 2026-12-11 — The engager analytics skill gets a quality check and a worked example
 
 `linkedin-engager-analytics` was one of the thinnest skills: no check, no example. It now has a six-question quality check (evidence per person, classify off their own headline, set the match rate against the 33% Director+ baseline, depth over count, call out account clusters, no extrapolating from too few engagers) and a fictional worked report built from the `warm-list` example export. `tests/engager-analytics-examples.test.mjs` runs the engine and requires every figure and the three top profiles in the example to match. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).

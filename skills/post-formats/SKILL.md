@@ -35,6 +35,20 @@ The platform wants people to stay on the platform. Native formats travel; links 
 3. **Match format to idea:** a framework wants a document, and a single number wants an image.
 4. **Make the image teach.** A chart or a framework, not a stock photo.
 
+## Quality check
+
+Before you post, answer these five. One "no" means repack it.
+
+1. **Format fits the idea?** A framework is a document, a single number is an image, a story is text.
+2. **Body link-free?** If the post points to something, the link sits in the first comment.
+3. **Image teaches?** Remove the caption; does the chart or diagram still say something?
+4. **Does the lint pass?** Run `skills/content-evaluation/scripts/lint-post.mjs` on the text.
+5. **Is the format your best fit for this idea, or only your habit?** Compare against your own recent posts, not only the medians above.
+
+## Worked example
+
+A fictional onboarding post, packed the wrong way and the right way: `examples/before.txt` (link in the body, three hashtags, 126 characters, BLOCK), `examples/after.txt` (text with an image, no links, no hashtags, over 1,500 characters, ends on a question, SHIP) and `examples/first-comment.txt` (where the link goes). The thresholds come from `skills/linkedin-algorithm`.
+
 ## Routing
 
 - Gate (checks for body links) → `skills/content-evaluation`
