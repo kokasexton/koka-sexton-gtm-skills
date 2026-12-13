@@ -36,6 +36,29 @@ Technographic lookup tools, job descriptions, integration marketplaces and partn
 
 > Saw the team is moving to a new CRM this quarter. The migration is the moment to fix lead routing, before old habits get rebuilt. Here's the checklist we use.
 
+## Quality check
+
+Before you act on a stack change, answer these five. One "no" means hold.
+
+1. **Dated?** A change older than about 30 days has lost half its weight in `skills/multi-signal`. Log the date.
+2. **Is the tool in or next to your category?** A change outside it is noise.
+3. **Is it the account's own change?** Confirm from the job post, case study, or an employee post, not a guess from a lookup tool.
+4. **Does fit hold?** A real migration at a poor-fit account is still ignored (see Mossgrove below).
+5. **Is the message about their moment?** Name the migration, never the tool they dropped.
+
+## Worked example
+
+`examples/tech-signals.csv` (fictional) scored with `skills/multi-signal` as of 2026-10-31:
+
+| Account | Change | Result |
+|---|---|---|
+| Harbor Freight Co | CRM migration, plus a RevOps hire | **WARM UP**, timing 33. Two kinds of signal; the hire is the lead play |
+| Alder Logistics | Adopted a tool you integrate with, 3 days ago | **WATCH**, timing 19. One signal, wait for a second |
+| Pine Analytics | Dropped a competing tool, 90 days ago | **WATCH**, timing 3. Decayed |
+| Mossgrove Labs | Moving CRM, fit 30 | **IGNORE**. Real change, wrong account |
+
+A tech change alone rarely reaches ACT NOW. It earns the account a place on the list; a second signal moves it up.
+
 ## Routing
 
 - Competitor customers → `skills/competitor-signals`

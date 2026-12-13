@@ -1,0 +1,6 @@
+account,signal,date,detail,fit,domain
+Harbor Freight Co,tech-change,2026-10-20,"Job post names HubSpot migration from legacy CRM",85,harborfreight.example
+Harbor Freight Co,hiring,2026-10-24,"Hiring RevOps manager",85,harborfreight.example
+Alder Logistics,tech-change,2026-10-28,"Adopted Snowflake (integrates with our product)",70,alder.example
+Pine Analytics,tech-change,2026-08-02,"Dropped a competing dashboard tool",75,pine.example
+Mossgrove Labs,tech-change,2026-10-25,"Moving CRM this quarter",30,mossgrove.example
