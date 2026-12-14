@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-14 — The post CTA skill gets a quality check and a before/after example
+
+`post-cta` had no check and no example. It now has a five-question quality check (practitioner-only, specific answer, tied to the lesson, question as the last line, lint passes) and a fictional support-team post closed two ways: a "comment GUIDE below" plus "Agree?" close that the linter blocks as engagement bait, and a practitioner question that ships clean, with the resource moved to the first comment. `tests/post-cta-examples.test.mjs` runs the real linter on both. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).
+
 ## 2026-12-13 — The tech changes skill gets a quality check and a scored example
 
 `tech-changes` was the last of the thin skills named in the backlog. It now has a five-question quality check (dated, in category, the account's own change, fit holds, message about their moment) and a fictional four-account example scored by the real `multi-signal` engine: a CRM migration plus a hire is WARM UP, a fresh complementary adoption is WATCH, a 90-day-old drop has decayed, and a migration at a fit-30 account is IGNORE. `tests/tech-changes-examples.test.mjs` runs the scorer and fails if any tier or timing changes. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).

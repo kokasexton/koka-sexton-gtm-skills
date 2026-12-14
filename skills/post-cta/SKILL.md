@@ -39,6 +39,20 @@ Mention it plainly and put the link in the first comment. Let people ask; then r
 
 Readers who like a post click your name. The profile has to answer three questions in five seconds: who you help, with what, and what to do next (see `skills/linkedin-profile`).
 
+## Quality check
+
+Before you post, answer these five. One "no" means rewrite the close.
+
+1. **Can only a practitioner answer it?** If a stranger could reply without having done the work, the question is too loose.
+2. **Is the answer specific?** A number, a tool, or a story, not "yes" or "agree".
+3. **Does it tie to the post's one lesson?** A question about a side topic splits the thread.
+4. **Is the question the last line?** The close should end on the question mark, with any promise ("I will answer the top three") placed before it.
+5. **Does the lint pass?** Run `skills/content-evaluation/scripts/lint-post.mjs`; formulaic CTAs fail as engagement bait, a post with no closing question gets an info note.
+
+## Worked example
+
+A fictional support-team post, closed two ways: `examples/before.txt` (a "comment GUIDE below" offer plus "Agree?", the linter blocks it as engagement bait) and `examples/after.txt` (a practitioner question as the last line, clean on bait and link checks). The resource moves to `examples/first-comment.txt`. Thresholds come from `skills/linkedin-algorithm`.
+
 ## Routing
 
 - Profile → `skills/linkedin-profile`

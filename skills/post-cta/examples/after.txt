@@ -1,0 +1,13 @@
+Our support team cut repeat tickets by changing one rule: nobody closes a ticket until the customer confirms it worked.
+
+It felt slower at first. Agents hated the extra follow-up message, and the average time to close went up for the first few weeks. Two people on the team told me, fairly, that we were adding work to fix a problem we could not see.
+
+Then the pattern showed up in the queue. The same customers stopped coming back with the same problem. We had been closing tickets on the action ("we reset the setting") and counting the problem solved. The customer had been closing it on the outcome, and the two were not the same thing as often as we assumed.
+
+The rule is small. The habit behind it is the point: confirm the outcome, not the action. It changed how the agents wrote the last message of every ticket, and it changed what we looked at in our weekly review. We stopped asking how fast a ticket closed and started asking how many came back.
+
+We also found two product bugs this way, because the tickets that never got a confirmation were the ones where our fix had not worked. Silence turned out to be a signal we had been throwing away.
+
+If you run a support queue, pull the last month of closed tickets and mark which ones the customer actually confirmed. The gap between closed and confirmed is where your repeat volume is hiding, and it costs nothing to look.
+
+I will answer the three most specific replies in a follow-up post. What is the one support rule you changed that looked like a slowdown and turned out to save time?
