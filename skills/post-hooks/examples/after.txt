@@ -1,0 +1,11 @@
+Our new customers stopped going quiet in week one after we deleted three of our five onboarding emails.
+
+The old sequence asked for everything at once: connect your data, invite your team, book a call, read the guide, fill in the survey. People did none of it. The emails read like a checklist from a vendor, and the replies we did get were mostly "who is this from?"
+
+The two we kept each ask for one thing. Day one asks the customer to connect a single data source. Day four asks what they hoped to see first. The second email gets real answers, and our team uses those answers to open the first call.
+
+The lesson for us was small. Every extra ask lowered the odds of the first one being done, and nobody had been counting how many we stacked up.
+
+If you run onboarding, count the asks in your first-week emails before you change anything else. Most sequences have more than anyone remembers writing.
+
+Which ask did you remove from onboarding that you were sure customers needed?

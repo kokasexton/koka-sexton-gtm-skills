@@ -50,6 +50,20 @@ _The examples are patterns. Fill them with your own true numbers._
 
 Write three hooks for the same post. Pick the one that's most **specific**: a real number, a real person, a real result. Run the post through `lint-post.mjs` (it checks the hook).
 
+## Quality check
+
+Before you post, answer these five. One "no" means rewrite line one.
+
+1. **Could anyone else open with it?** If the line fits any post in the feed, it is templated; swap in your own number, person or result.
+2. **Is the specific thing in the first 200 characters?** The claim, number or result has to land before "…see more".
+3. **Does it promise what the body delivers?** A hook the post does not pay off teaches the first cohort to skip you.
+4. **Is it free of the avoid list?** No "thrilled to share", no "Unpopular opinion:", no "Agree?".
+5. **Does the lint pass?** Run `skills/content-evaluation/scripts/lint-post.mjs`; a generic opener or a first line over 210 characters raises a hook warning.
+
+## Worked example
+
+A fictional onboarding post, opened two ways: `examples/before.txt` (a "thrilled to share" opener with no specific result; the linter warns on the hook) and `examples/after.txt` (opens on the result, a specific number of emails deleted, and ends on a practitioner question). Thresholds come from `skills/linkedin-algorithm`.
+
 ## Routing
 
 - Body → `skills/post-storytelling`

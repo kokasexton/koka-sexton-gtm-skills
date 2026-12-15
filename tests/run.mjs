@@ -30,6 +30,7 @@ import { run as commentExamples } from "./comment-examples.test.mjs";
 import { run as engagerAnalyticsExamples } from "./engager-analytics-examples.test.mjs";
 import { run as postFormatsExamples } from "./post-formats-examples.test.mjs";
 import { run as postCtaExamples } from "./post-cta-examples.test.mjs";
+import { run as postHooksExamples } from "./post-hooks-examples.test.mjs";
 import { run as techChangesExamples } from "./tech-changes-examples.test.mjs";
 import { run as benchmarkTables } from "./benchmark-tables.test.mjs";
 import { run as packsTest } from "./packs.test.mjs";
@@ -70,6 +71,7 @@ const suites = [
   ["comment-examples", commentExamples],
   ["post-formats-examples", postFormatsExamples],
   ["post-cta-examples", postCtaExamples],
+  ["post-hooks-examples", postHooksExamples],
   ["tech-changes-examples", techChangesExamples],
   ["engager-analytics-examples", engagerAnalyticsExamples],
   ["benchmark-tables", benchmarkTables],

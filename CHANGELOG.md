@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-15 — The post hooks skill gets a quality check and a before/after example
+
+`post-hooks` had no check and no example. It now has a five-question quality check (could anyone else open with it, specific thing inside 200 characters, hook pays off in the body, avoid list clear, lint passes) and a fictional onboarding post opened two ways: a "thrilled to share" opener that the linter warns on as generic, and a result-first opener that passes the hook check and ends on a practitioner question. A new test pins both outcomes. No statistics were added; thresholds still come from `skills/linkedin-algorithm`. Model used: anthropic/claude-sonnet-5.5.
+
 ## 2026-12-14 — The post CTA skill gets a quality check and a before/after example
 
 `post-cta` had no check and no example. It now has a five-question quality check (practitioner-only, specific answer, tied to the lesson, question as the last line, lint passes) and a fictional support-team post closed two ways: a "comment GUIDE below" plus "Agree?" close that the linter blocks as engagement bait, and a practitioner question that ships clean, with the resource moved to the first comment. `tests/post-cta-examples.test.mjs` runs the real linter on both. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).
