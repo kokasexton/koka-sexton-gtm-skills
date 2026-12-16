@@ -47,6 +47,20 @@ Move to a DM only when there's a reason:
 
 Never pitch in the first DM.
 
+## Quality check
+
+Before you close the thread, answer these five. One "no" means rewrite the reply.
+
+1. **Does the reply add something?** An answer, a detail or a follow-up. "Thanks!" alone fails.
+2. **Is it substantive?** Aim past 40 characters; most comments on the platform are (78%, see "What the data says").
+3. **Does it end by inviting the next turn?** A question to the commenter extends the thread.
+4. **Is the DM earned?** A question that needs more than a comment, 2-3 engagements, or something specific to send. One comment is not enough.
+5. **Is the first DM free of a pitch?** No demo ask, no "15 minutes", no product line.
+
+## Worked example
+
+A fictional onboarding post with two comments, handled two ways: `examples/before.txt` (one-word replies and a demo ask after a single comment) and `examples/after.txt` (substantive replies that end on a question, and a DM sent only after the third engagement that offers the specific write-up the commenter asked about). `tests/post-engagement-examples.test.mjs` checks both. Numbers come from `skills/linkedin-algorithm`.
+
 ## Routing
 
 - Score who engaged → `skills/warm-list`

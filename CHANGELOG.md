@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-16 — The post engagement skill gets a quality check and a before/after thread
+
+`post-engagement` had no check and no example. It now has a five-question quality check (reply adds something, substantive, invites the next turn, DM is earned, first DM has no pitch) and a fictional comment thread handled two ways: one-word replies plus a demo ask after a single comment, versus substantive replies ending on a question and a DM sent only after the third engagement offering the specific write-up the commenter asked about. `tests/post-engagement-examples.test.mjs` pins both. No new statistics; the 78% and seniority figures were already in the skill and come from `skills/linkedin-algorithm`. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).
+
 ## 2026-12-15 — The post hooks skill gets a quality check and a before/after example
 
 `post-hooks` had no check and no example. It now has a five-question quality check (could anyone else open with it, specific thing inside 200 characters, hook pays off in the body, avoid list clear, lint passes) and a fictional onboarding post opened two ways: a "thrilled to share" opener that the linter warns on as generic, and a result-first opener that passes the hook check and ends on a practitioner question. A new test pins both outcomes. No statistics were added; thresholds still come from `skills/linkedin-algorithm`. Model used: anthropic/claude-sonnet-5.5.

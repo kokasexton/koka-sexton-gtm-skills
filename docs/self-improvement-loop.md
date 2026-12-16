@@ -63,6 +63,7 @@ The repo is test-gated. A change doesn't ship unless:
 - [x] (2026-12-13, skills/tech-changes, tests/tech-changes-examples.test.mjs) Quality check + worked example scored by the real multi-signal engine; thin-skill sweep next: audit remaining skills lacking a Quality check
 - [x] (2026-12-14, skills/post-cta, tests/post-cta-examples.test.mjs) Quality check + before/after example; ~80 skills still lack a Quality check (next: `post-hooks`, `post-engagement`, `post-storytelling`)
 - [x] (2026-12-15, skills/post-hooks, tests/post-hooks-examples.test.mjs) Quality check + before/after example; next: `post-engagement`, `post-storytelling`
+- [x] (2026-12-16, skills/post-engagement, tests/post-engagement-examples.test.mjs) Quality check + before/after comment-thread example; next: `post-storytelling`
 - [ ] Next: add a fourth pack (e.g. content-marketer) with walkthrough
 - [x] Worked examples for every skill that ships a tool (`examples/`), pinned by `tests/tools.test.mjs`
 - [x] (2026-11-07, pinned by tests/messaging-examples.test.mjs) Worked examples for ATL/BTL messaging
