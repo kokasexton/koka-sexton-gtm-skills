@@ -1,0 +1,23 @@
+Our trial users used to wait four days for their first useful result. Now they get it in one.
+
+Last spring, a new account signed up, connected nothing, and heard from us on day four. Most never came back. We read the exit notes and saw the same sentence: "I couldn't tell what to do first."
+
+So we changed one thing. The signup flow now asks for a single data source before anything else, and the first report builds while the user watches.
+
+That was the whole bridge:
+
+1. We removed the tour.
+2. We moved the data connection to step one.
+3. We replaced the day-four email with one question on day one: what did you hope to see first?
+
+The replies told our team what to build for each account before the first call.
+
+The first week after the change felt wrong. Our activation emails got fewer opens, and two people on the team asked whether we had broken something. We had removed the part of onboarding that made us feel thorough.
+
+What we got back was better than opens. Users who connected a source on day one were talking to us about their own numbers by day two. Nobody on the team had to guess what they needed. They told us, in their own words, in the reply box.
+
+We also stopped measuring the tour. Nobody had ever asked for it, and finishing it had never told us whether an account would stay.
+
+If you run onboarding, open your last ten churned trials. Mark the first screen each person stopped on. The pattern is usually one step, not ten.
+
+Which step in your onboarding do new users stall on, and how did you find out?

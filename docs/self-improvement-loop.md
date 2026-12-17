@@ -64,6 +64,7 @@ The repo is test-gated. A change doesn't ship unless:
 - [x] (2026-12-14, skills/post-cta, tests/post-cta-examples.test.mjs) Quality check + before/after example; ~80 skills still lack a Quality check (next: `post-hooks`, `post-engagement`, `post-storytelling`)
 - [x] (2026-12-15, skills/post-hooks, tests/post-hooks-examples.test.mjs) Quality check + before/after example; next: `post-engagement`, `post-storytelling`
 - [x] (2026-12-16, skills/post-engagement, tests/post-engagement-examples.test.mjs) Quality check + before/after comment-thread example; next: `post-storytelling`
+- [x] (2026-12-17, skills/post-storytelling, tests/post-storytelling-examples.test.mjs) Quality check + before/after body example; next: `post-scheduling`, `content-calendar`
 - [ ] Next: add a fourth pack (e.g. content-marketer) with walkthrough
 - [x] Worked examples for every skill that ships a tool (`examples/`), pinned by `tests/tools.test.mjs`
 - [x] (2026-11-07, pinned by tests/messaging-examples.test.mjs) Worked examples for ATL/BTL messaging

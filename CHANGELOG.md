@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-17 — The post storytelling skill gets a quality check and a before/after body
+
+`post-storytelling` had no check and no example. It now has a five-question quality check (one-sentence lesson, long enough, short paragraphs, specifics over adjectives, a practitioner question to close) and a fictional onboarding post written two ways: an adjective-heavy wall that closes on "Thoughts?" and the linter flags, versus a Before, After, Bridge body with three numbered steps that passes the linter clean at 1,500+ characters. `tests/post-storytelling-examples.test.mjs` pins both. No statistics were added; thresholds come from `skills/linkedin-algorithm`. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).
+
 ## 2026-12-16 — The post engagement skill gets a quality check and a before/after thread
 
 `post-engagement` had no check and no example. It now has a five-question quality check (reply adds something, substantive, invites the next turn, DM is earned, first DM has no pitch) and a fictional comment thread handled two ways: one-word replies plus a demo ask after a single comment, versus substantive replies ending on a question and a DM sent only after the third engagement offering the specific write-up the commenter asked about. `tests/post-engagement-examples.test.mjs` pins both. No new statistics; the 78% and seniority figures were already in the skill and come from `skills/linkedin-algorithm`. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).
