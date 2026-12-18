@@ -45,6 +45,20 @@ The first cohort decides whether a post expands.
 3. **Don't edit** the post heavily in the first hour.
 4. **No pods.** Engagement pods are penalised, and they fill your room with peers instead of buyers.
 
+## Quality check
+
+Before you lock a week, answer these five. One "no" means rework the plan.
+
+1. **Inside 3-5 posts?** Count the week. Seven is not a plan, it is the collapse.
+2. **Mon-Wed carries the best ideas?** The strongest post goes on Monday, not Friday.
+3. **Slot inside 12:00-16:00 UTC, converted for your audience?** Check the converted local time, not the UTC number.
+4. **Can you stay for the first hour?** If not, move the post.
+5. **Is Friday empty?** Spend it on comments and the warm list.
+
+## Worked example
+
+A fictional plan, before and after: `examples/before.md` (daily, 17:30 UTC, Friday launch, edit at minute 20, like-ring) and `examples/after.md` (four posts Monday to Thursday at 14:00 UTC, launch on Monday, Friday empty, the first hour protected). `skills/content-calendar` builds the "after" shape: it accepts 4 a week and refuses 7. The thresholds come from `skills/linkedin-algorithm`.
+
 ## Routing
 
 - Comments → `skills/post-engagement`

@@ -33,6 +33,7 @@ import { run as postCtaExamples } from "./post-cta-examples.test.mjs";
 import { run as postHooksExamples } from "./post-hooks-examples.test.mjs";
 import { run as postEngagementExamples } from "./post-engagement-examples.test.mjs";
 import { run as postStorytellingExamples } from "./post-storytelling-examples.test.mjs";
+import { run as postSchedulingExamples } from "./post-scheduling-examples.test.mjs";
 import { run as techChangesExamples } from "./tech-changes-examples.test.mjs";
 import { run as benchmarkTables } from "./benchmark-tables.test.mjs";
 import { run as packsTest } from "./packs.test.mjs";
@@ -76,6 +77,7 @@ const suites = [
   ["post-hooks-examples", postHooksExamples],
   ["post-engagement-examples", postEngagementExamples],
   ["post-storytelling-examples", postStorytellingExamples],
+  ["post-scheduling-examples", postSchedulingExamples],
   ["tech-changes-examples", techChangesExamples],
   ["engager-analytics-examples", engagerAnalyticsExamples],
   ["benchmark-tables", benchmarkTables],
