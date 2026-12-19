@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-19 — The LinkedIn safety skill gets a quality check and a before/after plan
+
+`linkedin-safety` had no check and no example. It now has a five-question quality check (daily number inside the week's ramp, every request hand-sent, a real reason per request, stale invites withdrawn, slow down when acceptance falls) and a fictional dormant-account plan written two ways: 40 requests a day, a browser extension, one identical note and 300 pending invites, versus the 5-10 / 10-15 / 15-20 ramp, hand-sent to engaged people first. `tests/linkedin-safety-examples.test.mjs` pins both and the ramp numbers against the skill. No new statistics; the numbers stay labelled as Koka's conservative defaults, not official LinkedIn limits. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).
+
 ## 2026-12-18 — The post scheduling skill gets a quality check and a before/after plan
 
 `post-scheduling` had no check and no example. It now has a five-question quality check (inside 3-5 posts, best ideas Mon-Wed, slot inside 12:00-16:00 UTC converted for the audience, able to stay the first hour, Friday left empty) and a fictional plan written two ways: daily at 17:30 UTC with a Friday launch, a minute-20 edit and a like-ring, versus four posts Monday to Thursday at 14:00 UTC with the launch on Monday. `tests/post-scheduling-examples.test.mjs` pins both and runs the real `content-calendar` tool: it refuses 7 a week and builds the Mon-Thu, 14:00 UTC, no-Friday shape. No new statistics; figures stay in `skills/linkedin-algorithm`. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).

@@ -30,6 +30,7 @@ import { run as commentExamples } from "./comment-examples.test.mjs";
 import { run as engagerAnalyticsExamples } from "./engager-analytics-examples.test.mjs";
 import { run as postFormatsExamples } from "./post-formats-examples.test.mjs";
 import { run as postCtaExamples } from "./post-cta-examples.test.mjs";
+import { run as linkedinSafetyExamples } from "./linkedin-safety-examples.test.mjs";
 import { run as postHooksExamples } from "./post-hooks-examples.test.mjs";
 import { run as postEngagementExamples } from "./post-engagement-examples.test.mjs";
 import { run as postStorytellingExamples } from "./post-storytelling-examples.test.mjs";
@@ -74,6 +75,7 @@ const suites = [
   ["comment-examples", commentExamples],
   ["post-formats-examples", postFormatsExamples],
   ["post-cta-examples", postCtaExamples],
+  ["linkedin-safety-examples", linkedinSafetyExamples],
   ["post-hooks-examples", postHooksExamples],
   ["post-engagement-examples", postEngagementExamples],
   ["post-storytelling-examples", postStorytellingExamples],

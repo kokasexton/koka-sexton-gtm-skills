@@ -91,6 +91,7 @@ The repo is test-gated. A change doesn't ship unless:
 - [x] (2026-11-05, pinned by tests/threshold-source.test.mjs) `lint_post` / `linkedin_benchmark` share one threshold source (benchmarks.json)
 - [x] (2026-11-06) `lint-email` thresholds + slop list in `skills/cold-email/data/thresholds.json`, pinned by tests/email-threshold.test.mjs; `warm-list` already reads `taxonomy.json`
 - [ ] Accuracy pass: re-verify every stat against the canonical source
+- [x] (2026-12-19, skills/linkedin-safety, tests/linkedin-safety-examples.test.mjs) Quality check + before/after ramp example. Next by size without a check: linkedin-signal-stack, follow-up, email-personalization
 
 ## The three-part skill loop
 

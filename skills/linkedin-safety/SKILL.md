@@ -44,6 +44,20 @@ Acceptance is the health metric. If it drops, **slow down and fix the targeting 
 
 Stop all outreach, complete any verification LinkedIn asks for, remove any automation tools, and come back slowly with warm targets only.
 
+## Quality check
+
+Before you send a single request this week, answer these five. One "no" means fix the plan first.
+
+1. **Is the daily number inside this week's ramp?** About 5-10 in week 1, 10-15 in week 2, 15-20 from week 3 on.
+2. **Is every request sent by you, by hand?** Anything that clicks, scrapes, or sends as you is out.
+3. **Does each request have a real reason?** A shared engagement or signal, not an identical note.
+4. **Is the backlog under control?** Withdraw invites pending for weeks.
+5. **Is acceptance holding?** If it fell, the next move is lower volume and better targeting, never more volume.
+
+## Worked example
+
+A fictional plan for a dormant account, before and after: `examples/before.md` (40 a day in week 1, a browser extension, one identical note, 300 pending invites, "raise volume if acceptance drops") and `examples/after.md` (the ramp, hand-sent, spread through the day, engaged people first, backlog withdrawn). The numbers are Koka's conservative defaults, not official LinkedIn limits.
+
 ## Routing
 
 - The campaign → `skills/linkedin-outreach-campaign`
