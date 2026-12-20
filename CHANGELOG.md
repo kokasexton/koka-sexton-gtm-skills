@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-20 — The LinkedIn signal stack skill gets a quality check and a before/after stack
+
+`linkedin-signal-stack` had no check and no example. It now has a five-question quality check (five or more signals, a link and date on each, at least three signal classes, only things you actually read, two or three angles tied to the ICP) and a fictional prospect researched two ways: five generic unsourced facts with a "help companies grow" angle, versus five dated, linked signals across four classes plus two angles. `tests/linkedin-signal-stack-examples.test.mjs` pins both. No statistics added. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).
+
 ## 2026-12-19 — The LinkedIn safety skill gets a quality check and a before/after plan
 
 `linkedin-safety` had no check and no example. It now has a five-question quality check (daily number inside the week's ramp, every request hand-sent, a real reason per request, stale invites withdrawn, slow down when acceptance falls) and a fictional dormant-account plan written two ways: 40 requests a day, a browser extension, one identical note and 300 pending invites, versus the 5-10 / 10-15 / 15-20 ramp, hand-sent to engaged people first. `tests/linkedin-safety-examples.test.mjs` pins both and the ramp numbers against the skill. No new statistics; the numbers stay labelled as Koka's conservative defaults, not official LinkedIn limits. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).

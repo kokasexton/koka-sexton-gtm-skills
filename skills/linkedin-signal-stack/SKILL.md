@@ -36,6 +36,20 @@ For a target, assemble at least five specific, sourced signals — the raw mater
 
 A signal stack per target: 5+ sourced signals, plus two or three angles they unlock for outreach.
 
+## Quality check
+
+Before you hand a stack to `personalization` or `cold-email`, answer these five. One "no" means go back to research.
+
+1. **Are there five or more signals?** Fewer is a hunch, not a stack.
+2. **Does every signal carry a link and a date?** No source, no signal.
+3. **Do they span at least three of the five classes?** Five posts from one feed is one signal five times.
+4. **Did you actually read what you cite?** Never imply you read something you didn't.
+5. **Does it end in two or three angles tied to the ICP's pains?** A pile of facts with no angle is trivia.
+
+## Worked example
+
+A fictional prospect, researched two ways: `examples/before.md` (generic facts, no sources, one class, no angles) and `examples/after.md` (five dated, sourced signals across four classes, plus two angles). All names and links are invented.
+
 ## Routing
 - Where each kind of signal comes from → `personalization-sources`, `signal-sourcer`
 - Write with the stack → `personalization`, `cold-email`
