@@ -8,7 +8,7 @@ Install one bundle, set your pillars, and get a calendar, a gate for every draft
 node scripts/install.mjs --pack founder --target ./skills
 ```
 
-Output: `installed 24 new, updated 0, 0 already up to date`. That is the 20 skills listed under `founder` in [`packs.json`](../packs.json), plus `koka` and the orchestrators those skills route through, so routing never points at a missing skill.
+Output: `installed 28 new, updated 0, 0 already up to date`. That is the 24 skills listed under `founder` in [`packs.json`](../packs.json), plus `koka` and the orchestrators those skills route through, so routing never points at a missing skill.
 
 Then start a new agent session and say: *use the koka skill. Where should we start?*
 

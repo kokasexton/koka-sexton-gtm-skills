@@ -12,6 +12,7 @@
  * Tools: list_packs · get_pack · list_skills · get_skill · search_skills · get_persona · linkedin_benchmark(s)
  *        · check_install · lint_post · lint_email · citation_check · pipeline_rates · pipeline_plan
  *        · clean_list · score_signals · warm_list · panel_score · social_selling_routine · signal_model
+ *        · content_calendar · batch_lint · normalize_events · weekly_brief · deliverable
  * Resources: skill://<name> for every SKILL.md, plus persona://koka
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";

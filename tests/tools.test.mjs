@@ -15,6 +15,12 @@ import { scoreEvents } from "../skills/signal-model/scripts/signal-model.mjs";
 import { buildCalendar } from "../skills/content-calendar/scripts/content-calendar.mjs";
 import { checkPosts } from "../skills/month-of-posts/scripts/batch-lint.mjs";
 import { readdirSync } from "node:fs";
+import { normalizeEvents, parseDate, guessDateFormat, headersOf, suggestMapping, toCsv as eventsToCsv } from "../skills/connect-source/scripts/normalize-events.mjs";
+import { validateOperator, levelFor } from "../skills/operator-setup/scripts/operator-config.mjs";
+import { parseLedger, due as ledgerDue, seen as ledgerSeen, current as ledgerCurrent, addEntry } from "../skills/operator-setup/scripts/ledger.mjs";
+import { buildBrief, loadBrief, toMarkdown as briefMarkdown } from "../skills/weekly-brief/scripts/weekly-brief.mjs";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { ratesFromCounts, plan } from "../skills/outbound-metrics/scripts/pipeline-math.mjs";
 
 const CE = "skills/content-evaluation";
@@ -173,6 +179,75 @@ export function run() {
   eq(batch.counts, { total: 3, approved: 2, ready: 1, blocked: 1, needs_input: 1 }, "batch-lint example counts");
   eq(batch.rows.map((r) => [r.file, r.verdict, r.ready]), [["01-monday-three-numbers.md", "SHIP", true], ["02-tuesday-data-room.md", "SHIP WITH EDITS", false], ["03-wednesday-blog.md", "BLOCK", false]], "batch-lint example verdicts");
   eq(batch.approved_but_not_ready, ["03-wednesday-blog.md"], "batch-lint: approval does not override the gate");
+
+  /* ------------------------------------------------------ connect-source */
+  const csSpec = JSON.parse(read("skills/connect-source/examples/sources.json")).sources;
+  const csRaw = read("skills/connect-source/examples/linkedin-export.csv");
+  const cs = normalizeEvents(parseContacts(csRaw), csSpec.linkedin_reactions);
+  eq([cs.report.rows_in, cs.report.rows_out, cs.report.dropped.length], [7, 3, 4], "connect-source example counts");
+  eq(cs.report.dropped.map((d) => d.reason), ['unknown event type "Curious"', 'unreadable date "31/10/2026"', "no name", 'unreadable date "not a date"'], "connect-source lists every dropped row with its reason");
+  eq(cs.events.map((e) => [e.name, e.type, e.date, e.fit]), [["Dana Okafor", "insight", "2026-10-29", "85"], ["Dana Okafor", "comment", "2026-10-28", "85"], ["Marcus Lee", "like", "2026-10-20", "70"]], "connect-source maps types, US dates and fit");
+  expect(eventsToCsv(cs.events).split("\n")[0] === "name,company,type,owner,date,title,fit,second_signal,profile_url", "connect-source writes the signal-model header");
+  const csFollow = normalizeEvents(parseContacts(read("skills/connect-source/examples/crm-followers.csv")), csSpec.crm_followers);
+  eq(csFollow.events.map((e) => [e.type, e.owner]), [["follow", "company"], ["follow", "company"]], "connect-source fills a default type and owner");
+  expect(csFollow.report.warnings.some((w) => /no fit values/.test(w)), "connect-source warns when there is no fit column");
+  eq([parseDate("2026-02-30"), parseDate("03/04/2026", "MDY"), parseDate("03/04/2026", "DMY"), parseDate("soon"), parseDate("")], [null, "2026-03-04", "2026-04-03", null, null], "connect-source never invents a date");
+  expect(/mixed date styles/.test(guessDateFormat(["10/29/2026", "31/10/2026"]).note) && guessDateFormat(["10/29/2026", "31/10/2026"]).format === "MDY", "connect-source names the winning date style when styles are mixed");
+  eq(guessDateFormat(["01/02/2026", "03/04/2026"]).format, "MDY", "connect-source defaults an all-ambiguous column to month-first and says to confirm");
+  eq(headersOf('"Full, Name",Type,Date\n1,2,3'), ["Full, Name", "Type", "Date"], "connect-source reads quoted headers whole");
+  const sug = suggestMapping(headersOf(csRaw), parseContacts(csRaw));
+  eq([sug.columns.name, sug.columns.fit, sug.unknown_types, sug.unmapped_columns], ["Full Name", "ICP Score", ["Curious"], ["Extra Column"]], "connect-source suggests a mapping and names what it could not place");
+
+  /* ----------------------------------------------------- operator-setup */
+  const opCfg = JSON.parse(read("skills/operator-setup/examples/operator.json"));
+  expect(validateOperator(opCfg).ok, "operator-setup example file is valid");
+  const hard = validateOperator({ version: 1, owner: "x", autonomy: { default: "draft", overrides: { send_message: "act", post: "queue", log_touch: "act" } } });
+  expect(!hard.ok && hard.errors.length === 2, "operator-setup rejects every hard-stop action raised above draft");
+  eq([levelFor({ autonomy: { default: "act" } }, "send_message"), levelFor({ autonomy: { default: "act" } }, "log_touch")], ["draft", "act"], "operator-setup caps hard-stop actions at draft even under a default of act");
+  expect(!validateOperator({ ...opCfg, cadence: { per_week: 7, tz: "Nowhere/City" } }).ok, "operator-setup rejects a bad time zone and over five posts a week");
+  const led = parseLedger(read("skills/operator-setup/examples/ledger.jsonl")).entries;
+  eq(ledgerDue(led, "2026-12-07").map((d) => [d.person, d.days_late]), [["Marcus Lee", 3]], "ledger: one follow-up due, Grace Kim's closed by her reply");
+  eq(ledgerDue(led, "2026-12-11").map((d) => d.person), ["Marcus Lee", "Omar Haddad"], "ledger: Omar's comment follow-up falls due on its date");
+  eq(ledgerSeen(led, "omar haddad", 14, "2026-12-07"), { seen: true, last: "2026-12-03", age_days: 4 }, "ledger: repeat guard is case-insensitive");
+  eq(ledgerSeen(led, "Dana Okafor", 14, "2026-12-07"), { seen: false }, "ledger: a draft is not a touch");
+  const badLed = parseLedger('{"ts":"2026-12-01","person":"A","action":"x","status":"nope"}\nnot json\n{"ts":"2026-12-01","person":"B","action":"x","status":"sent"}');
+  eq([badLed.entries.length, badLed.bad.map((b) => b.line)], [1, [1, 2]], "ledger skips and reports unreadable lines instead of repairing them");
+  const tmp = mkdtempSync(join(tmpdir(), "koka-ledger-"));
+  try {
+    addEntry(join(tmp, "l.jsonl"), { ts: "2026-12-01", person: "A", action: "x", status: "sent" });
+    addEntry(join(tmp, "l.jsonl"), { ts: "2026-12-02", person: "A", action: "x", status: "replied" });
+    eq(ledgerCurrent(parseLedger(readFileSync(join(tmp, "l.jsonl"), "utf8")).entries).map((e) => e.status), ["replied"], "ledger: append-only, last line is the state");
+    let threw2 = false; try { addEntry(join(tmp, "l.jsonl"), { ts: "12/01", person: "A", action: "x", status: "sent" }); } catch { threw2 = true; }
+    expect(threw2, "ledger refuses an entry with a bad date");
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+
+  /* --------------------------------------------------------- weekly-brief */
+  const wbPath = join(ROOT, "skills/operator-setup/examples/operator.json");
+  const wb = loadBrief(wbPath, { eventsPath: join(ROOT, "skills/weekly-brief/examples/events.csv"), asOf: "2026-12-07" });
+  eq(wb.act.map((p) => [p.name, p.tier, p.draft_waiting]), [["Dana Okafor", "URGENT", true]], "weekly-brief acts on Dana only, and says her draft is waiting");
+  eq([wb.held.length, wb.capped.length], [2, 3], "weekly-brief holds two by fit and three at Warming for want of a second signal");
+  eq(wb.due.map((d) => d.person), ["Marcus Lee"], "weekly-brief lists the one follow-up due");
+  eq(wb.posts.map((p) => p.status), ["ready", "not approved yet; 1 unfilled placeholder", "blocked: hashtags, link-in-body", "no draft yet"], "weekly-brief reports each post's status");
+  expect(readFileSync(join(ROOT, "skills/weekly-brief/examples/brief.md"), "utf8") === briefMarkdown(wb), "weekly-brief example brief.md matches the live output");
+  expect(/Nothing in this brief was sent, posted, connected, commented or edited/.test(briefMarkdown(wb)), "weekly-brief says it did nothing on the user's behalf");
+  // Repeat guard: the same hot person, already messaged yesterday, is held back, not nudged again.
+  const hotEvents = [
+    { name: "Ana Cruz", company: "Acme", type: "comment", owner: "company", date: "2026-12-05", title: "", fit: "80", second_signal: "", profile_url: "" },
+    { name: "Ana Cruz", company: "Acme", type: "insight", owner: "company", date: "2026-12-06", title: "", fit: "80", second_signal: "", profile_url: "" },
+  ];
+  const op = { version: 1, owner: "T", icp: { titles: ["x"] } };
+  const first = buildBrief({ operator: op, events: hotEvents, ledger: [], asOf: "2026-12-07" });
+  eq(first.act.map((p) => p.name), ["Ana Cruz"], "weekly-brief: a fresh hot person is on the act list");
+  const guarded = buildBrief({ operator: op, events: hotEvents, ledger: [{ ts: "2026-12-06", person: "ana cruz", action: "first_dm", status: "sent" }], asOf: "2026-12-07" });
+  eq([guarded.act.length, guarded.held[0]?.why], [0, "already touched 1 day ago (repeat guard is 14)"], "weekly-brief: the repeat guard holds back someone reached yesterday");
+  const stale = buildBrief({ operator: op, events: hotEvents, ledger: [], asOf: "2027-02-01" });
+  expect(stale.checks.some((c) => /stale/.test(c)), "weekly-brief says when the newest event is stale");
+  const none = buildBrief({ operator: op, events: [], ledger: [], asOf: "2026-12-07" });
+  expect(none.act.length === 0 && none.checks.some((c) => /no events were read/.test(c)), "weekly-brief with no events says so, not an empty success");
+  const endCal = buildBrief({ operator: op, events: [], ledger: [], pillars: JSON.parse(read("skills/content-calendar/examples/pillars.json")), asOf: "2027-03-01" });
+  expect(/calendar ended/.test(endCal.calendar_note || ""), "weekly-brief says when the calendar has run out");
+  let threw3 = false; try { loadBrief(join(ROOT, "skills/operator-setup/examples/ledger.jsonl"), { asOf: "2026-12-07" }); } catch { threw3 = true; }
+  expect(threw3, "weekly-brief refuses a file that is not an operator file");
 
   /* -------------------------------------------------------- pipeline-math */
   const rt = ratesFromCounts(JSON.parse(read(`${OM}/examples/counts.json`)));

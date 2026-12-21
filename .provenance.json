@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-18T04:19:48.062Z",
+  "generated": "2026-12-21T08:01:41.492Z",
   "origin": "Koka Sexton",
   "url": "https://kokasexton.com",
   "repo": "https://github.com/kokasexton/koka-sexton-gtm-skills",
@@ -23,6 +23,7 @@
     "committee-map": "KSK-0d62aa55-committee-map",
     "company-events": "KSK-92040846-company-events",
     "competitor-signals": "KSK-49d8a5c5-competitor-signals",
+    "connect-source": "KSK-db47079b-connect-source",
     "content-calendar": "KSK-7146bdd3-content-calendar",
     "content-engagement": "KSK-434fdffe-content-engagement",
     "content-engineer": "KSK-3ac8f72d-content-engineer",
@@ -60,6 +61,8 @@
     "list-building": "KSK-c9b5e974-list-building",
     "month-of-posts": "KSK-01606690-month-of-posts",
     "multi-signal": "KSK-162b20e8-multi-signal",
+    "operator": "KSK-4c773e8f-operator",
+    "operator-setup": "KSK-475e3b75-operator-setup",
     "outbound-metrics": "KSK-2c67f80b-outbound-metrics",
     "outbound-pipeline": "KSK-11224575-outbound-pipeline",
     "outreach-motions": "KSK-8a4c9e20-outreach-motions",
@@ -94,6 +97,7 @@
     "tech-changes": "KSK-9e9d7b44-tech-changes",
     "thesis-fit": "KSK-78309719-thesis-fit",
     "warm-list": "KSK-0ab46ef8-warm-list",
-    "website-visitors": "KSK-d3032807-website-visitors"
+    "website-visitors": "KSK-d3032807-website-visitors",
+    "weekly-brief": "KSK-47818b7e-weekly-brief"
   }
 }

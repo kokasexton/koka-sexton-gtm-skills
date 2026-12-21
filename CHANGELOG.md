@@ -148,6 +148,12 @@ First run of the Audit, Improve, Prove loop (documented in `docs/self-improvemen
 
 ---
 
+## 2026-12-21 (operator layer)
+
+The skills can now run as a weekly operator on a user's own data. Four skills: `operator` (orchestrator, with the daily, weekly and monthly runs and scheduler prompts), `connect-source` (maps any engagement export to the one event shape, shows every dropped row and why), `operator-setup` (operator file with a validator that keeps sending, posting, connecting, commenting and profile edits at draft; an append-only ledger with a repeat guard) and `weekly-brief` (one page of decisions from the user's own files, with a data check). `deliverables.json` maps each launch deliverable to its skill, files and the exact reference sections behind it, checked by `tests/deliverables.test.mjs`, and `docs/deliverables.md` and `docs/operator.md` explain both. Five MCP tools added: `content_calendar`, `batch_lint`, `normalize_events`, `weekly_brief`, `deliverable`. All three role packs now install the launch kit and the operator. Tiers, gates and windows remain Koka defaults. No statistics.
+
+---
+
 ## 2026-11-17 (LinkedIn launch kit)
 
 Eight skills added so a user can start one request and get a personalised LinkedIn launch kit. `linkedin-launch` orchestrates `profile-read` (reads the user's own profile in their signed-in browser, or from pasted text or a PDF, read-only), `positioning-statement`, `content-pillars`, `profile-rebuild`, `content-calendar`, `month-of-posts` and `dm-scripts`. Two zero-dependency tools: `content-calendar.mjs` (dates, local times, pillar rotation, no link posts, no Fridays) and `batch-lint.mjs` (per-post verdicts and unfilled placeholders, READY only if approved and clean). A full fictional example kit sits in `skills/linkedin-launch/examples/alex-rivera/`, and `docs/linkedin-launch.md` covers activation, the terms note for the browser step and troubleshooting. Nothing is posted, edited or sent for the user. Cadence and weights are labelled Koka defaults. No statistics.

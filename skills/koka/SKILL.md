@@ -45,6 +45,9 @@ If an "Installed pack" note appears at the bottom of this file, use its list ins
 | "Write a comment to warm up this prospect" | `skills/linkedin-comment-warmer` | — |
 | "Run LinkedIn ads for our ABM list" | `skills/linkedin-ads` | — |
 | "Set up my LinkedIn: rebuild my profile, pick pillars, plan a month of posts, write my DMs" | `skills/linkedin-launch` | `content-calendar.mjs`, `batch-lint.mjs` |
+| "Run this for me every week" / "be my operator" / "what should I do this week?" | `skills/operator` | `weekly-brief.mjs` |
+| "Use my export" / "my columns are different" / "connect my CRM data" | `skills/connect-source` | `normalize-events.mjs` |
+| "Set up what the operator may do" / "what's due?" / "remember what I've done" | `skills/operator-setup` | `operator-config.mjs`, `ledger.mjs` |
 | "Connection requests, DMs, our profile" | `skills/linkedin` | — |
 | "Who engages with us? Are they buyers?" | `skills/engagement-intelligence` | `warm-list.mjs` |
 | "Run my social selling routine" / "what should I do on LinkedIn today?" | `skills/social-selling-routine` | `social-selling-routine.mjs` |
@@ -80,6 +83,7 @@ If an "Installed pack" note appears at the bottom of this file, use its list ins
 - **sdr-tools:** `skills/sdr-prompts`, `skills/sdr-writing-rules`, `skills/cold-call-scripts`, `skills/outbound-metrics`
 - **ai-search-visibility:** `skills/prompt-panel`, `skills/citation-check`
 - **linkedin-launch:** `skills/profile-read`, `skills/positioning-statement`, `skills/content-pillars`, `skills/profile-rebuild`, `skills/content-calendar`, `skills/month-of-posts`, `skills/dm-scripts`
+- **operator:** `skills/connect-source`, `skills/operator-setup`, `skills/weekly-brief`
 
 ## The system in one loop
 

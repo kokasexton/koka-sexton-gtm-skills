@@ -38,6 +38,7 @@ import { run as postStorytellingExamples } from "./post-storytelling-examples.te
 import { run as postSchedulingExamples } from "./post-scheduling-examples.test.mjs";
 import { run as techChangesExamples } from "./tech-changes-examples.test.mjs";
 import { run as benchmarkTables } from "./benchmark-tables.test.mjs";
+import { run as deliverables } from "./deliverables.test.mjs";
 import { run as packsTest } from "./packs.test.mjs";
 import { run as portableRefs } from "./portable-refs.test.mjs";
 import { run as countsTest } from "./counts.test.mjs";
@@ -85,6 +86,7 @@ const suites = [
   ["tech-changes-examples", techChangesExamples],
   ["engager-analytics-examples", engagerAnalyticsExamples],
   ["benchmark-tables", benchmarkTables],
+  ["deliverables", deliverables],
   ["sdr-walkthrough", sdrWalkthrough],
   ["founder-walkthrough", founderWalkthrough],
   ["investor-walkthrough", investorWalkthrough],
