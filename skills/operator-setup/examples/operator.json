@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "owner": "Alex Rivera",
+  "profile_url": "https://www.linkedin.com/in/example-alex-rivera",
+  "position": "I help seed-stage founders get investor-ready numbers by setting up a simple finance backbone, so a raise doesn't stall on the data room.",
+  "icp": {
+    "titles": ["Founder", "CEO", "Head of Operations"],
+    "disqualifiers": ["Has a full finance team", "Bookkeeping only"]
+  },
+  "pillars_file": "../../content-calendar/examples/pillars.json",
+  "sources_file": "../../connect-source/examples/sources.json",
+  "ledger_file": "ledger.jsonl",
+  "posts_dir": "../../month-of-posts/examples/posts",
+  "cadence": { "per_week": 4, "tz": "America/New_York", "brief_day": "Monday" },
+  "thresholds": { "min_fit": 40, "outreach_tiers": ["HOT", "URGENT"], "repeat_guard_days": 14, "stale_after_days": 14 },
+  "autonomy": { "default": "draft", "overrides": { "log_touch": "act", "refresh_signals": "act" } }
+}

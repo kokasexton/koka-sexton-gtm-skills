@@ -8,7 +8,7 @@ Install one bundle, point it at one export, and get a ranked list and a send pla
 node scripts/install.mjs --pack sdr --target ./skills
 ```
 
-Output: `installed 25 new, updated 0, 0 already up to date`. That is the 17 skills listed under `sdr` in [`packs.json`](../packs.json), plus `koka` and the orchestrators those skills route through, so routing never points at a missing skill. The installed `koka` skill lists exactly what is present and will tell you when an ask needs a skill outside the pack.
+Output: `installed 35 new, updated 0, 0 already up to date`. That is the 28 skills listed under `sdr` in [`packs.json`](../packs.json), plus `koka` and the orchestrators those skills route through, so routing never points at a missing skill. The installed `koka` skill lists exactly what is present and will tell you when an ask needs a skill outside the pack.
 
 Then start a new agent session and say: *use the koka skill. Where should we start?*
 

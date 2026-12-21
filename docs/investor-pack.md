@@ -10,7 +10,7 @@ The [VCO pack guide](vco-pack.md) explains the engine and the input columns in d
 node scripts/install.mjs --pack investor --target ./skills
 ```
 
-Output: `installed 20 new, updated 0, 0 already up to date`. That is the 13 skills listed under `investor` in [`packs.json`](../packs.json), plus `koka` and the orchestrators those skills route through, so routing never points at a missing skill.
+Output: `installed 30 new, updated 0, 0 already up to date`. That is the 24 skills listed under `investor` in [`packs.json`](../packs.json), plus `koka` and the orchestrators those skills route through, so routing never points at a missing skill.
 
 Then start a new agent session and say: *use the koka skill. Where should we start?*
 

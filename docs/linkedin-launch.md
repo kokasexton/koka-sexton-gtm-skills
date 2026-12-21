@@ -22,6 +22,8 @@ The skill is [`linkedin-launch`](../skills/linkedin-launch/SKILL.md). If you onl
 
 A finished example for a fictional consultant is in [`skills/linkedin-launch/examples/alex-rivera/`](../skills/linkedin-launch/examples/alex-rivera/00-README.md).
 
+After the kit: run it every week with the [operator guide](operator.md). To find which skill and which section holds the details behind each deliverable, use the [deliverables map](deliverables.md).
+
 ## How the profile read works
 
 Three ways, same result:

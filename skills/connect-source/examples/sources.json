@@ -1,0 +1,23 @@
+{
+  "sources": {
+    "linkedin_reactions": {
+      "columns": {
+        "name": "Full Name",
+        "company": "Company",
+        "type": "Reaction",
+        "owner": "Post Owner",
+        "date": "Reacted On",
+        "title": "Headline",
+        "fit": "ICP Score"
+      },
+      "type_map": { "Insightful": "insight", "Commented": "comment", "Like": "like" },
+      "date_format": "MDY",
+      "defaults": { "owner": "company" }
+    },
+    "crm_followers": {
+      "columns": { "name": "Contact", "company": "Account", "date": "Followed", "profile_url": "LinkedIn" },
+      "date_format": "ISO",
+      "defaults": { "type": "follow", "owner": "company" }
+    }
+  }
+}

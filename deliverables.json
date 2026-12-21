@@ -1,0 +1,324 @@
+{
+  "_note": "Reference points for the launch kit and the operator. For each deliverable: the skill that makes it, the phrase that reaches it, the files it needs and makes, the exact skill sections that hold the details, and the published sources behind its claims. tests/deliverables.test.mjs checks every pointer. Every url below also appears in a skill file or KOKA.md.",
+  "deliverables": [
+    {
+      "id": "profile-read",
+      "kind": "prerequisite",
+      "title": "Read the user's own profile and recent posts",
+      "say": "Read my LinkedIn profile and tell me what to fix first.",
+      "skill": "profile-read",
+      "needs": [],
+      "makes": [
+        "01-profile-snapshot.md"
+      ],
+      "example": "skills/linkedin-launch/examples/alex-rivera/01-profile-snapshot.md",
+      "details": [
+        {
+          "topic": "What the browser step may and may not do",
+          "skill": "profile-read",
+          "section": "Path A: read it in the browser"
+        },
+        {
+          "topic": "The no-browser route",
+          "skill": "profile-read",
+          "section": "Path B: no browser"
+        },
+        {
+          "topic": "Account safety and volume",
+          "skill": "linkedin-safety",
+          "section": "What gets accounts restricted"
+        }
+      ],
+      "sources": [],
+      "gate": "Own profile only. Nothing is clicked, edited or sent."
+    },
+    {
+      "id": "positioning",
+      "kind": "deliverable",
+      "title": "ICP definition + positioning statement",
+      "say": "Define who I help and write my positioning statement.",
+      "skill": "positioning-statement",
+      "needs": [
+        "01-profile-snapshot.md"
+      ],
+      "makes": [
+        "02-positioning.md"
+      ],
+      "example": "skills/linkedin-launch/examples/alex-rivera/02-positioning.md",
+      "details": [
+        {
+          "topic": "Three ICP layers",
+          "skill": "define-icp",
+          "section": "Three layers"
+        },
+        {
+          "topic": "Fit score weights",
+          "skill": "define-icp",
+          "section": "A 100-point fit score (default weights)"
+        },
+        {
+          "topic": "ICP with disqualifiers",
+          "skill": "linkedin-icp-definer",
+          "section": "The five sections"
+        }
+      ],
+      "sources": [],
+      "gate": "The user approves the one-sentence position before anything is built on it."
+    },
+    {
+      "id": "pillars",
+      "kind": "deliverable",
+      "title": "3–5 content pillars with editorial direction",
+      "say": "Pick my content pillars.",
+      "skill": "content-pillars",
+      "needs": [
+        "01-profile-snapshot.md",
+        "02-positioning.md"
+      ],
+      "makes": [
+        "03-pillars.md",
+        "pillars.json"
+      ],
+      "example": "skills/linkedin-launch/examples/alex-rivera/03-pillars.md",
+      "details": [
+        {
+          "topic": "What the data says about hooks",
+          "skill": "post-hooks",
+          "section": "What the data says"
+        },
+        {
+          "topic": "Formats and what they earn",
+          "skill": "post-formats",
+          "section": "The data"
+        },
+        {
+          "topic": "The numbers behind the playbook",
+          "skill": "linkedin-algorithm",
+          "section": "The numbers"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LinkedIn Algorithm Report 2026 (Koka Sexton)",
+          "url": "https://kokasexton.com/linkedin-algorithm-report-2026/"
+        }
+      ],
+      "gate": "The user approves the pillars before anything is drafted."
+    },
+    {
+      "id": "profile-rebuild",
+      "kind": "deliverable",
+      "title": "Full LinkedIn profile rebuild (headline, About, Featured, keywords)",
+      "say": "Rebuild my LinkedIn profile.",
+      "skill": "profile-rebuild",
+      "needs": [
+        "01-profile-snapshot.md",
+        "02-positioning.md",
+        "03-pillars.md"
+      ],
+      "makes": [
+        "04-profile-rebuild.md"
+      ],
+      "example": "skills/linkedin-launch/examples/alex-rivera/04-profile-rebuild.md",
+      "details": [
+        {
+          "topic": "Headline formula",
+          "skill": "linkedin-profile",
+          "section": "Headline formula"
+        },
+        {
+          "topic": "Profile top to bottom",
+          "skill": "linkedin-profile",
+          "section": "Top to bottom"
+        },
+        {
+          "topic": "What the feed reads on a profile",
+          "skill": "linkedin-algorithm",
+          "section": "Profile Relevance (added November 2026)"
+        },
+        {
+          "topic": "The CTA a visitor sees",
+          "skill": "post-cta",
+          "section": "Make the profile convert"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LinkedIn's Algorithm Now Reads Your Profile (Koka Sexton, Nov 2026)",
+          "url": "https://kokasexton.com/linkedin-profile-relevance-algorithm/"
+        },
+        {
+          "title": "LinkedIn Profile Audit Framework (Koka Sexton, Jul 2026)",
+          "url": "https://kokasexton.com/linkedin-profile-homepage-2026-audit/"
+        }
+      ],
+      "gate": "The user pastes each edit in. Nothing is edited for them."
+    },
+    {
+      "id": "calendar",
+      "kind": "deliverable",
+      "title": "30-day content calendar + posting schedule",
+      "say": "Give me a 30-day content calendar and posting schedule.",
+      "skill": "content-calendar",
+      "needs": [
+        "pillars.json"
+      ],
+      "makes": [
+        "05-calendar.md",
+        "05-calendar.csv"
+      ],
+      "tools": [
+        "skills/content-calendar/scripts/content-calendar.mjs"
+      ],
+      "example": "skills/linkedin-launch/examples/alex-rivera/05-calendar.md",
+      "details": [
+        {
+          "topic": "Default week and posting windows",
+          "skill": "post-scheduling",
+          "section": "A default week"
+        },
+        {
+          "topic": "The data behind the timing",
+          "skill": "post-scheduling",
+          "section": "The data"
+        },
+        {
+          "topic": "The first hours after posting",
+          "skill": "post-scheduling",
+          "section": "The first hours"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LinkedIn Algorithm Report 2026 (Koka Sexton)",
+          "url": "https://kokasexton.com/linkedin-algorithm-report-2026/"
+        }
+      ],
+      "gate": "The user schedules each approved post. Nothing is scheduled for them."
+    },
+    {
+      "id": "posts",
+      "kind": "deliverable",
+      "title": "First month of posts drafted and approved",
+      "say": "Draft my first month of LinkedIn posts for me to approve.",
+      "skill": "month-of-posts",
+      "needs": [
+        "03-pillars.md",
+        "05-calendar.md"
+      ],
+      "makes": [
+        "06-posts-review.md"
+      ],
+      "tools": [
+        "skills/month-of-posts/scripts/batch-lint.mjs"
+      ],
+      "example": "skills/linkedin-launch/examples/alex-rivera/06-posts-review.md",
+      "details": [
+        {
+          "topic": "Hook patterns",
+          "skill": "post-hooks",
+          "section": "Eight hook patterns"
+        },
+        {
+          "topic": "Story structures",
+          "skill": "post-storytelling",
+          "section": "Three structures"
+        },
+        {
+          "topic": "Format rules",
+          "skill": "post-formats",
+          "section": "Rules"
+        },
+        {
+          "topic": "The lint gate",
+          "skill": "content-evaluation",
+          "section": "Run the linter first"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LinkedIn Algorithm Report 2026 (Koka Sexton)",
+          "url": "https://kokasexton.com/linkedin-algorithm-report-2026/"
+        }
+      ],
+      "gate": "Only the user sets a post to approved. A blocked or unfilled post is never ready."
+    },
+    {
+      "id": "dms",
+      "kind": "deliverable",
+      "title": "DM scripts for 2 key outreach scenarios",
+      "say": "Write my DM scripts for two outreach scenarios.",
+      "skill": "dm-scripts",
+      "needs": [
+        "01-profile-snapshot.md",
+        "02-positioning.md"
+      ],
+      "makes": [
+        "07-dm-scripts.md"
+      ],
+      "example": "skills/linkedin-launch/examples/alex-rivera/07-dm-scripts.md",
+      "details": [
+        {
+          "topic": "First DM: value, no pitch",
+          "skill": "linkedin-outreach-campaign",
+          "section": "4. First DM: value, no pitch"
+        },
+        {
+          "topic": "One follow-up, then stop",
+          "skill": "linkedin-outreach-campaign",
+          "section": "5. One follow-up, then stop"
+        },
+        {
+          "topic": "Template: observation, idea, ask",
+          "skill": "first-touch",
+          "section": "Template (Observation → Idea → Ask)"
+        },
+        {
+          "topic": "Safe volume",
+          "skill": "linkedin-safety",
+          "section": "Warm-up ramp (conservative defaults)"
+        }
+      ],
+      "sources": [],
+      "gate": "The user personalises and sends each message by hand."
+    },
+    {
+      "id": "weekly-brief",
+      "kind": "operate",
+      "title": "Weekly brief from the user's own data",
+      "say": "What should I do this week? Run my weekly brief.",
+      "skill": "weekly-brief",
+      "needs": [
+        "operator.json",
+        "events.csv"
+      ],
+      "makes": [
+        "brief.md"
+      ],
+      "tools": [
+        "skills/weekly-brief/scripts/weekly-brief.mjs",
+        "skills/connect-source/scripts/normalize-events.mjs"
+      ],
+      "example": "skills/weekly-brief/examples/brief.md",
+      "details": [
+        {
+          "topic": "Tiers and gates",
+          "skill": "signal-model",
+          "section": "Tiers and plays"
+        },
+        {
+          "topic": "Autonomy levels and the hard stop",
+          "skill": "operator-setup",
+          "section": "Autonomy levels"
+        },
+        {
+          "topic": "The one event shape",
+          "skill": "connect-source",
+          "section": "The one event shape"
+        }
+      ],
+      "sources": [],
+      "gate": "Draft only. Nothing is sent, posted, connected, commented or edited."
+    }
+  ]
+}

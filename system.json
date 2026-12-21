@@ -5,7 +5,8 @@
     { "stage": "Decide", "orchestrators": ["gtm-strategy"] },
     { "stage": "Attention", "orchestrators": ["linkedin-content", "linkedin-ads", "content-engineer", "ai-search-visibility", "linkedin-launch"] },
     { "stage": "Who's ready", "orchestrators": ["engagement-intelligence", "signal-sourcer"] },
-    { "stage": "Reach", "orchestrators": ["list-building", "personalization", "cold-email", "linkedin", "sdr-tools", "signal-outbound"] }
+    { "stage": "Reach", "orchestrators": ["list-building", "personalization", "cold-email", "linkedin", "sdr-tools", "signal-outbound"] },
+    { "stage": "Operate", "orchestrators": ["operator"] }
   ],
   "orchestrators": {
     "gtm-strategy": ["gtm-principles", "outreach-motions", "sales-triggers", "gtm-plays"],
@@ -13,6 +14,7 @@
     "linkedin-ads": ["ads-audiences", "ads-campaign-setup", "ads-creative", "ads-copy", "ads-bidding", "ads-measurement", "ads-outbound-sync", "ads-optimization"],
     "content-engineer": ["content-evaluation"],
     "ai-search-visibility": ["prompt-panel", "citation-check"],
+    "operator": ["connect-source", "operator-setup", "weekly-brief"],
     "linkedin-launch": ["profile-read", "positioning-statement", "content-pillars", "profile-rebuild", "content-calendar", "month-of-posts", "dm-scripts"],
     "engagement-intelligence": ["warm-list", "linkedin-engager-analytics", "linkedin-warm-list-builder", "linkedin-signal-stack", "social-selling-routine", "signal-model"],
     "signal-sourcer": ["job-changes", "funding-signals", "hiring-signals", "website-visitors", "company-events", "tech-changes", "competitor-signals", "content-engagement", "multi-signal"],

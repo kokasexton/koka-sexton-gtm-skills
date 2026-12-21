@@ -51,7 +51,7 @@ const t = (name, cond) => { console.log((cond ? "PASS " : "FAIL ") + name); if (
 const init = await wait(1);
 t("initialize -> koka-gtm", init?.result?.serverInfo?.name === "koka-gtm");
 const tl = await wait(2);
-t("tools/list has 20 tools", tl?.result?.tools?.length === 20);
+t("tools/list has 25 tools", tl?.result?.tools?.length === 25);
 const ls = await wait(3);
 const listOut = JSON.parse(ls.result.content[0].text);
 t("list_skills returns skills", listOut.skills?.length >= 8);
@@ -90,6 +90,15 @@ const calls = [
   [20, "nonexistent_tool", {}],
   [22, "signal_model", { csv: ex("signal-model/examples/events.csv"), as_of: "2026-10-31" }],
   [21, "social_selling_routine", { csv: ex("social-selling-routine/examples/pool.csv"), icp: JSON.parse(ex("social-selling-routine/examples/icp.json")), as_of: "2026-11-15" }],
+  [40, "content_calendar", { pillars: JSON.parse(ex("content-calendar/examples/pillars.json")) }],
+  [41, "content_calendar", { pillars: JSON.parse(ex("content-calendar/examples/pillars.json")), per_week: 7 }],
+  [42, "batch_lint", { posts: ["01-monday-three-numbers.md", "02-tuesday-data-room.md", "03-wednesday-blog.md"].map((f) => ({ file: f, text: ex(`month-of-posts/examples/posts/${f}`) })) }],
+  [43, "normalize_events", { csv: ex("connect-source/examples/linkedin-export.csv"), mapping: JSON.parse(ex("connect-source/examples/sources.json")).sources.linkedin_reactions }],
+  [44, "normalize_events", { csv: ex("connect-source/examples/linkedin-export.csv"), suggest: true }],
+  [45, "weekly_brief", { operator: JSON.parse(ex("operator-setup/examples/operator.json")), events_csv: ex("weekly-brief/examples/events.csv"), ledger: ex("operator-setup/examples/ledger.jsonl"), pillars: JSON.parse(ex("content-calendar/examples/pillars.json")), as_of: "2026-12-07" }],
+  [46, "weekly_brief", { operator: { version: 1, owner: "x", autonomy: { default: "draft", overrides: { send_message: "act" } } }, events_csv: ex("weekly-brief/examples/events.csv") }],
+  [47, "deliverable", { query: "calendar" }],
+  [48, "deliverable", {}],
 ];
 for (const [id, name, args] of calls) send({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } });
 const out = async (id) => { const r = await wait(id); return { err: r.result.isError, v: JSON.parse(r.result.content[0].text) }; };
@@ -106,6 +115,16 @@ const bad = await out(19); t("missing input is a clean error, not a crash", bad.
 const unk = await out(20); t("unknown tool is an error", unk.err === true);
 const rt = await out(21); t("social_selling_routine returns a ranked digest", !rt.err && Array.isArray(rt.v.ranked) && typeof rt.v.markdown === "string" && rt.v.ranked.every((p) => p.fit >= 0.5));
 const sm = await out(22); t("signal_model returns tiered people", !sm.err && Array.isArray(sm.v.people) && sm.v.people[0].tier === "URGENT" && sm.v.counts.held === 2);
+
+const cal = await out(40); t("content_calendar returns 18 slots on the example", !cal.err && cal.v.total === 18 && cal.v.slots.every((x) => x.local_weekday !== "Fri" && x.format !== "link"));
+const cal7 = await out(41); t("content_calendar refuses seven posts a week", cal7.err === true && /5/.test(cal7.v.error));
+const bl = await out(42); t("batch_lint marks one of three ready and flags the blocked approval", !bl.err && bl.v.counts.ready === 1 && bl.v.approved_but_not_ready.length === 1);
+const ne = await out(43); t("normalize_events converts three events and lists four drops", !ne.err && ne.v.events.length === 3 && ne.v.report.dropped.length === 4 && ne.v.csv.startsWith("name,company,type"));
+const ns = await out(44); t("normalize_events suggest proposes columns and flags the unknown reaction", !ns.err && ns.v.columns.name === "Full Name" && ns.v.unknown_types.includes("Curious"));
+const wb = await out(45); t("weekly_brief acts on Dana, holds five, finds one follow-up due", !wb.err && wb.v.act.length === 1 && wb.v.act[0].name === "Dana Okafor" && wb.v.held.length + wb.v.capped.length === 5 && wb.v.due.length === 1 && typeof wb.v.markdown === "string");
+const wbBad = await out(46); t("weekly_brief refuses an operator file that raises a hard-stop action", wbBad.err === true && /send_message/.test(wbBad.v.error));
+const dv = await out(47); t("deliverable returns the calendar card with section text", !dv.err && dv.v.card.skill === "content-calendar" && dv.v.card.details.length >= 3 && dv.v.card.details.every((d) => d.line && d.text));
+const dl = await out(48); t("deliverable with no query lists all eight", !dl.err && dl.v.list.length === 8);
 
 const lpk = await out(30); t("list_packs lists sdr, founder, investor", !lpk.err && ["sdr", "founder", "investor"].every((k) => lpk.v.packs.some((p) => p.name === k)));
 const gpk = await out(31);
