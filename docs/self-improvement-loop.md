@@ -93,6 +93,7 @@ The repo is test-gated. A change doesn't ship unless:
 - [ ] Accuracy pass: re-verify every stat against the canonical source
 - [x] (2026-12-19, skills/linkedin-safety, tests/linkedin-safety-examples.test.mjs) Quality check + before/after ramp example. Next by size without a check: linkedin-signal-stack, follow-up, email-personalization
 - [x] (2026-12-20, skills/linkedin-signal-stack, tests/linkedin-signal-stack-examples.test.mjs) Quality check + before/after stack. Next: follow-up, email-personalization
+- [x] (2026-12-21, skills/follow-up, tests/follow-up-examples.test.mjs) Quality check + before/after touch-2 pinned to the real lint-email. Next: email-personalization
 
 ## The three-part skill loop
 

@@ -36,6 +36,22 @@ Default spacing is 3–5 business days between touches. Reply in the same thread
 - **Stop on any reply**, including "not now". Ask when you can check back, then honour it.
 - **Switch channel, not volume.** If email is quiet, a genuine comment on their post beats a fourth email (see `skills/linkedin`).
 
+## Quality check
+
+Before touch 2 or 3 goes out, answer these five. One "no" means rewrite it.
+
+1. **Does it add something new?** A data point, a peer pattern, or an asset, never a reminder.
+2. **Could it stand alone?** Read without the earlier email, it still makes sense and does not repeat the pitch.
+3. **Is it shorter than the last touch?** Touch 3 can be three lines.
+4. **Is it guilt-free?** No "I haven't heard back", no "bumping this", no "did you see my last email".
+5. **Has anyone replied?** If yes, stop the sequence and answer what they said.
+
+Then lint it: `node skills/cold-email/scripts/lint-email.mjs email.txt --touch 2`.
+
+## Worked example
+
+A fictional touch 2, before and after: `examples/before.txt` (a "just following up" bump with a fake-thread subject, slop and "I haven't heard back"; the linter says DO NOT SEND) and `examples/after.txt` (one new observation tied to what Maria said, one question; the linter passes with no findings). Word limits are Koka's defaults, not benchmark data.
+
 ## Routing
 
 - Revive later → `skills/re-engagement`

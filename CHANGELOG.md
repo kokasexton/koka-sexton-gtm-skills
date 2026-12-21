@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-21 — The follow-up skill gets a quality check and a before/after touch 2
+
+`follow-up` had no check and no example. It now has a five-question quality check (adds something new, stands alone, shorter than the last touch, guilt-free, nobody has replied) and a fictional touch 2 written two ways: a "just following up" bump with a fake-thread subject, slop and "I haven't heard back" that the cold-email linter rejects with four fails, versus one new observation tied to what the prospect said, ending on one question, which lints clean. `tests/follow-up-examples.test.mjs` runs the real linter on both. No statistics added; word limits stay labelled as Koka's defaults. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).
+
 ## 2026-12-20 — The LinkedIn signal stack skill gets a quality check and a before/after stack
 
 `linkedin-signal-stack` had no check and no example. It now has a five-question quality check (five or more signals, a link and date on each, at least three signal classes, only things you actually read, two or three angles tied to the ICP) and a fictional prospect researched two ways: five generic unsourced facts with a "help companies grow" angle, versus five dated, linked signals across four classes plus two angles. `tests/linkedin-signal-stack-examples.test.mjs` pins both. No statistics added. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).

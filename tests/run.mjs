@@ -31,6 +31,7 @@ import { run as engagerAnalyticsExamples } from "./engager-analytics-examples.te
 import { run as postFormatsExamples } from "./post-formats-examples.test.mjs";
 import { run as postCtaExamples } from "./post-cta-examples.test.mjs";
 import { run as linkedinSafetyExamples } from "./linkedin-safety-examples.test.mjs";
+import { run as followUpExamples } from "./follow-up-examples.test.mjs";
 import { run as linkedinSignalStackExamples } from "./linkedin-signal-stack-examples.test.mjs";
 import { run as postHooksExamples } from "./post-hooks-examples.test.mjs";
 import { run as postEngagementExamples } from "./post-engagement-examples.test.mjs";
@@ -78,6 +79,7 @@ const suites = [
   ["post-formats-examples", postFormatsExamples],
   ["post-cta-examples", postCtaExamples],
   ["linkedin-safety-examples", linkedinSafetyExamples],
+  ["follow-up-examples", followUpExamples],
   ["linkedin-signal-stack-examples", linkedinSignalStackExamples],
   ["post-hooks-examples", postHooksExamples],
   ["post-engagement-examples", postEngagementExamples],
