@@ -44,9 +44,35 @@ Cases are in `tests/functional/run.sh`, numbered A1 to H1. A is connect-source, 
 | D8 | Test used the wrong key. The repeat guard held the person back as it should. | Test corrected, no code change |
 | E6 | Slot times move one hour across daylight saving time (09:00 to 10:00 ET) | By design: slots are fixed at 14:00 UTC, the middle of the 12:00 to 16:00 UTC window. Pinned by a test. |
 
+## Live run, 2026-12-22
+
+One run of the whole path on the owner's real LinkedIn profile, in the owner's signed-in Chrome, read only.
+
+| Step | Result |
+|---|---|
+| Read the profile (headline, About, Featured, Experience, followers) | Passed |
+| Read recent posts with impressions and reaction counts | Passed |
+| Open the reactions list of one post and read twelve people | Passed. The list loads in a dialog. Page text skips it, so it is read from a screenshot. |
+| Build snapshot, pillars and a 30-day calendar for the real profile | Passed: 18 posts, four pillars |
+| Draft one post and lint it | Passed: verdict "SHIP WITH EDITS" for length, not ready until approved |
+| Validate the operator file | Passed |
+| Convert the twelve reactors with connect-source | Passed: the suggested mapping worked with no edits, 12 in, 12 out |
+| Run the weekly brief | Found two defects, both fixed |
+
+Defects found on real data:
+
+| Finding | Result |
+|---|---|
+| A person with no company printed as "Name, : reason" | Fixed |
+| Six people warming on one like were counted but not listed. A good-fit person with one like appeared nowhere. | Fixed: they are listed under held back with the move. The brief also states how many people it scored in each tier. |
+
+Findings about the data, not the tools:
+
+- Most of the twelve people were students or had no stated role. Reactions on a post do not mean buyers. The fit score does the work.
+- LinkedIn gives no export of who reacted. The list was read from the page, and the reaction date is only "3 weeks ago", so the date was entered as an estimate.
+
 ## Not covered
 
-- Nothing was run on a real LinkedIn profile or a real export.
-- The browser read was not run against live LinkedIn.
+- Only twelve reactors from one post were read. Comments, followers and profile viewers were not.
 - The scheduled tasks were not run on a scheduler.
 - The tiers, weights and windows are defaults and are not validated against outcomes.
