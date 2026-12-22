@@ -1,0 +1,28 @@
+{
+  "intro": "Seven short questions set up your operator. Every answer has a default. You can change any of them later in operator.json.",
+  "questions": [
+    { "id": "owner", "kind": "text", "question": "What name goes on your weekly brief?", "required": true },
+    { "id": "position", "kind": "text", "question": "In one sentence: who do you help, and with what?", "required": true },
+    { "id": "icp_titles", "kind": "text", "question": "Which job titles do you want to reach? Separate them with commas.", "required": true, "example": "Founder, CMO, VP Marketing" },
+    { "id": "disqualifiers", "kind": "text", "question": "Any phrase that means a person is NOT a fit? Separate with commas, or leave empty.", "required": false, "example": "Student, Intern" },
+    { "id": "per_week", "kind": "choice", "question": "How many posts a week can you keep up?", "default": "3",
+      "options": [
+        { "value": "2", "label": "2 a week", "description": "Easy to sustain" },
+        { "value": "3", "label": "3 a week", "description": "A steady rhythm" },
+        { "value": "4", "label": "4 a week", "description": "Needs a drafting habit" },
+        { "value": "5", "label": "5 a week", "description": "The most the calendar allows" } ] },
+    { "id": "brief_day", "kind": "choice", "question": "Which day should the weekly brief land?", "default": "Monday",
+      "options": [
+        { "value": "Monday", "label": "Monday", "description": "Plan the week" },
+        { "value": "Tuesday", "label": "Tuesday" },
+        { "value": "Wednesday", "label": "Wednesday" },
+        { "value": "Friday", "label": "Friday", "description": "Review the week" } ] },
+    { "id": "autonomy", "kind": "choice", "question": "How much may the operator do without asking?", "default": "draft",
+      "options": [
+        { "value": "observe", "label": "Observe only", "description": "It reports. It drafts nothing." },
+        { "value": "draft", "label": "Draft for me (recommended)", "description": "It prepares everything. You send." },
+        { "value": "queue", "label": "Draft and queue", "description": "It also puts approved items in a tracker you name." } ] }
+  ],
+  "fixed_rule": "Sending, posting, connecting, commenting and profile edits stay at draft whatever the answer.",
+  "after": { "timezone": "Taken from your computer. Change it in operator.json if it is wrong.", "data_source": "Run connect-source on your own export. See docs/get-your-data.md." }
+}

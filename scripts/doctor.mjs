@@ -20,12 +20,16 @@ import { fileURLToPath } from "node:url";
 import { ROOT, skillNames } from "../lib/system.mjs";
 import { inspectInstall, install, updatePlan } from "./install.mjs";
 import { CLIENTS, SERVER_KEY, SERVER_PATH, clientConfigPath, isMain } from "../lib/onboarding.mjs";
+import { validateOperator } from "../skills/operator-setup/scripts/operator-config.mjs";
+import { parseLedger } from "../skills/operator-setup/scripts/ledger.mjs";
+import { parseCsv } from "../skills/warm-list/scripts/warm-list.mjs";
 
 /** Start the MCP server, ask for its tools, return their names (or an error). */
 export function probeMcp(serverPath = SERVER_PATH, timeout = 8000) {
   const input = [
     { jsonrpc: "2.0", id: 1, method: "initialize", params: {} },
     { jsonrpc: "2.0", id: 2, method: "tools/list" },
+    { jsonrpc: "2.0", id: 3, method: "prompts/list" },
   ].map((m) => JSON.stringify(m)).join("\n") + "\n";
   const r = spawnSync(process.execPath, [serverPath], { input, encoding: "utf8", timeout });
   if (r.error) return { ok: false, error: r.error.code === "ETIMEDOUT" ? "timed out" : r.error.message };
@@ -41,7 +45,7 @@ export function probeMcp(serverPath = SERVER_PATH, timeout = 8000) {
   }
   const tools = replies.get(2)?.result?.tools;
   if (!Array.isArray(tools)) return { ok: false, error: (r.stderr || "no tools/list reply").trim().split("\n")[0] };
-  return { ok: true, tools: tools.map((t) => t.name), server: replies.get(1)?.result?.serverInfo };
+  return { ok: true, tools: tools.map((t) => t.name), server: replies.get(1)?.result?.serverInfo, prompts: (replies.get(3)?.result?.prompts || []).map((p) => p.name), instructions: Boolean(replies.get(1)?.result?.instructions) };
 }
 
 const read = (f) => {
@@ -102,6 +106,8 @@ export function doctor({ target = null, home = homedir(), cwd = process.cwd(), p
     if (p.ok) {
       tools = p.tools;
       add("mcp-server", "pass", `MCP server answers, ${p.tools.length} tools (${p.server?.name || "koka-gtm"})`);
+      if (p.prompts.length && p.instructions) add("mcp-prompts", "pass", `MCP server offers ${p.prompts.length} ready-made prompts and tells the agent when to use its tools`);
+      else add("mcp-prompts", "warn", "MCP server sends no prompts or no usage instructions, so an agent will not start work on its own", "Update this checkout: git pull");
     } else add("mcp-server", "fail", `MCP server did not answer: ${p.error}`, "Run `node mcp/server.mjs` by hand to see the error. Node 18+ is required.");
   }
 
@@ -124,6 +130,48 @@ export function doctor({ target = null, home = homedir(), cwd = process.cwd(), p
     else add("mcp-config", "pass", `${client} config points at this checkout`);
   }
   return { ok: !checks.some((c) => c.status === "fail"), checks, tools };
+}
+
+
+/**
+ * Check an operator setup: the operator file, the files it names, the events file and the ledger.
+ * Each problem says the fix. `asOf` is a YYYY-MM-DD day (default today).
+ */
+export function operatorChecks({ operatorPath, eventsPath = null, asOf = new Date().toISOString().slice(0, 10) }) {
+  const checks = [];
+  const add = (id, status, message, fix = null) => checks.push({ id, status, message, ...(fix ? { fix } : {}) });
+  if (!operatorPath || !existsSync(operatorPath)) {
+    add("operator-file", "fail", `no operator file at ${operatorPath || "(none given)"}`, "Run: node skills/operator-setup/scripts/init-operator.mjs --out ~/my-operator");
+    return checks;
+  }
+  let op;
+  try { op = JSON.parse(readFileSync(operatorPath, "utf8")); } catch { add("operator-file", "fail", `${operatorPath} is not valid JSON`, "Fix the file by hand, or write a new one with init-operator.mjs."); return checks; }
+  const base = resolve(operatorPath, "..");
+  const v = validateOperator(op, { baseDir: base });
+  if (!v.ok) for (const e of v.errors) add("operator-file", "fail", `operator file: ${e}`, "Edit operator.json. Sending, posting, connecting, commenting and profile edits can stay at draft only.");
+  else add("operator-file", "pass", `operator file is valid (${op.owner})`);
+  for (const [key, label] of [["pillars_file", "pillars file"], ["ledger_file", "ledger"], ["posts_dir", "posts folder"]]) {
+    if (op[key] && !existsSync(resolve(base, op[key]))) add(`operator-${key}`, "warn", `${label} not found at ${resolve(base, op[key])}`, key === "ledger_file" ? "Create an empty file with that name." : "Run the launch kit step that makes it, or fix the path in operator.json.");
+  }
+  if (op.ledger_file && existsSync(resolve(base, op.ledger_file))) {
+    const { bad } = parseLedger(readFileSync(resolve(base, op.ledger_file), "utf8"));
+    if (bad.length) add("operator-ledger", "warn", `${bad.length} ledger line(s) cannot be read and are skipped (line ${bad.map((b) => b.line).join(", ")})`, "Open ledger.jsonl and fix or remove those lines. Do not edit the other lines.");
+  }
+  if (!eventsPath) { add("events", "warn", "no events file given, so nothing can be scored", "Run again with --events events.csv. To make one: node skills/connect-source/scripts/normalize-events.mjs export.csv --suggest"); return checks; }
+  if (!existsSync(eventsPath)) { add("events", "fail", `events file not found at ${eventsPath}`, "Check the path."); return checks; }
+  const rows = parseCsv(readFileSync(eventsPath, "utf8"));
+  if (!rows.length) { add("events", "fail", "the events file has no rows", "Export again, or run connect-source with --check to see why rows were dropped."); return checks; }
+  const miss = ["name", "type", "date"].filter((k) => !(k in rows[0]));
+  if (miss.length) { add("events", "fail", `the events file has no ${miss.join(", ")} column. It was not converted.`, "Run: node skills/connect-source/scripts/normalize-events.mjs export.csv --suggest"); return checks; }
+  add("events", "pass", `${rows.length} event(s) read`);
+  const newest = rows.map((r) => r.date).filter(Boolean).sort().pop();
+  const days = newest ? Math.round((Date.parse(asOf) - Date.parse(newest)) / 86400000) : null;
+  const limit = op.thresholds?.stale_after_days ?? 14;
+  if (days === null) add("events-fresh", "warn", "no event has a date", "Check the date column in your mapping.");
+  else if (days > limit) add("events-fresh", "warn", `the newest event is ${days} days old (stale after ${limit})`, "Export again before you trust the list.");
+  else add("events-fresh", "pass", `newest event is ${days} day(s) old`);
+  if (!rows.some((r) => r.fit !== "" && r.fit != null)) add("events-fit", "warn", "no event has a fit value, so the fit hold cannot protect you", "Run: node skills/connect-source/scripts/fit-score.mjs events.csv --operator operator.json > scored.csv");
+  return checks;
 }
 
 const ICON = { pass: "PASS", warn: "WARN", fail: "FAIL" };
@@ -158,8 +206,15 @@ async function main(argv) {
   const args = argv.slice(2);
   const target = args.includes("--target") ? args[args.indexOf("--target") + 1] : null;
   if (args.includes("--help")) {
-    console.log("usage: node scripts/doctor.mjs [--target <skills dir>] [--json] [--fix [--yes]]\n  --fix  apply the printed update to any install that is behind (asks first; --yes skips the question)");
+    console.log("usage: node scripts/doctor.mjs [--target <skills dir>] [--json] [--fix [--yes]]\n       node scripts/doctor.mjs --operator operator.json [--events events.csv] [--as-of YYYY-MM-DD] [--json]\n  --fix       apply the printed update to any install that is behind (asks first; --yes skips the question)\n  --operator  check an operator setup: the file, the files it names, the events and the ledger");
     return;
+  }
+  const val = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : undefined);
+  if (val("--operator")) {
+    const checks = operatorChecks({ operatorPath: resolve(val("--operator")), eventsPath: val("--events") ? resolve(val("--events")) : null, asOf: val("--as-of") });
+    const r = { ok: !checks.some((c) => c.status === "fail"), checks };
+    console.log(args.includes("--json") ? JSON.stringify(r, null, 2) : format(r));
+    process.exit(r.ok ? 0 : 1);
   }
   let result = doctor({ target });
   if (args.includes("--fix") && !args.includes("--json")) {

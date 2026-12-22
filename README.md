@@ -9,13 +9,14 @@ built on real data, enforced by tests, and backed by tools your agent can run.</
 <p align="center">
 <a href="https://github.com/kokasexton/koka-sexton-gtm-skills/actions/workflows/ci.yml"><img src="https://github.com/kokasexton/koka-sexton-gtm-skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/skills-95-6366f1" alt="95 skills">
-<img src="https://img.shields.io/badge/runnable%20tools-16-ec4899" alt="16 tools">
+<img src="https://img.shields.io/badge/runnable%20tools-19-ec4899" alt="19 tools">
 <img src="https://img.shields.io/badge/dependencies-0-38bdf8" alt="zero dependencies">
 <img src="https://img.shields.io/badge/API%20keys%20required-0-22c55e" alt="no API keys">
 <img src="https://img.shields.io/badge/license-MIT-111827" alt="MIT">
 </p>
 
 <p align="center">
+<a href="docs/start-here.md">Start here</a> ·
 <a href="#quick-start">Quick start</a> ·
 <a href="#install">Install</a> ·
 <a href="#ask-it-anything">Ask it anything</a> ·
@@ -37,7 +38,7 @@ Install it, and your agent stops giving generic marketing advice. It starts work
 > **Systems over hacks.** One good post is luck. A system that produces them is the job.
 > **Comments are the CRM.** Commenters are 26% more senior than likers. Work the thread.
 
-It's **95 skills** in one system. A front-door `koka` skill routes every ask to one of **15 orchestrators**, each with focused sub-skills. **16 zero-dependency tools** do the work on your data (lint the draft, clean the list, score the accounts, plan the pipeline), and a **benchmark engine** scores any post against the report over MCP.
+It's **95 skills** in one system. A front-door `koka` skill routes every ask to one of **15 orchestrators**, each with focused sub-skills. **19 zero-dependency tools** do the work on your data (lint the draft, clean the list, score the accounts, plan the pipeline), and a **benchmark engine** scores any post against the report over MCP.
 
 ## Quick start
 
@@ -79,7 +80,7 @@ Where each client keeps its MCP config (the setup script writes these for you wi
 
 An existing config is merged, never replaced, and the old copy is saved next to it as `.koka-backup`.
 
-Your agent gets `list_packs`, `get_pack` (a role's skills, guide and starter prompts), `list_skills`, `get_skill`, `search_skills`, `check_install` (is an installed pack behind the repo?), `get_persona`, plus the benchmark engine: `linkedin_benchmark` scores a draft against the report, and `linkedin_benchmarks` returns the data. The tools run over MCP too, on text you pass in (no file paths): `lint_post`, `lint_email`, `citation_check`, `pipeline_rates`, `pipeline_plan`, `clean_list`, `score_signals`, `warm_list`, `panel_score`, `social_selling_routine`, `signal_model`, `content_calendar`, `batch_lint`, `normalize_events`, `weekly_brief`, and `deliverable` (the skill, files and exact reference sections behind each launch deliverable). Every skill is also readable as a `skill://` resource.
+Your agent gets `list_packs`, `get_pack` (a role's skills, guide and starter prompts), `list_skills`, `get_skill`, `search_skills`, `check_install` (is an installed pack behind the repo?), `fit_score`, `validate_operator`, `init_operator` (also five start prompts and usage instructions, so an agent knows when to use them), `get_persona`, plus the benchmark engine: `linkedin_benchmark` scores a draft against the report, and `linkedin_benchmarks` returns the data. The tools run over MCP too, on text you pass in (no file paths): `lint_post`, `lint_email`, `citation_check`, `pipeline_rates`, `pipeline_plan`, `clean_list`, `score_signals`, `warm_list`, `panel_score`, `social_selling_routine`, `signal_model`, `content_calendar`, `batch_lint`, `normalize_events`, `weekly_brief`, and `deliverable` (the skill, files and exact reference sections behind each launch deliverable). Every skill is also readable as a `skill://` resource.
 
 **By files**, into any agent that reads `SKILL.md` folders:
 
@@ -161,9 +162,12 @@ Sixteen Node scripts ship inside the skills. They have no dependencies, run offl
 | `content-calendar.mjs` | content-calendar | Pillars JSON → 30-day calendar on real dates at local times, pillars rotated, no link posts, no Fridays |
 | `batch-lint.mjs` | month-of-posts | Folder of post files → per-post verdict, unfilled placeholders flagged, READY only if approved and clean |
 | `normalize-events.mjs` | connect-source | Any engagement export (CSV) + your confirmed mapping → the one event shape; every dropped row listed with its reason |
+| `fit-score.mjs` | connect-source | Events + your operator file → fills only the empty fit cells from the headline and your ICP (70, 40, 10, 0, or blank); never overwrites |
 | `operator-config.mjs` | operator-setup | Operator file → valid, or the exact error; sending, posting, connecting, commenting and profile edits can never be raised above draft |
 | `ledger.mjs` | operator-setup | Append-only record of what was drafted, sent and is due; answers "what's due?" and "did I already reach them?" |
 | `weekly-brief.mjs` | weekly-brief | Operator file + events + ledger + calendar + posts → one page: who to act on, who is held back and why, follow-ups due, posts this week, what is waiting on you, data check |
+| `session-brief.mjs` | weekly-brief | Operator file + events → two to five lines for a session-start hook; silent when not set up, always exits 0 |
+| `init-operator.mjs` | operator-setup | Seven questions (terminal menus, an answers file, or MCP) → `operator.json`, an empty ledger and a pillars stub, written outside this repo |
 | `signal-score.mjs` | multi-signal | Signals CSV → accounts ranked ACT NOW / WARM UP / WATCH / IGNORE, decayed and stacked |
 | `list-clean.mjs` | list-building | Messy multi-source contacts → one record per person, with a status |
 | `pipeline-math.mjs` | outbound-metrics | Your counts → baseline rates; target + rates → sends, people, reps, best lever |
@@ -464,7 +468,7 @@ The rule everywhere: **compare to your own baseline, change one lever, measure a
 |---|---|---|
 | **Numbers** | "Best practices" and stats with no source | From a real dataset: 2,279 posts, 246 creators, 3,780 engagers. **CI fails on any % or × figure that isn't sourced.** |
 | **Where there's no data** | Invented benchmarks | Says so, and gives you a tool to measure your own |
-| **Output** | Prose you have to apply yourself | 16 tools that run on your data and return a verdict, plus a benchmark engine over MCP |
+| **Output** | Prose you have to apply yourself | 19 tools that run on your data and return a verdict, plus a benchmark engine over MCP |
 | **Lock-in** | "Connect our API" / "requires a subscription" | **No API keys, no account, no dependencies.** Tools are named only as examples. |
 | **Structure** | A flat folder of prompts | An entry point → 13 orchestrators → 64 sub-skills, mapped in `system.json` and routing-tested in CI |
 | **Personalization** | "AI writes a personal line for every lead" | AI may only use supplied facts, and outputs `NO_LINE` when there are none |
@@ -585,11 +589,11 @@ Where there's no data, the skills say so. Scoring weights, timing windows, and t
 | ↳ [founder-shortlist](skills/founder-shortlist/SKILL.md) | sub-skill | Turn a tiered list into a partner-ready shortlist of founders and operators, each with why now, thesis match, the warmest angle and who should reach out. | — |
 | **OPERATE** | | | |
 | [**operator**](skills/operator/SKILL.md) | orchestrator | Orchestrator that turns the GTM skills into a proactive operator working from the user's own data. | — |
-| ↳ [connect-source](skills/connect-source/SKILL.md) | sub-skill | Connect a user's own data to the scoring skills. | `normalize-events.mjs` |
-| ↳ [operator-setup](skills/operator-setup/SKILL.md) | sub-skill | Create the operator file and the ledger that let the GTM skills run on their own. | `ledger.mjs`, `operator-config.mjs` |
-| ↳ [weekly-brief](skills/weekly-brief/SKILL.md) | sub-skill | Produce the one-page brief that tells a user what to do this week, from their own files: who to act on (scored, gated on fit and a second signal, and checked against the repeat guard), who is held back and why, follow-ups due, this week's posts and their status, what is waiting on the user, and a data check that says what is stale or missing. | `weekly-brief.mjs` |
+| ↳ [connect-source](skills/connect-source/SKILL.md) | sub-skill | Connect a user's own data to the scoring skills. | `fit-score.mjs`, `normalize-events.mjs` |
+| ↳ [operator-setup](skills/operator-setup/SKILL.md) | sub-skill | Create the operator file and the ledger that let the GTM skills run on their own. | `init-operator.mjs`, `ledger.mjs`, `operator-config.mjs` |
+| ↳ [weekly-brief](skills/weekly-brief/SKILL.md) | sub-skill | Produce the one-page brief that tells a user what to do this week, from their own files: who to act on (scored, gated on fit and a second signal, and checked against the repeat guard), who is held back and why, follow-ups due, this week's posts and their status, what is waiting on the user, and a data check that says what is stale or missing. | `session-brief.mjs`, `weekly-brief.mjs` |
 
-_95 skills · 15 orchestrators + 1 entry point · 16 runnable tools · generated from `system.json` by `scripts/build-catalog.mjs`_
+_95 skills · 15 orchestrators + 1 entry point · 19 runnable tools · generated from `system.json` by `scripts/build-catalog.mjs`_
 
 <!-- catalog:end -->
 

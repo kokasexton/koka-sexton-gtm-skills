@@ -16,6 +16,8 @@
  *                                     write the MCP entry into that client's config (default: just print it)
  *   --project | --target <dir>        where the skills go (default: ~/.claude/skills)
  *   --mcp-config <file>               write the MCP entry to this file instead of the client default
+ *   --hook <operator.json>            also print the session-start hook that offers your weekly brief on its own
+ *   --events <events.csv>             with --hook: the events file the hook reads
  *   --yes                             never ask questions
  *   --dry-run                         show what would change, change nothing
  *   --force                           replace skills you edited (old copy is backed up)
@@ -28,9 +30,9 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { install } from "./install.mjs";
 import { doctor, format } from "./doctor.mjs";
-import { CLIENTS, clientConfigPath, mcpSnippet, mergeMcpConfig, readPacks, starterPrompts, isMain } from "../lib/onboarding.mjs";
+import { CLIENTS, clientConfigPath, hookSnippet, mcpSnippet, mergeMcpConfig, readPacks, starterPrompts, isMain } from "../lib/onboarding.mjs";
 
-const VALUE = ["--role", "--client", "--target", "--mcp-config"];
+const VALUE = ["--role", "--client", "--target", "--mcp-config", "--hook", "--events"];
 const BOOL = ["--project", "--yes", "--dry-run", "--force", "--help"];
 
 export function parseSetupArgs(args) {
@@ -84,6 +86,10 @@ export function setup(o, { log = console.log, home = homedir(), cwd = process.cw
   const prompts = starterPrompts(role);
   log(`\nStart a new agent session and say${prompts.length > 1 ? " one of these" : ""}:`);
   for (const p of prompts) log(`  "${p}"`);
+  log("\nTo run it every week on your own data, say: \"Set up my operator\"  (or: node skills/operator-setup/scripts/init-operator.mjs --out ~/my-operator)");
+  if (o.hook) {
+    log("\nProactive start: add this to .claude/settings.json (project) or ~/.claude/settings.json (all projects). Your agent then sees a short brief when a session opens and can offer help without being asked:\n" + hookSnippet({ operator: o.hook, events: o.events }).replace(/^/gm, "  "));
+  } else log("To have your agent offer help when a session opens: node scripts/setup.mjs --hook ~/my-operator/operator.json");
   log("\nNo data yet? See the whole system run on sample data: npm run demo");
   return { target, role, install: inst, mcp, health, prompts };
 }

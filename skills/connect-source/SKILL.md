@@ -1,7 +1,7 @@
 ---
 name: connect-source
 description: Connect a user's own data to the scoring skills. Sample an engagement export (LinkedIn, a CRM, an Apify dataset, a spreadsheet), propose which column is which, have the user confirm once, save the mapping, and convert any later export to the one event shape the skills read. Reports every dropped row and its reason. Use before signal-model or warm-list on data that is not already in that shape. Do not use to collect data from LinkedIn.
-when_to_use: "Use when the ask is 'use my export', 'my columns are different', 'pull from my CRM', or when a scoring skill rejects a file."
+when_to_use: "Use when the ask is 'use my export', 'my columns are different', 'pull from my CRM', 'add a fit column', or when a scoring skill rejects a file. Also use when the user shares a CSV of reactions, followers, viewers or leads."
 not_for: "Scraping or collecting people (skills/linkedin-safety), scoring (skills/signal-model), or cleaning contact lists (skills/list-building)."
 metadata:
   origin: Koka Sexton
@@ -57,7 +57,25 @@ Every scoring skill reads this and nothing else. One row per engagement event.
 
 - **Guess a date.** A date it cannot read is dropped and listed. When the export mixes month-first and day-first, the report says which style won by count and that the others are dropped.
 - **Invent a type.** A reaction it does not know (for example, "Curious") is dropped and listed until you map it.
-- **Fill in fit.** If the export has no fit column, the report warns that the fit hold cannot protect you. Score fit with `skills/define-icp` or `skills/linkedin-icp-definer` and add the column.
+- **Fill in fit on its own.** `normalize-events.mjs` never writes a fit value. If the export has no fit column, the report warns that the fit hold cannot protect you. Run `fit-score.mjs` (below) to add an estimate, or score fit with `skills/define-icp` and add the column.
+
+## Estimate fit from the headline
+
+```
+node skills/connect-source/scripts/fit-score.mjs events.csv --operator operator.json > scored.csv
+```
+
+This fills only the empty `fit` cells, from the headline in `title` and the ICP in your operator file. The report goes to stderr.
+
+| Headline | Fit |
+|---|---|
+| Has a phrase from `icp.titles` | 70 |
+| Has a word from an ICP title (4 or more letters, not a generic word) | 40 |
+| Has no match | 10 |
+| Has a phrase from `icp.disqualifiers` | 0 |
+| Is empty, shorter than 3 letters or starts with `prs_` | left blank |
+
+It never overwrites a fit value that is there. A blank fit stays blank, because a blank is more honest than a guess. Treat the numbers as an estimate from one line of text, and check the top names by hand.
 
 ## Worked example
 

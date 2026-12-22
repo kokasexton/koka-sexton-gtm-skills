@@ -12,7 +12,9 @@
  * Tools: list_packs · get_pack · list_skills · get_skill · search_skills · get_persona · linkedin_benchmark(s)
  *        · check_install · lint_post · lint_email · citation_check · pipeline_rates · pipeline_plan
  *        · clean_list · score_signals · warm_list · panel_score · social_selling_routine · signal_model
- *        · content_calendar · batch_lint · normalize_events · weekly_brief · deliverable
+ *        · content_calendar · batch_lint · normalize_events · fit_score · validate_operator · init_operator
+ *        · weekly_brief · deliverable
+ * Prompts: set_up_my_operator · run_my_weekly_brief · connect_my_data · launch_my_linkedin · who_should_i_reach_out_to
  * Resources: skill://<name> for every SKILL.md, plus persona://koka
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -23,6 +25,7 @@ import { parentOf } from "../lib/system.mjs";
 import { inspectInstall } from "../scripts/install.mjs";
 import { searchSkills } from "../lib/search.mjs";
 import { benchmarkPost, benchmarkData } from "../lib/benchmark.mjs";
+import { INSTRUCTIONS, listPrompts, getPrompt } from "../lib/prompts.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE);
@@ -200,7 +203,7 @@ function call(name, args = {}) {
 function handle(req) {
   const { method, id, params } = req;
   if (method === "initialize") {
-    return { protocolVersion: PROTOCOL, capabilities: { tools: {}, resources: {} },
+    return { protocolVersion: PROTOCOL, capabilities: { tools: {}, resources: {}, prompts: {} }, instructions: INSTRUCTIONS,
       serverInfo: { name: "koka-gtm", version: "2.0.0" } };
   }
   if (method === "tools/list") return { tools: TOOLS };
@@ -208,6 +211,12 @@ function handle(req) {
     const out = call(params?.name, params?.arguments || {});
     return { content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
       isError: Boolean(out.error) };
+  }
+  if (method === "prompts/list") return { prompts: listPrompts() };
+  if (method === "prompts/get") {
+    const pr = getPrompt(params?.name);
+    if (!pr) throw Object.assign(new Error(`unknown prompt: ${params?.name}`), { code: -32602 });
+    return pr;
   }
   if (method === "resources/list") {
     return { resources: skills().map((s) => ({

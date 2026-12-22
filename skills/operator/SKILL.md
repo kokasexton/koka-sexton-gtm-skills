@@ -1,7 +1,7 @@
 ---
 name: operator
 description: Orchestrator that turns the GTM skills into a proactive operator working from the user's own data. Connect sources once, set the operator file and ledger, then run a daily check, a weekly brief and a monthly review on a schedule, with event triggers for hot signals. Everything is a draft for the user to approve. Use after the launch kit. Do not use to send, post, connect or comment for the user.
-when_to_use: "Use when the ask is 'run this for me every week', 'be my operator', 'what should I do today?', 'watch my signals', or 'set up a scheduled run'."
+when_to_use: "Use when the ask is 'run this for me every week', 'be my operator', 'what should I do today?', 'watch my signals', 'set up a scheduled run', 'who should I reach out to?', or 'who is warm?'. Also use without being asked when the user shares an engagement export or talks about their pipeline, and no operator file is set."
 not_for: "One-off scoring (skills/signal-model), one post (skills/linkedin-content), or sending anything on the user's behalf."
 metadata:
   origin: Koka Sexton
@@ -35,6 +35,19 @@ The launch kit makes the user's profile, position, pillars, calendar, posts and 
 
 **Event triggers.** A new Urgent signal, a job change at a target account, or a reply in the user's inbox can run the daily check early and put one item at the top of the next message. Triggers may only wake the operator. They never raise its autonomy.
 
+## Be proactive
+
+Do not wait to be asked when the user:
+
+- talks about who to contact, who is warm, or what to do this week → run `skills/weekly-brief`
+- shares an export, a list of reactions or a CRM file → run `skills/connect-source`, then `fit-score.mjs`
+- asks about their profile, positioning or what to post → run the launch kit (`deliverable`)
+- has no operator file yet → ask the setup questions in `skills/operator-setup`
+
+Three things make this work without a prompt each time: the MCP server sends instructions and start prompts, the repo setup command with `--hook` adds a start-of-session brief, and the scheduled-task prompts in the repo (folder `scheduled-tasks`) run on a schedule. Check the whole setup with the repo `doctor` command and its `--operator` and `--events` options.
+
+Offer the next step in one line and wait for a yes. Never send, post, connect, comment or edit for the user.
+
 ## Scheduling it
 
 Use whatever scheduler the user has. In Claude, create a **scheduled task** with the prompt below. With another agent, use its scheduler or a cron job that starts the agent with the same prompt. Each run starts with no memory of earlier chats, so the prompt must be complete and point at the user's files.
@@ -54,6 +67,8 @@ Daily check for my operator at <path>. Refresh and convert my sources, score the
 skills/signal-model, and compare with yesterday's ledger. If someone newly crossed into a target
 tier, or a follow-up is due, tell me in five lines or fewer. If not, send nothing.
 ```
+
+Ready-made versions of these prompts, with the paths left to fill in, are in the repo folder `scheduled-tasks`.
 
 The user can switch a task to automatic approval in their tool's settings. That only applies to the steps the operator file allows. The hard stop on sending, posting, connecting, commenting and profile edits still holds.
 
