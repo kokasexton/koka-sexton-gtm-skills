@@ -246,6 +246,9 @@ export function run() {
   expect(none.act.length === 0 && none.checks.some((c) => /no events were read/.test(c)), "weekly-brief with no events says so, not an empty success");
   const endCal = buildBrief({ operator: op, events: [], ledger: [], pillars: JSON.parse(read("skills/content-calendar/examples/pillars.json")), asOf: "2027-03-01" });
   expect(/calendar ended/.test(endCal.calendar_note || ""), "weekly-brief says when the calendar has run out");
+  const wrongCols = loadBrief(wbPath, { eventsPath: join(ROOT, "skills/connect-source/examples/crm-followers.csv"), asOf: "2026-12-07" });
+  expect(wrongCols.counts === null && wrongCols.checks.some((c) => /does not have the columns name, type and date/.test(c)), "weekly-brief flags an events file that was never converted");
+  expect(/No people were scored/.test(briefMarkdown(loadBrief(wbPath, { asOf: "2026-12-07" }))), "weekly-brief opens with a warning when no events were scored");
   let threw3 = false; try { loadBrief(join(ROOT, "skills/operator-setup/examples/ledger.jsonl"), { asOf: "2026-12-07" }); } catch { threw3 = true; }
   expect(threw3, "weekly-brief refuses a file that is not an operator file");
 

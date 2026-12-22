@@ -211,7 +211,8 @@ function cli(argv) {
   const val = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
   const file = args.find((a, i) => !a.startsWith("--") && !["--mapping", "--source"].includes(args[i - 1]));
   if (!file) { console.error("usage: normalize-events.mjs raw.csv (--suggest | --mapping sources.json --source NAME [--check] [--json])"); process.exit(2); }
-  const text = readFileSync(file, "utf8");
+  let text;
+  try { text = readFileSync(file, "utf8"); } catch (e) { console.error(`cannot read ${file}: ${e.code === "ENOENT" ? "file not found" : e.message}`); process.exit(2); }
   const rows = parseCsv(text);
   if (!rows.length) { console.error("no rows found"); process.exit(2); }
   if (flag("--suggest")) {
@@ -222,7 +223,8 @@ function cli(argv) {
   }
   const mapPath = val("--mapping"), name = val("--source");
   if (!mapPath || !name) { console.error("need --mapping sources.json and --source NAME (or --suggest)"); process.exit(2); }
-  const map = JSON.parse(readFileSync(mapPath, "utf8"));
+  let map;
+  try { map = JSON.parse(readFileSync(mapPath, "utf8")); } catch (e) { console.error(`cannot read the mapping ${mapPath}: ${e.code === "ENOENT" ? "file not found" : "not valid JSON (" + e.message + ")"}`); process.exit(2); }
   const spec = map.sources?.[name];
   if (!spec) { console.error(`source "${name}" is not in ${mapPath}. Known: ${Object.keys(map.sources || {}).join(", ") || "none"}`); process.exit(2); }
   const { events, report } = normalizeEvents(rows, spec);

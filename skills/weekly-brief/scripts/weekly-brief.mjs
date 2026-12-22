@@ -98,6 +98,7 @@ export function toMarkdown(b) {
   const o = [];
   o.push(`# Weekly brief: ${b.owner} · week of ${b.as_of}`);
   o.push(`Autonomy: send, post, connect, comment and profile edits stay at draft. **Nothing in this brief was sent, posted, connected, commented or edited.**`, "");
+  if (b.counts === null) o.push("> **No people were scored. Do not read section 1 as a quiet week. See the data check at the end.**", "");
   o.push(`## 1. Act on these (${b.act.length})`);
   if (b.act.length) {
     o.push("| Person | Company | Tier | Score | Last signal | Move |", "|---|---|---|---|---|---|");
@@ -140,7 +141,12 @@ export function loadBrief(operatorPath, { eventsPath, asOf } = {}) {
   const missing = [];
   const rel = (p) => (p ? resolve(base, p) : null);
   const evText = readText(eventsPath, "events file", missing);
-  const events = evText ? parseCsv(evText) : [];
+  if (!eventsPath) missing.push("no events file was given (use --events events.csv)");
+  let events = evText ? parseCsv(evText) : [];
+  if (events.length && !["name", "type", "date"].every((k) => k in events[0])) {
+    missing.push("events file does not have the columns name, type and date: run connect-source to convert your export first");
+    events = [];
+  }
   const ledText = readText(rel(operator.ledger_file), "ledger", missing);
   const { entries: ledger, bad } = parseLedger(ledText || "");
   if (bad.length) missing.push(`${bad.length} ledger line(s) were skipped as unreadable`);
