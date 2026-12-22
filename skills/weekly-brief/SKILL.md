@@ -1,7 +1,7 @@
 ---
 name: weekly-brief
 description: Produce the one-page brief that tells a user what to do this week, from their own files: who to act on (scored, gated on fit and a second signal, and checked against the repeat guard), who is held back and why, follow-ups due, this week's posts and their status, what is waiting on the user, and a data check that says what is stale or missing. Draft-only. Use on a schedule or on request. Do not use to send anything.
-when_to_use: "Use when the ask is 'what should I do this week?', 'run my weekly brief', 'who do I follow up with?', or when a scheduled task fires."
+when_to_use: "Use when the ask is 'what should I do this week?', 'run my weekly brief', 'who do I follow up with?', 'who should I reach out to?', 'what is due?', or when a scheduled task fires or a session-start brief shows people to act on."
 not_for: "Scoring alone (skills/signal-model), writing the posts (skills/month-of-posts), or one person's research (skills/linkedin-signal-stack)."
 metadata:
   origin: Koka Sexton
@@ -47,6 +47,14 @@ node skills/weekly-brief/scripts/weekly-brief.mjs operator.json --events events.
 1. Read the brief to the user in the order above. Lead with section 1 and section 3.
 2. Draft the messages for section 1 with `skills/dm-scripts`, `skills/first-touch` or `skills/linkedin-comment-warmer`. Log each draft with `skills/operator-setup` as `drafted`.
 3. Never send, post, connect or comment. The user does, then tells you. Then log it as `sent` with a follow-up `due` date.
+
+## Start of session
+
+```
+node skills/weekly-brief/scripts/session-brief.mjs --operator operator.json --events events.csv
+```
+
+It prints two to five lines: how many people to act on, follow-ups due, posts not ready, and any data problem. It prints nothing when no operator file is set, and it always exits 0, so it can never break a session. Use it as a Claude Code SessionStart hook. The repo setup command with `--hook operator.json` prints the hook to paste. When the agent sees the lines, it offers to run the full brief. It does not send, post, connect, comment or edit anything.
 
 ## Worked example
 

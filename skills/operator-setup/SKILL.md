@@ -1,7 +1,7 @@
 ---
 name: operator-setup
 description: Create the operator file and the ledger that let the GTM skills run on their own. The operator file holds who you are, your position, ICP, pillars, sources, cadence, thresholds and what the operator may do unprompted. The ledger remembers what was drafted, approved, sent and is due. A validator keeps sending, posting, connecting, commenting and profile edits at draft. Use once per user, after the launch kit. Do not use to automate messaging.
-when_to_use: "Use when the ask is 'set this up to run weekly', 'remember what I've done', 'what's due?', or before the first scheduled run."
+when_to_use: "Use when the ask is 'set this up to run weekly', 'set up my operator', 'remember what I've done', 'what's due?', or before the first scheduled run. Also use when a brief or doctor check reports no operator file."
 not_for: "Defining the ICP or position (skills/positioning-statement, skills/define-icp), or running the week (skills/weekly-brief)."
 metadata:
   origin: Koka Sexton
@@ -35,6 +35,38 @@ An operator needs two things: a statement of who it works for and the limits it 
 | `autonomy` | the user | A default level and per-action overrides |
 
 Fill it from the kit files. Ask the user only for what the kit does not hold.
+
+## Ask the questions
+
+If the kit files do not exist yet, ask these. The questions live in `skills/operator-setup/questions.json`, so the script, the MCP tool `init_operator` and this skill all ask the same ones.
+
+**If you have a question tool** (in Claude: AskUserQuestion), use it. Ask the choice questions as clickable options. Ask the text questions as open text.
+
+| id | Question | Type | Options (default first) |
+|---|---|---|---|
+| `owner` | Your name? | text | |
+| `position` | In one sentence, what do you help whom do? | text | |
+| `icp_titles` | Titles of the people you want to reach (comma separated) | text | |
+| `disqualifiers` | Words in a headline that mean "not a fit" (comma separated) | text | |
+| `per_week` | Posts per week? | choice | 3, 2, 4, 5 |
+| `brief_day` | Day for the weekly brief? | choice | Monday, Tuesday, Wednesday, Friday |
+| `autonomy` | How far may the operator go? | choice | draft, observe, queue |
+
+**If you have no question tool**, print the same questions as a numbered list, show the default in brackets, and wait for the user's answer. Do not guess an answer.
+
+Sending, posting, connecting, commenting and profile edits stay at `draft` whatever the answer.
+
+## Create the files
+
+```
+node skills/operator-setup/scripts/init-operator.mjs --out ~/my-operator
+node skills/operator-setup/scripts/init-operator.mjs --out ~/my-operator --answers answers.json
+node skills/operator-setup/scripts/init-operator.mjs --questions
+```
+
+With no `--answers`, it asks the questions in the terminal as numbered menus. With `--answers`, it reads a JSON file keyed by question id and asks nothing. `--questions` prints the questions as JSON.
+
+It writes `operator.json`, an empty `ledger.jsonl` and a `pillars.json` stub into `--out`, and validates the result. It refuses to overwrite a file that is there. It refuses to write inside this repo, so your private data stays out of git. Over MCP, the tool `init_operator` returns the same files as text and writes nothing.
 
 ## Autonomy levels
 

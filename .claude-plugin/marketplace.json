@@ -12,7 +12,7 @@
     {
       "name": "koka-gtm",
       "source": "./",
-      "description": "95 GTM skills (15 orchestrators + the koka front door) with 16 runnable tools: strategy, LinkedIn content and ads, signals, list building, cold email, personalization, SDR tools, AI search. Grounded in the LinkedIn Algorithm Report (2,279 posts / 246 creators).",
+      "description": "95 GTM skills (15 orchestrators + the koka front door) with 19 runnable tools: strategy, LinkedIn content and ads, signals, list building, cold email, personalization, SDR tools, AI search. Grounded in the LinkedIn Algorithm Report (2,279 posts / 246 creators).",
       "version": "2.0.0",
       "author": {
         "name": "Koka Sexton",

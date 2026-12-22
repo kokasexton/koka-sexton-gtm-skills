@@ -19,7 +19,13 @@ import { normalizeEvents, parseDate, guessDateFormat, headersOf, suggestMapping,
 import { validateOperator, levelFor } from "../skills/operator-setup/scripts/operator-config.mjs";
 import { parseLedger, due as ledgerDue, seen as ledgerSeen, current as ledgerCurrent, addEntry } from "../skills/operator-setup/scripts/ledger.mjs";
 import { buildBrief, loadBrief, toMarkdown as briefMarkdown } from "../skills/weekly-brief/scripts/weekly-brief.mjs";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { fitFor, applyFit } from "../skills/connect-source/scripts/fit-score.mjs";
+import { buildOperator, files as operatorFiles } from "../skills/operator-setup/scripts/init-operator.mjs";
+import { sessionLines } from "../skills/weekly-brief/scripts/session-brief.mjs";
+import { operatorChecks } from "../scripts/doctor.mjs";
+import { hookSnippet } from "../lib/onboarding.mjs";
+import { INSTRUCTIONS, listPrompts, getPrompt } from "../lib/prompts.mjs";
 import { tmpdir } from "node:os";
 import { ratesFromCounts, plan } from "../skills/outbound-metrics/scripts/pipeline-math.mjs";
 
@@ -248,6 +254,65 @@ export function run() {
   expect(/calendar ended/.test(endCal.calendar_note || ""), "weekly-brief says when the calendar has run out");
   let threw3 = false; try { loadBrief(join(ROOT, "skills/operator-setup/examples/ledger.jsonl"), { asOf: "2026-12-07" }); } catch { threw3 = true; }
   expect(threw3, "weekly-brief refuses a file that is not an operator file");
+
+  /* ------------------------------------------- weekly-brief: regressions */
+  const noCo = buildBrief({ operator: { version: 1, owner: "T", icp: { titles: ["x"] } }, events: [
+    { name: "Solo Person", company: "", type: "comment", owner: "company", date: "2026-12-05", title: "", fit: "5", second_signal: "", profile_url: "" },
+  ], ledger: [], asOf: "2026-12-07" });
+  expect(!/, :/.test(briefMarkdown(noCo)) && /Solo Person: /.test(briefMarkdown(noCo)), "weekly-brief: a person with no company has no stray comma");
+  const warmOne = buildBrief({ operator: { version: 1, owner: "T", icp: { titles: ["x"] } }, events: [
+    { name: "Wanda Warm", company: "Acme", type: "like", owner: "company", date: "2026-12-06", title: "", fit: "80", second_signal: "", profile_url: "" },
+  ], ledger: [], asOf: "2026-12-07" });
+  expect(warmOne.act.length === 0 && warmOne.capped.some((p) => p.name === "Wanda Warm"), "weekly-brief: a person warming on one like is listed, not lost");
+  expect(/Scored \d+ people/.test(briefMarkdown(wb)), "weekly-brief prints a tally of who was scored");
+  const wrongCols = buildBrief({ operator: { version: 1, owner: "T" }, events: [{ "full name": "A", when: "x" }], ledger: [], asOf: "2026-12-07" });
+  expect(wrongCols.counts === null && wrongCols.checks.some((c) => /columns name, type and date/.test(c)) && /No people were scored/.test(briefMarkdown(wrongCols)), "weekly-brief: wrong columns give a data banner, not a quiet week");
+  expect(/No people were scored/.test(briefMarkdown(none)), "weekly-brief: no events give a data banner, not a quiet week");
+
+  /* ------------------------------------------------------------ fit-score */
+  const icp = { titles: ["VP Sales", "Head of Revenue"], disqualifiers: ["student", "recruiter"] };
+  eq(["VP Sales at Acme", "Revenue lead", "Chef", "Student at MIT", "", "prs_abc", "VP Sales, recruiter"].map((t) => fitFor(t, icp).fit), [70, 40, 10, 0, null, null, 0], "fit-score rules");
+  const fitIn = [
+    { name: "A", title: "VP Sales", fit: "" }, { name: "B", title: "VP Sales", fit: "12" }, { name: "C", title: "", fit: "" },
+  ];
+  const fitOut = applyFit(fitIn, icp);
+  eq(fitOut.events.map((e) => e.fit), ["70", "12", ""], "fit-score fills blanks, keeps a value that is there, leaves no-headline blank");
+  expect(fitIn[1].fit === "12", "fit-score does not change its input");
+
+  /* -------------------------------------------------------- init-operator */
+  const ans = { owner: "T Owner", position: "I help A do B.", icp_titles: "VP Sales, CRO", disqualifiers: "student", per_week: "3", brief_day: "Monday", autonomy: "draft" };
+  const built = buildOperator(ans, { tz: "America/Los_Angeles" });
+  expect(validateOperator(built, {}).ok, "init-operator builds a valid operator file");
+  eq([built.owner, built.icp.titles, built.cadence.per_week, built.cadence.brief_day, built.autonomy.default], ["T Owner", ["VP Sales", "CRO"], 3, "Monday", "draft"], "init-operator maps the answers");
+  eq(Object.keys(operatorFiles(ans, { tz: "America/Los_Angeles" })).sort(), ["ledger.jsonl", "operator.json", "pillars.json"], "init-operator returns three files");
+  let badAns = false; try { operatorFiles({ ...ans, autonomy: "act" }, {}); } catch { badAns = true; }
+  expect(badAns, "init-operator refuses a choice that is not on the list");
+
+  /* ----------------------------------------------- session-brief + doctor */
+  const sl = sessionLines(wb);
+  expect(sl.length >= 3 && /Dana Okafor \(URGENT\)/.test(sl.join("\n")) && /Do not send|do not send/.test(sl[sl.length - 1]), "session-brief names who to act on and says draft only");
+  expect(/no people were scored/.test(sessionLines(none)[0]), "session-brief says when nothing was scored");
+  const dtmp = mkdtempSync(join(tmpdir(), "koka-doc-"));
+  try {
+    const okChecks = operatorChecks({ operatorPath: wbPath, eventsPath: join(ROOT, "skills/weekly-brief/examples/events.csv"), asOf: "2026-12-07" });
+    expect(okChecks.every((c) => c.status === "pass"), "doctor --operator passes the shipped example");
+    writeFileSync(join(dtmp, "e.csv"), "full name,when\nA,B\n");
+    const badEv = operatorChecks({ operatorPath: wbPath, eventsPath: join(dtmp, "e.csv"), asOf: "2026-12-07" });
+    expect(badEv.some((c) => c.id === "events" && c.status === "fail" && /normalize-events/.test(c.fix)), "doctor --operator fails wrong columns and says the fix");
+    const staleChecks = operatorChecks({ operatorPath: wbPath, eventsPath: join(ROOT, "skills/weekly-brief/examples/events.csv"), asOf: "2027-03-01" });
+    expect(staleChecks.some((c) => c.id === "events-fresh" && c.status === "warn"), "doctor --operator warns on stale events");
+    expect(operatorChecks({ operatorPath: join(dtmp, "none.json") })[0].status === "fail", "doctor --operator fails a missing operator file");
+    writeFileSync(join(dtmp, "bad.json"), "{bad");
+    expect(operatorChecks({ operatorPath: join(dtmp, "bad.json") })[0].status === "fail", "doctor --operator fails invalid JSON without a stack trace");
+  } finally { rmSync(dtmp, { recursive: true, force: true }); }
+  const hook = JSON.parse(hookSnippet({ operator: "/x/operator.json", events: "/x/e.csv" }));
+  expect(/session-brief\.mjs/.test(hook.hooks.SessionStart[0].hooks[0].command) && /--events/.test(hook.hooks.SessionStart[0].hooks[0].command), "hook snippet runs session-brief with the paths");
+
+  /* -------------------------------------------------------- mcp prompts */
+  expect(listPrompts().length === 5 && listPrompts().every((p) => getPrompt(p.name).messages[0].content.text.length > 40), "every start prompt has text");
+  expect(getPrompt("nope") === null, "an unknown prompt returns null");
+  expect(getPrompt("set_up_my_operator").messages[0].content.text.includes("init_operator") && /Never send, post, connect, comment or edit/.test(INSTRUCTIONS), "prompts point at the tools and the instructions keep the draft-only rule");
+  for (const pr of listPrompts()) expect(/do not send|Draft only|draft/i.test(getPrompt(pr.name).messages[0].content.text), `prompt ${pr.name} keeps the draft-only rule`);
 
   /* -------------------------------------------------------- pipeline-math */
   const rt = ratesFromCounts(JSON.parse(read(`${OM}/examples/counts.json`)));

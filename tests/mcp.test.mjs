@@ -31,6 +31,9 @@ const wait = (id) => new Promise((res) => {
 
 send({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} });
 send({ jsonrpc: "2.0", id: 2, method: "tools/list" });
+send({ jsonrpc: "2.0", id: 60, method: "prompts/list" });
+send({ jsonrpc: "2.0", id: 61, method: "prompts/get", params: { name: "run_my_weekly_brief" } });
+send({ jsonrpc: "2.0", id: 62, method: "prompts/get", params: { name: "nope" } });
 send({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "list_skills", arguments: {} } });
 send({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "search_skills", arguments: { query: "cold email" } } });
 send({ jsonrpc: "2.0", id: 5, method: "resources/list" });
@@ -51,7 +54,8 @@ const t = (name, cond) => { console.log((cond ? "PASS " : "FAIL ") + name); if (
 const init = await wait(1);
 t("initialize -> koka-gtm", init?.result?.serverInfo?.name === "koka-gtm");
 const tl = await wait(2);
-t("tools/list has 25 tools", tl?.result?.tools?.length === 25);
+t("tools/list has 28 tools", tl?.result?.tools?.length === 28);
+t("initialize sends instructions and a prompts capability", typeof init?.result?.instructions === "string" && /Never send, post, connect, comment or edit/.test(init.result.instructions) && init.result.capabilities.prompts && ["fit_score", "validate_operator", "init_operator"].every((n) => tl.result.tools.some((x) => x.name === n)));
 const ls = await wait(3);
 const listOut = JSON.parse(ls.result.content[0].text);
 t("list_skills returns skills", listOut.skills?.length >= 8);
@@ -99,6 +103,13 @@ const calls = [
   [46, "weekly_brief", { operator: { version: 1, owner: "x", autonomy: { default: "draft", overrides: { send_message: "act" } } }, events_csv: ex("weekly-brief/examples/events.csv") }],
   [47, "deliverable", { query: "calendar" }],
   [48, "deliverable", {}],
+  [50, "init_operator", {}],
+  [51, "init_operator", { answers: { owner: "Test Owner", position: "I help X do Y.", icp_titles: "VP Sales, Head of Revenue", disqualifiers: "student", per_week: "3", brief_day: "Monday", autonomy: "draft" } }],
+  [52, "init_operator", { answers: { owner: "T", autonomy: "act" } }],
+  [53, "validate_operator", { operator: { version: 1, owner: "x", autonomy: { default: "draft", overrides: { post: "act" } } } }],
+  [54, "validate_operator", { operator: JSON.parse(ex("operator-setup/examples/operator.json")) }],
+  [55, "fit_score", { events_csv: "name,company,type,date,title,fit\nA,X,like,2026-12-01,VP Sales at X,\nB,Y,like,2026-12-01,Student at Z,\nC,Z,like,2026-12-01,,\nD,W,like,2026-12-01,Head of Revenue,55", icp: { titles: ["VP Sales", "Head of Revenue"], disqualifiers: ["student"] } }],
+  [56, "fit_score", { events_csv: "full name,when\nA,B", icp: { titles: ["VP Sales"] } }],
 ];
 for (const [id, name, args] of calls) send({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } });
 const out = async (id) => { const r = await wait(id); return { err: r.result.isError, v: JSON.parse(r.result.content[0].text) }; };
@@ -125,6 +136,18 @@ const wb = await out(45); t("weekly_brief acts on Dana, holds five, finds one fo
 const wbBad = await out(46); t("weekly_brief refuses an operator file that raises a hard-stop action", wbBad.err === true && /send_message/.test(wbBad.v.error));
 const dv = await out(47); t("deliverable returns the calendar card with section text", !dv.err && dv.v.card.skill === "content-calendar" && dv.v.card.details.length >= 3 && dv.v.card.details.every((d) => d.line && d.text));
 const dl = await out(48); t("deliverable with no query lists all eight", !dl.err && dl.v.list.length === 8);
+
+const pl = await wait(60), pg = await wait(61), pb = await wait(62);
+t("prompts/list offers the five starts", pl.result.prompts.length === 5 && pl.result.prompts.every((p) => p.name && p.description));
+t("prompts/get returns a draft-only message", pg.result.messages[0].content.text.includes("weekly_brief") && /Do not send, post, connect, comment or edit/.test(pg.result.messages[0].content.text));
+t("prompts/get on an unknown name is an error", pb.error && /unknown prompt/.test(pb.error.message));
+const io0 = await out(50); t("init_operator with no answers returns the questions", !io0.err && io0.v.questions.length === 7 && /stay at draft/.test(io0.v.fixed_rule));
+const io1 = await out(51); t("init_operator with answers returns three files and saves nothing", !io1.err && Object.keys(io1.v.files).sort().join() === "ledger.jsonl,operator.json,pillars.json" && JSON.parse(io1.v.files["operator.json"]).owner === "Test Owner");
+const io2 = await out(52); t("init_operator refuses an invalid answer", io2.err === true);
+const vo1 = await out(53); t("validate_operator rejects a hard-stop action above draft", !vo1.err && vo1.v.ok === false && vo1.v.errors.some((e) => /post/.test(e)));
+const vo2 = await out(54); t("validate_operator passes the example", !vo2.err && vo2.v.ok === true);
+const fs1 = await out(55); t("fit_score fills 70, 0, blank and keeps 55", !fs1.err && fs1.v.events.map((e) => e.fit).join("|") === "70|0||55");
+const fs2 = await out(56); t("fit_score refuses events without the needed columns", fs2.err === true && /normalize_events/.test(fs2.v.error));
 
 const lpk = await out(30); t("list_packs lists sdr, founder, investor", !lpk.err && ["sdr", "founder", "investor"].every((k) => lpk.v.packs.some((p) => p.name === k)));
 const gpk = await out(31);

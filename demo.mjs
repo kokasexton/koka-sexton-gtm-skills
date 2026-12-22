@@ -83,16 +83,32 @@ for (const p of posts) {
   line();
 }
 
-// 4. The runnable tools that ship inside the skills
-line("4) Runnable tools inside the skills (node <skill>/scripts/<tool>.mjs --help):");
+// 4. The operator loop on sample data: who to act on this week, and why the rest are held back
+line("4) The operator loop, on a made-up seller (Alex Rivera), sample data only:");
+const sx = (f) => readFileSync(join(ROOT, "skills", f), "utf8");
+const wb = await call("weekly_brief", {
+  operator: JSON.parse(sx("operator-setup/examples/operator.json")),
+  events_csv: sx("weekly-brief/examples/events.csv"),
+  ledger: sx("operator-setup/examples/ledger.jsonl"),
+  as_of: "2026-12-07",
+});
+line(`   Act on:   ${wb.act.map((p) => `${p.name} (${p.tier})`).join(", ") || "no one"}`);
+line(`   Held:     ${wb.held.length} by fit or the repeat guard, ${wb.capped.length} warming with no second signal yet`);
+line(`   Due:      ${wb.due.map((d) => d.person).join(", ") || "nothing"}`);
+line("   Nothing is sent, posted, connected, commented or edited. You do those steps.");
+line("   Next: say \"Set up my operator\" in your agent, or read docs/start-here.md");
+line();
+
+// 5. The runnable tools that ship inside the skills
+line("5) Runnable tools inside the skills (node <skill>/scripts/<tool>.mjs --help):");
 for (const [skill, tool] of [["content-evaluation", "lint-post"], ["cold-email", "lint-email"], ["warm-list", "warm-list"], ["multi-signal", "signal-score"], ["list-building", "list-clean"], ["outbound-metrics", "pipeline-math"], ["citation-check", "citation-check"], ["prompt-panel", "panel-score"]])
   line(`   • ${(tool + ".mjs").padEnd(20)} skills/${skill}/scripts/`);
 line();
 
-// 5. Persona
+// 6. Persona
 const persona = (await call("get_persona")).persona || "";
 const principle = (persona.match(/signal over vanity[^\n]*/i) || [""])[0];
-line(`5) Persona loaded (KOKA.md): ${principle || "signal over vanity"}`);
+line(`6) Persona loaded (KOKA.md): ${principle || "signal over vanity"}`);
 rule();
 line("  That's the system: install → route → compute. kokasexton.com\n");
 
