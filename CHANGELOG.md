@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-22 — The subject-lines skill gets a quality check and before/after examples
+
+`subject-lines` had no check and no example. It now has a five-question quality check (about them, 2–5 words, plain, body delivers it, fair test) and a worked example: four subjects the cold-email linter flags (urgency, fake thread, all caps, spam words) against the four human patterns from the skill's table, which lint clean, plus a fictional one-variable test plan. The skill now also says plainly that the linter does not catch a first-name-only subject. `tests/subject-lines-examples.test.mjs` runs the real linter on every line. No statistics added. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).
+
 ## 2026-12-21 — The follow-up skill gets a quality check and a before/after touch 2
 
 `follow-up` had no check and no example. It now has a five-question quality check (adds something new, stands alone, shorter than the last touch, guilt-free, nobody has replied) and a fictional touch 2 written two ways: a "just following up" bump with a fake-thread subject, slop and "I haven't heard back" that the cold-email linter rejects with four fails, versus one new observation tied to what the prospect said, ending on one question, which lints clean. `tests/follow-up-examples.test.mjs` runs the real linter on both. No statistics added; word limits stay labelled as Koka's defaults. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).

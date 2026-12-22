@@ -49,3 +49,4 @@
 {"date": "2026-12-19", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "skills/linkedin-safety", "summary": "Added five-question quality check and before/after ramp plan; new test linkedin-safety-examples"}
 {"date": "2026-12-20", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "skills/linkedin-signal-stack", "summary": "Added five-question quality check and before/after signal stack; new test linkedin-signal-stack-examples"}
 {"date": "2026-12-21", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "skills/follow-up", "summary": "Added five-question quality check and before/after touch-2 example pinned to the real lint-email; new test follow-up-examples"}
+{"date": "2026-12-22", "models_used": ["openrouter/anthropic/claude-sonnet-5.5"], "target": "skills/subject-lines", "summary": "Added five-question quality check and before/after subjects pinned to the real lint-email; new test subject-lines-examples"}

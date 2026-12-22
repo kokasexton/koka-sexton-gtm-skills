@@ -37,7 +37,7 @@ Default: **2–5 words**, about them, with no punctuation tricks.
 - Their first name as the whole subject. It's the mail-merge tell.
 - Promising something the body doesn't deliver.
 
-The linter in `skills/cold-email` flags the worst of these.
+The linter in `skills/cold-email` flags the worst of these (spam words, fake threads, ALL CAPS, over 7 words). It does not catch a first-name-only subject; check that by eye.
 
 ## Testing that tells you something
 
@@ -46,6 +46,22 @@ The linter in `skills/cold-email` flags the worst of these.
 3. **Enough volume** to see a real difference: hundreds of sends per variant, not twenty.
 4. **Same list, same body, same week.** Otherwise you're testing the list.
 5. Log the result in `skills/outbound-metrics` and keep the winner as the new control.
+
+## Quality check
+
+Before a subject goes into a send, answer these five. One "no" means rewrite it.
+
+1. **Is it about them?** Their post, trigger or context, not your product.
+2. **Is it 2–5 words?** Longer reads like marketing.
+3. **Is it plain?** No ALL CAPS, "!!!", emoji, urgency, spam-trigger words, or fake "Re:".
+4. **Does the body deliver it?** The subject promises nothing the email skips.
+5. **Is the test fair?** One variable, same list, same body, same week, judged on replies.
+
+Then lint it: put `Subject: …` on the first line of the email and run `node skills/cold-email/scripts/lint-email.mjs email.txt`.
+
+## Worked example
+
+`examples/before.txt` holds four subjects the linter rejects or warns on (urgency, fake thread, all caps, spam words). `examples/after.txt` holds the four human patterns from the table above, which lint clean. `examples/test-plan.md` shows a fictional one-variable test. Word limits are Koka's defaults, not benchmark data.
 
 ## Routing
 
