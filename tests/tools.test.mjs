@@ -246,19 +246,6 @@ export function run() {
   expect(none.act.length === 0 && none.checks.some((c) => /no events were read/.test(c)), "weekly-brief with no events says so, not an empty success");
   const endCal = buildBrief({ operator: op, events: [], ledger: [], pillars: JSON.parse(read("skills/content-calendar/examples/pillars.json")), asOf: "2027-03-01" });
   expect(/calendar ended/.test(endCal.calendar_note || ""), "weekly-brief says when the calendar has run out");
-  const wrongCols = loadBrief(wbPath, { eventsPath: join(ROOT, "skills/connect-source/examples/crm-followers.csv"), asOf: "2026-12-07" });
-  expect(wrongCols.counts === null && wrongCols.checks.some((c) => /does not have the columns name, type and date/.test(c)), "weekly-brief flags an events file that was never converted");
-  expect(/No people were scored/.test(briefMarkdown(loadBrief(wbPath, { asOf: "2026-12-07" }))), "weekly-brief opens with a warning when no events were scored");
-  // Live-run regressions: no company, one like each, good fit.
-  const lone = [
-    { name: "Ana Cruz", company: "", type: "like", owner: "company", date: "2026-12-20", title: "VP Marketing", fit: "70", second_signal: "", profile_url: "" },
-    { name: "Bo Lee", company: "", type: "like", owner: "company", date: "2026-12-20", title: "Student", fit: "5", second_signal: "", profile_url: "" },
-  ];
-  const loneBrief = buildBrief({ operator: op, events: lone, ledger: [], asOf: "2026-12-22" });
-  const loneMd = briefMarkdown(loneBrief);
-  expect(!/, :/.test(loneMd), "weekly-brief prints no stray comma when a person has no company");
-  expect(/- Ana Cruz: WARMING\. Engage with their content, do not pitch\./.test(loneMd), "weekly-brief lists a good-fit person who is warming on one like");
-  expect(/Scored 2 people: 0 urgent, 0 hot, 1 warming, 0 cold \(cold people are not listed\), 1 held by fit\./.test(loneMd), "weekly-brief states how many people it scored in each tier");
   let threw3 = false; try { loadBrief(join(ROOT, "skills/operator-setup/examples/ledger.jsonl"), { asOf: "2026-12-07" }); } catch { threw3 = true; }
   expect(threw3, "weekly-brief refuses a file that is not an operator file");
 

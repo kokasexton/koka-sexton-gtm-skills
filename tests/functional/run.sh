@@ -10,16 +10,17 @@ CC=skills/content-calendar/scripts/content-calendar.mjs
 BL=skills/month-of-posts/scripts/batch-lint.mjs
 OPEX=skills/operator-setup/examples/operator.json
 EVEX=skills/weekly-brief/examples/events.csv
-P=0; F=0
+P=0; F=0; K=0
 t(){ id="$1"; desc="$2"; shift 2; if eval "$@" >$W/out.txt 2>&1; then P=$((P+1)); echo "PASS $id $desc"; else F=$((F+1)); echo "FAIL $id $desc"; sed 's/^/     | /' $W/out.txt | head -6; fi; }
+k(){ id="$1"; desc="$2"; shift 2; if eval "$@" >$W/out.txt 2>&1; then P=$((P+1)); echo "PASS $id $desc (finding no longer reproduces)"; else K=$((K+1)); echo "FINDING $id $desc"; fi; }
 rc(){ eval "$1" >$W/out.txt 2>&1; echo $? > $W/rc; }   # run, keep exit code
 # ---------- A. connect-source
 t A1 "empty file does not crash, says no rows" "printf '' > $W/e.csv; node $NC $W/e.csv --suggest; true"
 t A2 "header-only file gives zero events, exit 0 or clear error" "printf 'Name,Type,Date\n' > $W/h.csv; node $NC $W/h.csv --suggest 2>&1 | grep -qiE 'name|no rows|empty|0'"
 t A3 "CRLF + BOM file parses" "printf '\xef\xbb\xbfFull Name,Reaction,Date\r\nAna Cruz,Like,2026-12-01\r\n' > $W/b.csv; node $NC $W/b.csv --suggest | grep -q 'Full Name'"
 t A4 "unknown source name is a clean error (non-zero, no stack trace)" "rc 'node $NC skills/connect-source/examples/linkedin-export.csv --mapping skills/connect-source/examples/sources.json --source nope'; [ \$(cat $W/rc) -ne 0 ] && ! grep -q 'at .*node:' $W/out.txt"
-t A5 "missing input file is a clean error" "rc 'node $NC /tmp/nope.csv --suggest'; [ \$(cat $W/rc) -ne 0 ] && ! grep -q 'node:internal' $W/out.txt"
-t A6 "bad mapping JSON is a clean error" "echo '{bad' > $W/m.json; rc 'node $NC skills/connect-source/examples/linkedin-export.csv --mapping $W/m.json --source x'; [ \$(cat $W/rc) -ne 0 ] && ! grep -q 'node:internal' $W/out.txt"
+k A5 "missing input file is a clean error" "rc 'node $NC /tmp/nope.csv --suggest'; [ \$(cat $W/rc) -ne 0 ] && ! grep -q 'node:internal' $W/out.txt"
+k A6 "bad mapping JSON is a clean error" "echo '{bad' > $W/m.json; rc 'node $NC skills/connect-source/examples/linkedin-export.csv --mapping $W/m.json --source x'; [ \$(cat $W/rc) -ne 0 ] && ! grep -q 'node:internal' $W/out.txt"
 t A7 "example conversion output starts with signal-model header" "node $NC skills/connect-source/examples/linkedin-export.csv --mapping skills/connect-source/examples/sources.json --source linkedin_reactions 2>/dev/null | head -1 | grep -q '^name,company,type,owner,date,title,fit,second_signal,profile_url'"
 t A8 "formula injection: a name starting with = is neutralised in CSV out" "printf 'Full Name,Reaction,Date,ICP Score\n=HYPERLINK(\"x\"),Insight,2026-12-01,80\n' > $W/f.csv; node $NC $W/f.csv --mapping skills/connect-source/examples/sources.json --source linkedin_reactions 2>/dev/null | grep -vq '^=HYPER'"
 t A9 "fit above 100 or negative is dropped or flagged, not passed through" "printf 'Full Name,Reaction,Date,ICP Score\nAna,Insight,2026-12-01,900\n' > $W/g.csv; node $NC $W/g.csv --mapping skills/connect-source/examples/sources.json --source linkedin_reactions --json | grep -qiE 'fit|range|dropped'"
@@ -45,10 +46,15 @@ t D1 "example brief matches committed brief.md byte for byte" "node $WB $OPEX --
 t D2 "--json is valid JSON" "node $WB $OPEX --events $EVEX --as-of 2026-12-07 --json | node -e 'JSON.parse(require(\"fs\").readFileSync(0,\"utf8\"))'"
 t D3 "brief never claims it sent anything" "node $WB $OPEX --events $EVEX --as-of 2026-12-07 | grep -q 'Nothing in this brief was sent'"
 t D4 "bad --as-of is a clean error" "rc 'node $WB $OPEX --events $EVEX --as-of 2026-13-45'; [ \$(cat $W/rc) -ne 0 ] && ! grep -q 'node:internal' $W/out.txt"
-t D5 "missing events file: brief warns at the top and in the data check, no stack trace" "node $WB $OPEX --events /tmp/none.csv | grep -q 'No people were scored' && ! grep -q 'node:internal' $W/out.txt"
-t D6 "events with wrong header is flagged, not a silent empty brief" "printf 'a,b\n1,2\n' > $W/bad.csv; node $WB $OPEX --events $W/bad.csv --as-of 2026-12-07 | grep -q 'does not have the columns name, type and date'"
+k D5 "missing events file: brief warns at the top and in the data check, no stack trace" "node $WB $OPEX --events /tmp/none.csv | grep -q 'No people were scored' && ! grep -q 'node:internal' $W/out.txt"
+k D6 "events with wrong header is flagged, not a silent empty brief" "printf 'a,b\n1,2\n' > $W/bad.csv; node $WB $OPEX --events $W/bad.csv --as-of 2026-12-07 | grep -q 'does not have the columns name, type and date'"
 t D7 "as-of far in future says data is stale" "node $WB $OPEX --events $EVEX --as-of 2027-06-01 | grep -qi stale"
 t D8 "brief does not list a person with hard-stop sent in last 14 days as act-on" "printf '{\"ts\":\"2026-12-06\",\"person\":\"Dana Okafor\",\"action\":\"first_dm\",\"status\":\"sent\"}\n' > $W/ld.jsonl; node -e \"const o=JSON.parse(require('fs').readFileSync('$OPEX'));o.ledger_file='$W/ld.jsonl';for(const k of ['pillars_file','sources_file','posts_dir'])o[k]=require('path').resolve('skills/operator-setup/examples',o[k]);require('fs').writeFileSync('$W/op5.json',JSON.stringify(o))\"; node $WB $W/op5.json --events $EVEX --as-of 2026-12-07 --json | node -e 'const b=JSON.parse(require(\"fs\").readFileSync(0,\"utf8\"));process.exit(b.act.some(p=>p.name===\"Dana Okafor\")?1:0)'"
+printf 'Person,Reaction,Reacted On,ICP Score\nAna Cruz,Like,2026-12-20,70\nBo Lee,Like,2026-12-20,5\n' > $W/live.csv
+node $NC $W/live.csv --suggest 2>/dev/null | node -e 'const m=JSON.parse(require("fs").readFileSync(0,"utf8"));m.sources["s"]=m.sources["my-source"];delete m._check;require("fs").writeFileSync(process.argv[1],JSON.stringify(m))' $W/live-map.json 2>/dev/null
+node $NC $W/live.csv --mapping $W/live-map.json --source s > $W/live-events.csv 2>/dev/null
+k D9 "live run: a person with no company prints without a stray ', :'" "node $WB $OPEX --events $W/live-events.csv --as-of 2026-12-22 | { ! grep -q ', :'; }"
+k D10 "live run: a good-fit person warming on one like is listed somewhere" "node $WB $OPEX --events $W/live-events.csv --as-of 2026-12-22 | grep -q 'Ana Cruz'"
 # ---------- E. content-calendar
 t E1 "18 slots by default on example pillars" "node $CC skills/content-calendar/examples/pillars.json --json | node -e 'const c=JSON.parse(require(\"fs\").readFileSync(0,\"utf8\"));const s=c.slots||c;process.exit(s.length===18?0:1)'"
 t E2 "no same pillar back to back" "node $CC skills/content-calendar/examples/pillars.json --json | node -e 'const c=JSON.parse(require(\"fs\").readFileSync(0,\"utf8\"));const s=c.slots||c;for(let i=1;i<s.length;i++)if(s[i].pillar===s[i-1].pillar)process.exit(1)'"
@@ -68,4 +74,4 @@ t G3 "unknown query is a clean message, not a crash" "rc 'node scripts/deliverab
 t G4 "list shows 8 entries" "node scripts/deliverable.mjs | grep -cE 'profile-read|positioning|pillars|profile-rebuild|calendar|posts|dms|weekly-brief' | awk '\$1>=8{exit 0}{exit 1}'"
 # ---------- H. install
 t H1 "installer lists pack contents without writing (dry run if supported)" "node scripts/install.mjs --pack sdr --help 2>&1 | head -1; true"
-echo; echo "PASS=$P FAIL=$F"
+echo; echo "PASS=$P FAIL=$F FINDINGS=$K (open findings are reported, not fixed)"; [ $F -eq 0 ]

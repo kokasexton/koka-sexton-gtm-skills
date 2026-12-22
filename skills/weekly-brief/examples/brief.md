@@ -1,8 +1,6 @@
 # Weekly brief: Alex Rivera · week of 2026-12-07
 Autonomy: send, post, connect, comment and profile edits stay at draft. **Nothing in this brief was sent, posted, connected, commented or edited.**
 
-Scored 7 people: 1 urgent, 0 hot, 3 warming, 1 cold (cold people are not listed), 2 held by fit.
-
 ## 1. Act on these (1)
 | Person | Company | Tier | Score | Last signal | Move |
 |---|---|---|---|---|---|

@@ -44,11 +44,7 @@ export function buildBrief({ operator, events = [], ledger = [], pillars = null,
     if (s.seen) { held.push({ name: p.name, company: p.company, why: `already touched ${s.age_days} day${s.age_days === 1 ? "" : "s"} ago (repeat guard is ${t.repeat_guard_days})` }); continue; }
     act.push({ name: p.name, company: p.company, tier: p.tier, score: p.score, strongest: p.strongest, last_signal: p.last_signal, age_days: p.age_days, play: p.play, draft_waiting: drafted.has(p.name.toLowerCase()) });
   }
-  // Not ready to pitch but worth warming: capped for want of a second signal, or warming on their own.
-  const capped = (scored?.people ?? []).filter((p) => !p.held && !t.outreach_tiers.includes(p.tier) && p.tier !== "COLD").map((p) => ({
-    ...p,
-    why: p.notes?.some((n) => /second signal/.test(n)) ? `${p.tier}, but no second signal yet. Engage with their content, do not pitch.` : `${p.tier}. Engage with their content, do not pitch.`,
-  }));
+  const capped = (scored?.people ?? []).filter((p) => !p.held && !t.outreach_tiers.includes(p.tier) && p.notes?.some((n) => /second signal/.test(n)));
 
   // 2. Follow-ups due
   const dueNow = due(ledger, asOf);
@@ -93,23 +89,15 @@ export function buildBrief({ operator, events = [], ledger = [], pillars = null,
   return {
     owner: operator.owner, as_of: asOf, week_end: weekEnd,
     counts: scored?.counts ?? null,
-    act, held, capped: capped.map((p) => ({ name: p.name, company: p.company, tier: p.tier, why: p.why })), due: dueNow,
+    act, held, capped: capped.map((p) => ({ name: p.name, company: p.company, tier: p.tier })), due: dueNow,
     posts: weekPosts, calendar_note: calendarNote, waiting, checks, levels,
   };
 }
-
-const who = (p) => (p.company ? `${p.name}, ${p.company}` : p.name);
 
 export function toMarkdown(b) {
   const o = [];
   o.push(`# Weekly brief: ${b.owner} · week of ${b.as_of}`);
   o.push(`Autonomy: send, post, connect, comment and profile edits stay at draft. **Nothing in this brief was sent, posted, connected, commented or edited.**`, "");
-  if (b.counts) {
-    const c = b.counts;
-    const total = c.URGENT + c.HOT + c.WARMING + c.COLD + c.held;
-    o.push(`Scored ${total} ${total === 1 ? "person" : "people"}: ${c.URGENT} urgent, ${c.HOT} hot, ${c.WARMING} warming, ${c.COLD} cold (cold people are not listed), ${c.held} held by fit.`, "");
-  }
-  if (b.counts === null) o.push("> **No people were scored. Do not read section 1 as a quiet week. See the data check at the end.**", "");
   o.push(`## 1. Act on these (${b.act.length})`);
   if (b.act.length) {
     o.push("| Person | Company | Tier | Score | Last signal | Move |", "|---|---|---|---|---|---|");
@@ -118,8 +106,8 @@ export function toMarkdown(b) {
   o.push("");
   if (b.held.length || b.capped.length) {
     o.push(`## 2. Held back (${b.held.length + b.capped.length})`);
-    for (const h of b.held) o.push(`- ${who(h)}: ${h.why}`);
-    for (const c of b.capped) o.push(`- ${who(c)}: ${c.why}`);
+    for (const h of b.held) o.push(`- ${h.name}, ${h.company}: ${h.why}`);
+    for (const c of b.capped) o.push(`- ${c.name}, ${c.company}: ${c.tier}, but no second signal yet. Engage with their content, do not pitch.`);
     o.push("");
   }
   o.push(`## 3. Follow-ups due (${b.due.length})`);
@@ -152,12 +140,7 @@ export function loadBrief(operatorPath, { eventsPath, asOf } = {}) {
   const missing = [];
   const rel = (p) => (p ? resolve(base, p) : null);
   const evText = readText(eventsPath, "events file", missing);
-  if (!eventsPath) missing.push("no events file was given (use --events events.csv)");
-  let events = evText ? parseCsv(evText) : [];
-  if (events.length && !["name", "type", "date"].every((k) => k in events[0])) {
-    missing.push("events file does not have the columns name, type and date: run connect-source to convert your export first");
-    events = [];
-  }
+  const events = evText ? parseCsv(evText) : [];
   const ledText = readText(rel(operator.ledger_file), "ledger", missing);
   const { entries: ledger, bad } = parseLedger(ledText || "");
   if (bad.length) missing.push(`${bad.length} ledger line(s) were skipped as unreadable`);

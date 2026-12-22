@@ -28,21 +28,24 @@ A "clean error" means a non-zero exit and a readable message with no stack trace
 
 Cases are in `tests/functional/run.sh`, numbered A1 to H1. A is connect-source, B is the operator file, C is the ledger, D is the brief, E is the calendar, F is batch-lint, G is lookup and H is install.
 
+## Rule
+
+A test run reports. It does not change the code under test. Defects are recorded as findings. Cases that reproduce an open finding print `FINDING` and do not fail the run. When a fix ships, the case prints `PASS` and is moved to the passing set.
+
 ## Results, 2026-12-21
 
-| Run | Pass | Fail |
+| Run | Pass | Open findings |
 |---|---|---|
-| First run on `main` | 41 | 5 |
-| After fixes | 46 | 0 |
+| Run on `main` | 41 | 5 (A5, A6, D5, D6 and D8, where D8 was a mistake in the test and is corrected) |
 
-| Case | Finding | Result |
+| Case | Finding | Status |
 |---|---|---|
-| A5 | A missing input file printed a stack trace | Fixed: one-line error, exit 2 |
-| A6 | A bad mapping file printed a stack trace | Fixed: one-line error, exit 2 |
-| D5 | A missing events file gave a brief headed "No one is in a target tier". It looked like a quiet week. | Fixed: the brief opens with a warning that nobody was scored |
-| D6 | An events file with the wrong columns was read as empty rows with no clear message | Fixed: the data check says which columns are needed and to run connect-source |
-| D8 | Test used the wrong key. The repeat guard held the person back as it should. | Test corrected, no code change |
-| E6 | Slot times move one hour across daylight saving time (09:00 to 10:00 ET) | By design: slots are fixed at 14:00 UTC, the middle of the 12:00 to 16:00 UTC window. Pinned by a test. |
+| A5 | A missing input file prints a stack trace | Open |
+| A6 | A bad mapping file prints a stack trace | Open |
+| D5 | A missing events file gives a brief headed "No one is in a target tier". It looks like a quiet week. | Open |
+| D6 | An events file with the wrong columns is read as empty rows with no clear message | Open |
+| D8 | Test used the wrong key. The repeat guard holds the person back as it should. | Test corrected, no code issue |
+| E6 | Slot times move one hour across daylight saving time (09:00 to 10:00 ET) | By design: slots are fixed at 14:00 UTC. Pinned by a test. |
 
 ## Live run, 2026-12-22
 
@@ -57,14 +60,14 @@ One run of the whole path on the owner's real LinkedIn profile, in the owner's s
 | Draft one post and lint it | Passed: verdict "SHIP WITH EDITS" for length, not ready until approved |
 | Validate the operator file | Passed |
 | Convert the twelve reactors with connect-source | Passed: the suggested mapping worked with no edits, 12 in, 12 out |
-| Run the weekly brief | Found two defects, both fixed |
+| Run the weekly brief | Found two defects, both open |
 
 Defects found on real data:
 
 | Finding | Result |
 |---|---|
-| A person with no company printed as "Name, : reason" | Fixed |
-| Six people warming on one like were counted but not listed. A good-fit person with one like appeared nowhere. | Fixed: they are listed under held back with the move. The brief also states how many people it scored in each tier. |
+| D9: a person with no company prints as "Name, : reason" | Open |
+| D10: six people warming on one like are counted but not listed. A good-fit person with one like appears nowhere. | Open (D10). Suggested change: list them with the move, and print how many people were scored in each tier. |
 
 Findings about the data, not the tools:
 
