@@ -1,0 +1,10 @@
+Subject: Quick question for {{first_name}}
+
+Hi {{first_name}},
+
+Love what you're doing at [Company]! I've been following you for a while and I'm a big fan of your content.
+
+We are a best-in-class platform that can unlock pipeline for your team. I'd love to touch base and show you a demo.
+
+Thanks,
+Sam

@@ -95,6 +95,7 @@ The repo is test-gated. A change doesn't ship unless:
 - [x] (2026-12-20, skills/linkedin-signal-stack, tests/linkedin-signal-stack-examples.test.mjs) Quality check + before/after stack. Next: follow-up, email-personalization
 - [x] (2026-12-21, skills/follow-up, tests/follow-up-examples.test.mjs) Quality check + before/after touch-2 pinned to the real lint-email. Next: email-personalization
 - [x] (2026-12-22, skills/subject-lines, tests/subject-lines-examples.test.mjs) Quality check + before/after subjects pinned to the real linter. Next: email-personalization
+- [x] (2026-12-23, skills/email-personalization, tests/email-personalization-examples.test.mjs) Quality check + before/after first touch pinned to the real linter. Next: cold-call-scripts, dm-scripts, first-touch (check which still lack a check)
 
 ## The three-part skill loop
 

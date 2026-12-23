@@ -32,6 +32,7 @@ import { run as postFormatsExamples } from "./post-formats-examples.test.mjs";
 import { run as postCtaExamples } from "./post-cta-examples.test.mjs";
 import { run as linkedinSafetyExamples } from "./linkedin-safety-examples.test.mjs";
 import { run as followUpExamples } from "./follow-up-examples.test.mjs";
+import { run as emailPersonalizationExamples } from "./email-personalization-examples.test.mjs";
 import { run as subjectLinesExamples } from "./subject-lines-examples.test.mjs";
 import { run as linkedinSignalStackExamples } from "./linkedin-signal-stack-examples.test.mjs";
 import { run as postHooksExamples } from "./post-hooks-examples.test.mjs";
@@ -81,6 +82,7 @@ const suites = [
   ["post-cta-examples", postCtaExamples],
   ["linkedin-safety-examples", linkedinSafetyExamples],
   ["follow-up-examples", followUpExamples],
+  ["email-personalization-examples", emailPersonalizationExamples],
   ["subject-lines-examples", subjectLinesExamples],
   ["linkedin-signal-stack-examples", linkedinSignalStackExamples],
   ["post-hooks-examples", postHooksExamples],

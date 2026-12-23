@@ -35,6 +35,22 @@ The personal line is the first sentence, and it has to connect to the reason you
 - Preview 10 random rows before launch. Broken `{{first_name}}` or `[Company]` is the most common tell.
 - Never merge a personal line written by AI without a human reading it (see `skills/personalization-qa`).
 
+## Quality check
+
+Before the email goes out, answer these five. One "no" means rewrite the line.
+
+1. **Could it only go to this person?** Swap in another name; if the line still works, it is decoration.
+2. **Is it the first sentence, one sentence, 15–25 words?**
+3. **Does the second sentence bridge to your idea?** If you can't write the bridge, pick another observation.
+4. **Is every claim about them something you actually read?** No "I've been following you" unless true.
+5. **Do all merge fields have fallbacks, and did a human read the line?**
+
+Then lint it: `node skills/cold-email/scripts/lint-email.mjs email.txt`.
+
+## Worked example
+
+A fictional first touch, before and after: `examples/before.txt` (an unfilled `{{first_name}}`, "Love what you're doing", slop, no question; the linter says DO NOT SEND) and `examples/after.txt` (a specific observation, a bridge, one question; the linter passes with no findings). Word limits are Koka's defaults, not benchmark data.
+
 ## Routing
 
 - Sources and hooks → `skills/personalization`

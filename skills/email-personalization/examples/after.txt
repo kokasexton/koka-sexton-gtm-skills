@@ -1,0 +1,11 @@
+Subject: Your SDR tool stack post
+
+Maria,
+
+Your post on cutting the SDR team's tool stack from 9 to 4 had the most practical comments I've read this month.
+
+That is why I'm writing: we built a small checker that ranks a lead list by buying signals before anyone writes a line.
+
+Worth sending you a sample ranked list?
+
+Sam
