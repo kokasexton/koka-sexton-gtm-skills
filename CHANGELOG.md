@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-24 — The first-touch skill gets a quality check and a before/after first email
+
+`first-touch` had a checklist but no worked example. It now has a five-question quality check (a checkable first sentence, framework chosen from a real signal, an idea tied to that signal, one small ask with no calendar link, lint plus a human read) and a worked example: a template email the cold-email linter blocks (unfilled merge field, template opener, slop, calendar link) against a trigger-led Trigger → Implication → Offer email that lints clean. `tests/first-touch-examples.test.mjs` runs the real linter on both. No statistics added. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).
+
 ## 2026-12-23 — The email-personalization skill gets a quality check and a before/after first touch
 
 `email-personalization` had no check and no example. It now has a five-question quality check (only fits this person, one 15–25 word first sentence, a bridge to the idea, claims you actually read, merge fields with fallbacks and a human read) and a worked example: a first touch the cold-email linter blocks (unfilled merge field, fake familiarity, slop, no question) against a specific observation with a bridge and one ask, which lints clean. `tests/email-personalization-examples.test.mjs` runs the real linter and checks the personal line's length. No statistics added. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).

@@ -50,6 +50,20 @@ Subject: <3–5 words about them, lowercase is fine>
 - [ ] `lint-email.mjs` passes (see `skills/cold-email`).
 - [ ] A human read it before it sent.
 
+## Quality check
+
+Before the email goes out, answer these five. One "no" means rewrite it.
+
+1. **Does the first sentence name something about them that is true and checkable?** A post, a hire, a launch. Not "love what you're doing".
+2. **Did you pick the framework from the signal you actually have?** If you cannot name the signal, stop and go to `skills/signal-sourcer`.
+3. **Does the idea connect to the signal?** If the second sentence would read the same for anyone, it is a pitch, not an idea.
+4. **Is there one ask, small enough to say yes to, with no calendar link?**
+5. **Does it pass `lint-email.mjs`, and did a human read it?**
+
+## Worked example
+
+A fictional first touch, before and after: `examples/before.txt` (an unfilled merge field, a template opener, slop, and a calendar link; the linter says DO NOT SEND) and `examples/after.txt` (Trigger → Implication → Offer: a visible hiring trigger, what it usually means, one question; the linter passes with no findings). Word limits are Koka's defaults, not benchmark data.
+
 ## Routing
 
 - Next touches → `skills/follow-up`

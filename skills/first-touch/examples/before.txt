@@ -1,0 +1,10 @@
+Subject: Quick question for {{first_name}}
+
+Hi {{first_name}},
+
+I hope this email finds you well. My name is Sam and I wanted to reach out because we are a best-in-class platform that can unlock pipeline for fast-growing teams like [Company]. I'd love to touch base and show you a demo of how we help leaders leverage signals at scale.
+
+You can book a time on my calendar: https://calendly.com/sam-example/demo
+
+Thanks,
+Sam
