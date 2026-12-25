@@ -4,6 +4,10 @@ Human-readable log of what changed and why. Newest first — one entry per daily
 Machine-readable cost/run log: `ops/spend.jsonl`.
 
 
+## 2026-12-25 — The dm-scripts skill gets a quality check and a before/after DM
+
+`dm-scripts` had no check and no example. It now has a five-question quality check (opener uses something the person actually said, one small question, all three reply paths, a follow-up with a new angle, no invented details) and a fictional worked example: a pitch-in-the-first-DM (pick-your-brain opener, jargon, 30-minute ask, attached deck) against an opener built on the commenter's own point with yes / not now / no paths and one silence follow-up. `tests/dm-scripts-examples.test.mjs` pins both. No statistics added. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).
+
 ## 2026-12-24 — The first-touch skill gets a quality check and a before/after first email
 
 `first-touch` had a checklist but no worked example. It now has a five-question quality check (a checkable first sentence, framework chosen from a real signal, an idea tied to that signal, one small ask with no calendar link, lint plus a human read) and a worked example: a template email the cold-email linter blocks (unfilled merge field, template opener, slop, calendar link) against a trigger-led Trigger → Implication → Offer email that lints clean. `tests/first-touch-examples.test.mjs` runs the real linter on both. No statistics added. Model: claude-sonnet-5.5 (one model, small change; well under the $2 budget).

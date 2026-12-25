@@ -97,6 +97,7 @@ The repo is test-gated. A change doesn't ship unless:
 - [x] (2026-12-22, skills/subject-lines, tests/subject-lines-examples.test.mjs) Quality check + before/after subjects pinned to the real linter. Next: email-personalization
 - [x] (2026-12-23, skills/email-personalization, tests/email-personalization-examples.test.mjs) Quality check + before/after first touch pinned to the real linter. Next: cold-call-scripts, dm-scripts, first-touch (check which still lack a check)
 - [x] (2026-12-24, skills/first-touch, tests/first-touch-examples.test.mjs) Quality check + before/after first email pinned to the real linter. Next: cold-call-scripts, dm-scripts (check which still lack a check)
+- [x] (2026-12-25, skills/dm-scripts, tests/dm-scripts-examples.test.mjs) Quality check + before/after DM with reply paths. Next: cold-call-scripts (has examples, lacks a check), then the other skills without one
 
 ## The three-part skill loop
 

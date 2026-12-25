@@ -38,6 +38,20 @@ Two scenarios, written well, beat twenty templates. Pick the two the user will m
 
 `07-dm-scripts.md`: for each scenario, the trigger, two openers, the ask, the three reply paths and the silence follow-up, plus a short "do not" list: no pasted pitch, no attachment on the first message, no message to someone who has said no.
 
+## Quality check
+
+Before a script goes to the user, answer these five. One "no" means rewrite it.
+
+1. **Does the opener use something the person actually said or did?** A comment, a post, a role change. If it would work on anyone, it is a template.
+2. **Is there one question, small enough to answer in a line?** No call, no calendar link, no attachment on the first message.
+3. **Are all three reply paths written?** Yes, not now (with a date) and no (thank them, stop).
+4. **Does the silence follow-up bring something new?** Not "bumping this". Hand it to `skills/follow-up`.
+5. **Is every detail either supplied by the user or a `[[FILL: ...]]`?** No invented mutual connection, post or result.
+
+## Worked example
+
+A fictional scenario, before and after: `examples/before.txt` (a "pick your brain" opener, jargon, a 30-minute ask and a deck, with nothing from the person's comment) and `examples/after.txt` (picks up the commenter's own point, one question, the three reply paths and one new-angle follow-up). No statistics are used.
+
 ## Rules
 
 - Use only what the user says about themselves and the public information they can see. Never invent a mutual connection, a post you didn't read, or a result.
